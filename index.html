@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Ma journée → Mon 2040</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Simulateur hackademIA 2026, défi 18 : 17 questions simples sur ta vie d'étudiant·e, leur énergie et leur CO2 sur une année, à l'échelle de l'UNIGE et d'ici 2040.">
@@ -255,6 +255,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 .collective{background:linear-gradient(150deg,#A3134C,#3B0A1F)}
 .appbar{background:#C3195D;color:#fff}
 .appbar .in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.appbar .language{color:#fff;border:1px solid currentColor;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;text-decoration:none}.appbar .language:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .appbar .logo{font-size:18px}.appbar .ttl{font-weight:900;font-size:18px}.appbar .proto{margin-left:auto;font-size:12px;font-weight:700;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px}
 .tabs{top:0;background:var(--card)}
 .tabs a.on{background:var(--lake-soft);color:var(--lake)}
@@ -275,7 +276,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 }
 </style>
 
-<header class="appbar"><div class="in"><span class="logo">◆</span><span class="ttl">Ma journée → Mon 2040</span><span class="proto">Prototype étudiant · hackademIA 2026</span></div></header>
+<header class="appbar"><div class="in"><span class="logo">◆</span><span class="ttl">Ma journée → Mon 2040</span><span class="proto">Prototype étudiant · hackademIA 2026</span><a class="language" id="languageSwitch" href="./en/" lang="en" hreflang="en" aria-label="Switch to English">FR / EN</a></div></header>
 <nav class="tabs" aria-label="Sections"><div class="in">
   <a class="navlink" href="#accueil" data-v="accueil">🏠 Accueil</a>
   <a class="navlink" href="#simuler" data-v="simuler">🧮 Mon bilan</a>
@@ -1217,6 +1218,7 @@ const LOTS = [
   ["🥗", "Un repas végé à la cafétéria"], ["🫗", "Une gourde réutilisable"], ["🌱", "Une plante pour ton bureau ou ta chambre"],
   ["🚲", "Un bon de réparation vélo"], ["👕", "Un bon dans une friperie genevoise"], ["☕", "Un café offert si tu viens avec ta tasse"]
 ];
+const alternatePrizeNames = ["A vegetarian meal at the cafeteria", "A reusable water bottle", "A plant for your desk or room", "A bike repair voucher", "A voucher for a Geneva second-hand shop", "A free coffee when you bring your own mug"];
 const BIG = [["🚆", "Une carte journalière CFF pour une sortie nature"], ["🚲", "Une révision vélo complète et un antivol"], ["🧰", "Un atelier « répare tes affaires » (vêtements, électronique)"]];
 const monthKey = () => { const d = new Date(); return "ticket-" + d.getFullYear() + "-" + (d.getMonth() + 1); };
 function getTicket() { try { const v = localStorage.getItem(monthKey()); return v ? JSON.parse(v) : null; } catch (e) { return S._ticket || null; } }
@@ -1244,8 +1246,10 @@ function ticketCard() {
     h("p", { class: "small", style: "margin-top:10px" }, h("a", { href: "#tirage" }, "Les lots et les règles"), " · ", h("button", { type: "button", class: "linkbtn", style: "font-size:13px", onclick: () => { try { localStorage.removeItem(monthKey()); } catch (e) { } S._ticket = null; refreshAll(); } }, "(démo) réinitialiser")));
 }
 function result(t) {
+  const prizeIndex = t.win ? alternatePrizeNames.indexOf(t.lot[1]) : -1;
+  const prize = prizeIndex >= 0 ? LOTS[prizeIndex] : t.lot;
   return t.win
-    ? [h("p", { class: "twin" }, "🎉 Gagné : " + t.lot[1] + " " + t.lot[0]), h("p", { class: "small" }, "Prototype : en vrai, un code à présenter au partenaire s'afficherait ici.")]
+    ? [h("p", { class: "twin" }, "🎉 Gagné : " + prize[1] + " " + prize[0]), h("p", { class: "small" }, "Prototype : en vrai, un code à présenter au partenaire s'afficherait ici.")]
     : [h("p", { class: "tlose" }, "Pas cette fois. 🍀"), h("p", { class: "small" }, "Tu es inscrit·e au grand tirage de fin de mois. Rendez-vous le mois prochain pour un nouveau ticket.")];
 }
 
@@ -1333,12 +1337,59 @@ function initV5() {
 }
 
 /* ---------------- Démarrage ---------------- */
+const languageStateKey = "ma-journee-2040:language-transfer";
+function setupLanguageSwitch() {
+  const switcher = document.getElementById("languageSwitch");
+  function updateLink() {
+    const destination = new URL(switcher.getAttribute("href"), location.href);
+    destination.hash = location.hash;
+    switcher.href = destination.href;
+  }
+  updateLink();
+  window.addEventListener("hashchange", updateLink);
+  switcher.addEventListener("click", () => {
+    const { A, students, baseline, baseA, ver, status, unit, _autoWork } = S;
+    const next = { A, students, baseline, baseA, ver, status, unit, _autoWork };
+    const visibleQuestion = [...document.querySelectorAll(".qcard:not([hidden])")].find((card) => {
+      const bounds = card.getBoundingClientRect();
+      return bounds.bottom > 120 && bounds.top < window.innerHeight;
+    });
+    const position = { section: location.hash, question: visibleQuestion?.id, scroll: window.scrollY };
+    try {
+      sessionStorage.setItem(languageStateKey, JSON.stringify({
+        next, position, target: new URL(switcher.href).pathname, gi: gi + Number(glock), gs
+      }));
+    } catch { }
+  });
+}
+function takeLanguageState() {
+  try {
+    const transfer = JSON.parse(sessionStorage.getItem(languageStateKey));
+    if (transfer?.target !== location.pathname) return null;
+    sessionStorage.removeItem(languageStateKey);
+    return transfer;
+  } catch { return null; }
+}
 function boot(data) {
   if (data && data.S) { try { Object.assign(S, data.S); } catch (e) { /* ignore */ } }
+  const transfer = takeLanguageState();
+  if (transfer) {
+    Object.assign(S, transfer.next);
+    gi = transfer.gi;
+    gs = transfer.gs;
+  }
   $("#presets").replaceChildren(h("span", { class: "small", style: "font-weight:800" }, "Ou teste un profil type :"), ...presetChips());
   buildQuestions();
   refreshAll();
   initV5();
+  setupLanguageSwitch();
+  if (transfer?.position.section === location.hash) {
+    requestAnimationFrame(() => {
+      const question = transfer.position.question && document.getElementById(transfer.position.question);
+      if (question?.getClientRects().length) question.scrollIntoView({ block: "start" });
+      else window.scrollTo(0, transfer.position.scroll);
+    });
+  }
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => ({ S: JSON.parse(JSON.stringify(Object.assign({}, S, { ai: { kind: null, text: "", busy: false, chat: [] } }))) })); } catch (e) { /* ignore */ }
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot);
