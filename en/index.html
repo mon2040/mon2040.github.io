@@ -1,10 +1,37 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+/* v7.1 : BD, mascotte, leviers, suivi */
+.masc{display:inline-block;flex:none;width:88px;height:94px}.masc svg{width:100%;height:100%;display:block;overflow:visible}
+@media (prefers-reduced-motion:no-preference){.masc svg{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1.5deg)}}}
+.bd{display:flex;align-items:flex-end;gap:10px;margin-top:12px}
+.bubble{position:relative;margin:0 0 34px;background:#fff;color:#22121B;border:2.5px solid #22121B;border-radius:20px;padding:10px 14px;font:400 19px/1.25 "Patrick Hand","Comic Sans MS",var(--f-body);box-shadow:3px 3px 0 #22121B;max-width:36em}
+.bubble::before{content:"";position:absolute;left:-14px;bottom:14px;border:8px solid transparent;border-right:14px solid #22121B;border-left:0}
+.bubble::after{content:"";position:absolute;left:-9px;bottom:16px;border:6px solid transparent;border-right:10px solid #fff;border-left:0}
+.hero .bd .masc{width:96px;height:102px}
+.masc-s{width:54px;height:58px}.masc-m{width:72px;height:78px}
+.why{display:flex;gap:10px;align-items:flex-start;margin-top:12px;color:var(--muted)}.why .masc{margin-top:-4px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:760px){.strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.strip .panel{scroll-snap-align:start}}
+.panel{position:relative;border:3px solid #22121B;border-radius:6px;padding:40px 12px 12px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  background-image:radial-gradient(rgba(34,18,27,.09) 1.1px,transparent 1.3px);background-size:9px 9px}
+.panel:nth-child(1){background-color:#FDE6EE;transform:rotate(-.6deg)}.panel:nth-child(2){background-color:#E4EEFA;transform:rotate(.5deg)}.panel:nth-child(3){background-color:#E6F4E4;transform:rotate(-.3deg)}
+.panel .cap{position:absolute;top:0;left:0;background:#FFE45C;border-right:3px solid #22121B;border-bottom:3px solid #22121B;padding:4px 10px;font:800 13px/1.2 var(--f-body);color:#22121B}
+.panel .bubble{margin:0 0 18px;font-size:18px}.panel .bubble::before{left:26px;bottom:-14px;border:8px solid transparent;border-top:14px solid #22121B;border-bottom:0}.panel .bubble::after{left:28px;bottom:-9px;border:6px solid transparent;border-top:10px solid #fff;border-bottom:0}
+.panel .pscene{display:flex;align-items:flex-end;justify-content:space-between;border:0;border-radius:0;overflow:visible}.panel .pscene img{width:62px;height:62px}
+.lever{transition:background-color .2s}.lever.on{background:var(--lake-soft);border-radius:14px}
+.lever .btn.ghost{background:#fff}
+.hist table{width:100%;border-collapse:collapse;font-size:15px}.hist td,.hist th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}.hist td.n{text-align:right;white-space:nowrap}
+.hist .down{color:#1E7A46;font-weight:800}.hist .up{color:#B4232A;font-weight:800}
+.hist .cmp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-top:8px;font-size:15px}
+.savebtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+details.sources[open] summary{font-weight:800}
+</style>
+</head><body>
 <title>My Day → My 2040</title><meta name="claude:search" content="Climate simulator for the UNIGE community: a 17-question quiz on daily habits estimates a year of energy and CO₂ and projects the total to 2040. Includes a Guess game of paired comparisons, an anonymous open-data dashboard and a proposed prize draw. Mobile interface in burgundy colours.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="hackademIA 2026, Challenge 18: estimate the energy and CO₂ impact of your daily choices over one year, across UNIGE and through 2040.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800;900&family=Patrick+Hand&display=swap">
 <style>
 /* Layout: questions follow one another in the left column; the live summary sits in a sticky right column (from 960px).
    Phones: one column, a sticky bottom bar with the running total. The full results ("Ton bilan") come after the questions. */
@@ -284,6 +311,7 @@ h1{font-size:clamp(32px,5vw,52px)}
   <a class="navlink" href="#tirage" data-v="tirage">Prize draw</a>
   <a class="navlink" href="#devine" data-v="devine">Guess</a>
   <a class="navlink" href="#donnees" data-v="donnees">Open data</a>
+  <a class="navlink" href="#methode" data-v="methode">Method</a>
   <a class="navlink" href="#apropos" data-v="apropos">About</a>
 </div></nav>
 <section class="view" id="v-simuler">
@@ -307,7 +335,9 @@ h1{font-size:clamp(32px,5vw,52px)}
     <h2 style="color:#fff">Your climate impact in 2 minutes</h2>
     <p style="margin-top:8px;opacity:.92">17 questions about your daily life, from commuting, meals and heating to screen time, deliveries and travel. See your energy use and CO₂ emissions, what they would add up to across the university, and what you can change.</p>
     <div class="row" style="margin-top:14px"><a class="btn white" href="#simuler">Get started →</a><span id="homeCount" style="font-weight:700;opacity:.9"></span></div>
+    <div id="heroMasc"></div>
   </div>
+  <div id="homeHistory"></div>
   <div class="card">
     <h3>Why it matters</h3>
     <div class="flow" style="margin-top:12px">
@@ -319,12 +349,7 @@ h1{font-size:clamp(32px,5vw,52px)}
   </div>
   <a class="card feeditem" href="#tirage"><span class="fe">🎟️</span><span><b>Monthly prize draw (proposal)</b><br><span class="muted">Idea: a 1 in 10 chance of an instant eco-friendly prize, plus a monthly grand draw. Your answers do not affect your odds.</span></span><span class="go">›</span></a>
   <a class="card feeditem" href="#devine"><span class="fe">🎮</span><span><b>Guess</b><br><span class="muted">Which has a bigger impact: a year of ten-minute showers or a round trip to Barcelona by plane?</span></span><span class="go">›</span></a>
-  <div class="card"><h3>Did you know?</h3>
-    <div class="flow" style="margin-top:12px">
-      <div class="step"><b>🍔 1 = 14</b>One beef meal produces as many emissions as 14 vegetarian meals.</div>
-      <div class="step"><b>🌡️ −7 %</b>Turning the heating down by one degree saves roughly 7% of the energy.</div>
-      <div class="step"><b>🤖 vs 📺</b>An AI question uses much less energy than an hour of streaming video.</div>
-    </div></div>
+  <div class="card"><h3>Did you know?</h3><div class="strip" id="strip"></div></div>
   <a class="card feeditem" href="#donnees"><span class="fe">📊</span><span><b>Open data</b><br><span class="muted">Anonymous UNIGE results by role and faculty, plus Guess game scores (collection in test phase).</span></span><span class="go">›</span></a>
   <a class="card feeditem" href="#apropos"><span class="fe">🌍</span><span><b>About the project</b><br><span class="muted">Sustainable Development Goals, open science, what has worked and what has failed, and Geneva partners.</span></span><span class="go">›</span></a>
 </div></section>
@@ -373,6 +398,7 @@ h1{font-size:clamp(32px,5vw,52px)}
   <div class="card"><h2>Why open data?</h2>
     <p class="muted">The data belong to the people who produce them. Students, researchers, journalists and public agencies can reuse them, check our calculations and suggest improvements. The dataset contains role, faculty or department, and category totals. It includes no names or identifiers. CC BY 4.0.</p></div>
 </div></section>
+<section class="view" id="v-methode"><div class="wrap stack"><div class="card" id="methodeCard"></div></div></section>
 <section class="view" id="v-apropos"><div class="wrap stack">
   <div class="card"><h3>🌍 About the project</h3>
     <p class="muted" style="margin-top:6px">Created at hackademIA 2026 for Challenge 18, Environmental Decision Simulator, proposed by 2050 Today, as part of the courses <b>Statistics and Data for Global Challenges</b> and <b>Open Science</b>.</p></div>
@@ -503,7 +529,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 </div></section>
 <div class="bottombar" id="bottombar"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<footer class="foot wrap"><p>Student prototype created at hackademIA 2026 (University of Geneva) for Challenge 18, Environmental Decision Simulator. Contact: 2050 Today. Estimates use public sources and indicate assumptions made by the team. Illustrations: Microsoft Fluent Emoji (MIT licence). Version 7 · UNIGE app integration. <b>Student prototype, unaffiliated with the official University of Geneva app.</b> The colours draw on the UNIGE app to illustrate potential integration. Shared data are anonymous and licensed CC BY 4.0.</p></footer>
+<footer class="foot wrap"><p>Student prototype created at hackademIA 2026 (University of Geneva) for Challenge 18, Environmental Decision Simulator. Contact: 2050 Today. Estimates use public sources and indicate assumptions made by the team. Illustrations: Microsoft Fluent Emoji (MIT licence). Version 7.1 · UNIGE app integration. <b>Student prototype, unaffiliated with the official University of Geneva app.</b> The colours draw on the UNIGE app to illustrate potential integration. Shared data are anonymous and licensed CC BY 4.0.</p></footer>
 
 <script>
 (function () {
@@ -615,6 +641,64 @@ function h(tag, props, ...kids) {
   return el;
 }
 function pic(key, cls, alt) { return h("img", { src: IMG[key], class: cls || null, alt: alt || "", draggable: "false", width: "256", height: "256" }); }
+const TX = {"locale": "en-GB", "nav_m": "Method", "hero": "Hi, I'm Sprout! Shall we see what your day weighs?", "status": "Answer the way you really live: nobody is judging, and it's anonymous.", "heroLow": "Well done, you're below the typical student! You can still try the changes just below.", "heroHigh": "Don't panic: the changes just below are where it all happens.", "heroMid": "Right on the average. Why not try one or two changes?", "defiP": "Tap a change to switch it on or off: your 2040 curve and the UNIGE totals update live.", "leverOff": "Try a change: the curve below moves straight away!", "leverOn": "With your choices: −{p}% on your year. Nice one!", "on": "✓ On", "tryit": "Try it", "reset": "Switch off all changes", "legendLev": "With the changes you chose (dashed)", "chartHint": "Switch on a change above: a second curve appears here.", "collNone": "Switch on a change above to see what it would mean across UNIGE.", "collWith": "With the changes you chose, UNIGE would save ", "saveH": "Save your footprint", "saveP": "Keep this footprint for yourself (with the date) to compare in a few months, and add it to the open data anonymously if you like.", "saveBtn": "💾 Keep it for me", "saved": "✅ Saved on {d}. You'll find it on the home page and here.", "saveErr": "Could not save in this browser (private mode?).", "shareBtn": "📤 Add to the open data (anonymous)", "histH": "Your progress", "histOne": "First footprint saved on {d}. Come back in a few months, retake the quiz and compare!", "histSince": "Since {d}: ", "histDevice": "Saved on this device and browser only.", "histOpen": "View", "histDel": "Delete", "histDate": "Date", "histTot": "kg CO₂e/yr", "histVs": "Change", "histRedo": "Retake the quiz →", "histCats": "What changed most", "methodH": "Method and sources", "methodP": "How we calculate, where the figures come from, and which values are team assumptions.", "strip": [["Lunchtime at the cafeteria", "wow", "burger", "A beef burger emits as much CO₂ as 14 vegetarian meals!"], ["Evening at home", "think", "thermo", "What if I turned it down a degree? That's −7% energy."], ["Late-night revision", "happy", "robot", "An AI question emits far less than an hour of streaming."]], "gHigh": "Impressive! You have an eye for data.", "gMid": "Not bad! Some pairs trick almost everyone.", "gLow": "That's normal: our intuition about CO₂ is often wrong. That's the whole point of the game!", "home_hist_title": "Your last footprint"};
+/* ---------- v7.1 : Pousse, la mascotte BD ---------- */
+let mascN = 0;
+function mascotSVG(mood) {
+  const gid = "pg" + (++mascN);
+  const ink = "#2A1020";
+  let eyes, mouth, arms, extra = "";
+  const eyesOpen = (dx, dy, r) => '<ellipse cx="47" cy="72" rx="9" ry="10.5" fill="#fff"/><ellipse cx="73" cy="72" rx="9" ry="10.5" fill="#fff"/>' +
+    '<circle cx="' + (48 + dx) + '" cy="' + (74 + dy) + '" r="' + r + '" fill="' + ink + '"/><circle cx="' + (74 + dx) + '" cy="' + (74 + dy) + '" r="' + r + '" fill="' + ink + '"/>' +
+    '<circle cx="' + (50 + dx) + '" cy="' + (71 + dy) + '" r="1.7" fill="#fff"/><circle cx="' + (76 + dx) + '" cy="' + (71 + dy) + '" r="1.7" fill="#fff"/>';
+  const armsDown = '<path d="M23 86 Q12 94 16 103" stroke="#7E0E3A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M97 86 Q108 94 104 103" stroke="#7E0E3A" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  if (mood === "cheer") {
+    eyes = '<path d="M39 75 Q47 65 55 75" stroke="' + ink + '" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M65 75 Q73 65 81 75" stroke="' + ink + '" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+    mouth = '<path d="M49 88 Q60 106 71 88 Z" fill="' + ink + '"/><path d="M54 96 Q60 101 66 96 Q60 93 54 96Z" fill="#FF7A9C"/>';
+    arms = '<path d="M25 78 Q11 64 15 49" stroke="#7E0E3A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M95 78 Q109 64 105 49" stroke="#7E0E3A" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    extra = '<path d="M14 30 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z" fill="#FFC83D"/><path d="M104 26 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2Z" fill="#FFC83D"/>';
+  } else if (mood === "wow") {
+    eyes = '<ellipse cx="47" cy="71" rx="10" ry="12.5" fill="#fff"/><ellipse cx="73" cy="71" rx="10" ry="12.5" fill="#fff"/><circle cx="47" cy="72" r="3.6" fill="' + ink + '"/><circle cx="73" cy="72" r="3.6" fill="' + ink + '"/>';
+    mouth = '<ellipse cx="60" cy="95" rx="5.5" ry="7" fill="' + ink + '"/>';
+    arms = '<path d="M23 84 Q9 80 7 68" stroke="#7E0E3A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M97 84 Q111 80 113 68" stroke="#7E0E3A" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    extra = '<path d="M98 30 L102 44" stroke="' + ink + '" stroke-width="3.5" stroke-linecap="round"/><circle cx="103.6" cy="50" r="2.2" fill="' + ink + '"/><path d="M108 34 L116 42" stroke="' + ink + '" stroke-width="3" stroke-linecap="round"/>';
+  } else if (mood === "think") {
+    eyes = eyesOpen(3, -4, 4.6);
+    mouth = '<path d="M53 94 Q60 91 67 94" stroke="' + ink + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    arms = '<path d="M23 86 Q12 94 16 103" stroke="#7E0E3A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M97 88 Q90 104 74 102" stroke="#7E0E3A" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    extra = '<circle cx="100" cy="40" r="3" fill="#fff" stroke="' + ink + '" stroke-width="2"/><circle cx="108" cy="30" r="4.5" fill="#fff" stroke="' + ink + '" stroke-width="2"/>';
+  } else if (mood === "oops") {
+    eyes = '<path d="M40 68 L52 74 L40 80" stroke="' + ink + '" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 68 L68 74 L80 80" stroke="' + ink + '" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    mouth = '<path d="M49 95 Q54.5 90 60 95 Q65.5 100 71 95" stroke="' + ink + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    arms = armsDown;
+    extra = '<path d="M92 46 Q97 54 92 58 Q87 54 92 46Z" fill="#8FD3FF" stroke="#4BA3D9" stroke-width="1.2"/>';
+  } else if (mood === "wave") {
+    eyes = eyesOpen(0, 0, 5);
+    mouth = '<path d="M51 89 Q60 99 69 89" stroke="' + ink + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+    arms = '<path d="M23 86 Q12 94 16 103" stroke="#7E0E3A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M96 80 Q111 68 107 52" stroke="#7E0E3A" stroke-width="7" fill="none" stroke-linecap="round"/>';
+    extra = '<path d="M112 44 q5 4 4 10" stroke="' + ink + '" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M117 40 q7 6 5 15" stroke="' + ink + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  } else {
+    eyes = eyesOpen(0, 0, 5);
+    mouth = '<path d="M51 89 Q60 99 69 89" stroke="' + ink + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+    arms = armsDown;
+  }
+  return '<svg viewBox="0 0 124 132" aria-hidden="true" focusable="false">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8418A"/><stop offset="1" stop-color="#A3134C"/></linearGradient></defs>' +
+    '<ellipse cx="62" cy="124" rx="32" ry="5" fill="rgba(0,0,0,.14)"/>' +
+    '<path d="M62 38 C62 30 63 24 62 16" stroke="#2E7D3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M62 22 C50 9 37 15 39 24 C45 28 56 28 62 22Z" fill="#3FA34D" stroke="#2E7D3A" stroke-width="1.5"/>' +
+    '<path d="M62 18 C72 5 87 9 85 18 C79 24 68 24 62 18Z" fill="#5CC067" stroke="#2E7D3A" stroke-width="1.5"/>' +
+    '<ellipse cx="48" cy="121" rx="10" ry="5.5" fill="#7E0E3A"/><ellipse cx="76" cy="121" rx="10" ry="5.5" fill="#7E0E3A"/>' +
+    arms +
+    '<path d="M62 36 C90 36 102 58 102 82 C102 106 86 119 62 119 C38 119 22 106 22 82 C22 58 34 36 62 36Z" fill="url(#' + gid + ')" stroke="#6E0C33" stroke-width="2.5"/>' +
+    '<ellipse cx="45" cy="55" rx="10" ry="6" fill="#fff" opacity=".28" transform="rotate(-32 45 55)"/>' +
+    '<ellipse cx="62" cy="106" rx="22" ry="10" fill="#F6C2D4" opacity=".5"/>' +
+    '<ellipse cx="36" cy="86" rx="6.5" ry="4" fill="#FF8FB1" opacity=".85"/><ellipse cx="88" cy="86" rx="6.5" ry="4" fill="#FF8FB1" opacity=".85"/>' +
+    '<g transform="translate(2 0)">' + eyes + mouth + "</g>" + extra + "</svg>";
+}
+function mascot(mood, cls) { const w = h("span", { class: "masc " + (cls || "") }); w.innerHTML = mascotSVG(mood); return w; }
+function say(mood, text, cls) { return h("div", { class: "bd " + (cls || "") }, mascot(mood), h("p", { class: "bubble" }, text)); }
+
 function rich(parts) { return parts.map((p) => (typeof p === "string" ? p : h("b", null, p.b))); }
 function n0(v) { return NF0.format(Math.round(v)); }
 function n1(v) { return NF1.format(v); }
@@ -809,6 +893,7 @@ function answer(q, v) {
   const before = partial(S.A).co2;
   S.A[q.key] = v;
   if (q.key === "meat" && v === 0) S.A.beef = 0;
+  if (S.baseA) { S.baseA = Object.assign({}, S.A); S.on = []; S.baseline = compute(S.A).co2; }
   refreshAll();
   showDelta(partial(S.A).co2 - before);
   const live = $("#live"); if (live) live.textContent = "Your year: " + kg(partial(S.A).co2) + " CO₂e.";
@@ -876,31 +961,82 @@ const LEVERS = [
   { t: "Spend an hour less on social media each day", img: "phone", ok: (a) => a.social >= 1, f: (a) => ({ social: Math.max(0.5, a.social - 1) }) }
 ];
 function applyL(A, l) { return Object.assign({}, A, l.f(full(A))); }
-function topLevers(A) {
+function topLevers(A, n) {
   const base = compute(A).co2, a = full(A);
   return LEVERS.filter((l) => l.ok(a)).map((l) => Object.assign({}, l, { save: base - compute(applyL(A, l)).co2 }))
-    .filter((l) => l.save > 1).sort((x, y) => y.save - x.save).slice(0, 3);
+    .filter((l) => l.save > 1).sort((x, y) => y.save - x.save).slice(0, n || 3);
 }
+function rebuildA() { let b = Object.assign({}, S.baseA); for (const i of (S.on || [])) { const l = LEVERS[i]; if (l && l.ok(full(b))) b = applyL(b, l); } S.A = b; }
+function toggleLever(l) { S.on = S.on || []; const i = LEVERS.findIndex((x) => x.t === l.t), before = compute(S.A).co2; const k = S.on.indexOf(i); if (k >= 0) S.on.splice(k, 1); else S.on.push(i); rebuildA(); refreshAll(); showDelta(compute(S.A).co2 - before); }
 function withLevers(A) { let b = Object.assign({}, A); for (const l of topLevers(A)) if (l.ok(full(b))) b = applyL(b, l); return b; }
+
+
+/* ---------- v7.1 : mon suivi (sur cet appareil) ---------- */
+const HKEY = "mon2040:history";
+function hist() { try { const a = JSON.parse(localStorage.getItem(HKEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function histPut(list) { try { localStorage.setItem(HKEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+function todayStr() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function fmtDate(str) { const [y, m, d] = String(str).split("-").map(Number); try { return new Date(y, (m || 1) - 1, d || 1).toLocaleDateString(TX.locale, { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return str; } }
+function saveMine() {
+  const r = compute(S.A), list = hist().filter((e) => e.d !== todayStr());
+  list.push({ d: todayStr(), co2: Math.round(r.co2), kwh: Math.round(r.kwh), c: Object.fromEntries(CATS.map((c) => [c.k, Math.round(r.c[c.k].co2)])), on: (S.on || []).length, A: Object.assign({}, S.A), status: S.status || null });
+  list.sort((a, b) => (a.d < b.d ? -1 : 1));
+  return histPut(list);
+}
+function fmtShort(str) { const [y, m, d] = String(str).split("-").map(Number); try { return new Date(y, (m || 1) - 1, d || 1).toLocaleDateString(TX.locale, { day: "2-digit", month: "2-digit", year: "numeric" }); } catch (e) { return str; } }
+function pctTxt(from, to) { const p = (to / Math.max(1, from) - 1) * 100; if (Math.abs(p) < 0.5) return h("span", null, "="); return h("span", { class: p < 0 ? "down" : "up" }, (p < 0 ? "▼ −" : "▲ +") + n0(Math.abs(p)) + " %"); }
+function openEntry(e) { S.A = Object.assign({}, e.A); S.baseline = null; S.baseA = null; S.on = []; if (e.status) S.status = e.status; location.hash = "#simuler"; refreshAll(); setTimeout(scrollToBilan, 60); }
+function historyCard(home) {
+  const list = hist();
+  if (!list.length) return null;
+  const first = list[0], last = list[list.length - 1];
+  const kids = [h("div", { class: "row", style: "justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:10px" }, h("h3", null, home ? TX.home_hist_title + " · " + fmtDate(last.d) : TX.histH), mascot(list.length > 1 && last.co2 < first.co2 ? "cheer" : "happy", "masc-s"))];
+  if (list.length === 1) kids.push(h("p", { class: "muted" }, TX.histOne.replace("{d}", fmtDate(first.d))));
+  else {
+    kids.push(h("p", { style: "font-weight:800;margin-top:4px" }, TX.histSince.replace("{d}", fmtDate(first.d)), kg(first.co2) + " → " + kg(last.co2) + " ", pctTxt(first.co2, last.co2)));
+    const ch = CATS.map((c) => ({ c, a: (first.c || {})[c.k] || 0, b: (last.c || {})[c.k] || 0 })).filter((x) => Math.abs(x.b - x.a) >= 1).sort((x, y) => Math.abs(y.b - y.a) - Math.abs(x.b - x.a)).slice(0, 4);
+    if (ch.length) kids.push(h("p", { class: "small", style: "margin-top:10px;font-weight:800" }, TX.histCats), h("div", { class: "cmp" }, ch.flatMap((x) => [h("span", null, x.c.label + " : " + kg(x.a) + " → " + kg(x.b)), pctTxt(x.a, x.b)])));
+  }
+  const rows = list.slice().reverse().map((e, i, arr) => { const prev = arr[i + 1];
+    return h("tr", null, h("td", { style: "white-space:nowrap" }, fmtShort(e.d)), h("td", { class: "n" }, n0(e.co2)), h("td", { class: "n" }, prev ? pctTxt(prev.co2, e.co2) : "—"),
+      h("td", { class: "n" }, h("button", { type: "button", class: "linkbtn", onclick: () => openEntry(e) }, TX.histOpen), " · ",
+        h("button", { type: "button", class: "linkbtn", "aria-label": TX.histDel + " " + fmtDate(e.d), onclick: () => { histPut(hist().filter((x) => x.d !== e.d)); renderHistoryAll(); } }, "✕"))); });
+  kids.push(h("div", { class: "tw", style: "margin-top:10px" }, h("table", null, h("tr", null, h("th", null, TX.histDate), h("th", { class: "n" }, TX.histTot), h("th", { class: "n" }, TX.histVs), h("th", null, "")), rows)));
+  kids.push(h("p", { class: "small", style: "margin-top:8px" }, TX.histDevice));
+  if (home) kids.push(h("div", { class: "row", style: "margin-top:10px" }, h("a", { class: "btn small", href: "#simuler", style: "text-decoration:none", onclick: () => { if (complete()) restart(); } }, TX.histRedo)));
+  return h("div", { class: "card hist", id: home ? null : "histCard" }, kids);
+}
+function renderHistoryAll() {
+  const hh = document.getElementById("homeHistory"); if (hh) { const c = historyCard(true); hh.replaceChildren(...(c ? [c] : [])); }
+  const slot = document.getElementById("histSlot"); if (slot) { const c = historyCard(false); slot.replaceChildren(...(c ? [c] : [])); }
+}
+function saveCard() {
+  const msg = h("p", { class: "small", style: "margin-top:8px" }), msg2 = h("p", { class: "small", style: "margin-top:4px" });
+  const b1 = h("button", { type: "button", class: "btn small", onclick: () => { msg.textContent = saveMine() ? TX.saved.replace("{d}", fmtDate(todayStr())) : TX.saveErr; renderHistoryAll(); } }, TX.saveBtn);
+  const b2 = h("button", { type: "button", class: "btn ghost small", onclick: () => shareData(b2, msg2) }, TX.shareBtn);
+  const slot = h("div", { id: "histSlot", style: "margin-top:12px" });
+  const c = historyCard(false); if (c) slot.append(c);
+  return h("div", { class: "card wide" }, h("h3", null, TX.saveH), h("p", { class: "muted" }, TX.saveP), h("div", { class: "savebtns" }, b1, b2), msg, msg2, slot);
+}
 
 /* ---------------- Bilan ---------------- */
 function renderBilan() {
   const box = $("#bilan");
   const keep = window.scrollY;
   if (!complete()) {
-    S.baseline = null; S.baseA = null;
+    S.baseline = null; S.baseA = null; S.on = [];
     const left = QUESTIONS.length - nAnswered();
     const nextQ = QUESTIONS.find((q) => !(q.key in S.A));
-    box.replaceChildren(h("div", { class: "card locked" }, pic("hourglass"),
+    box.replaceChildren(h("div", { class: "card locked" }, mascot("think", "masc-m"),
       h("div", null, h("h3", null, "Your footprint · My 2040"),
         h("p", { class: "muted" }, "Answer " + left + (left > 1 ? " more questions" : " more question") + " to see your 30% challenge, the UNIGE-wide estimates, your path to 2040 and the AI coach."),
         nextQ ? h("button", { type: "button", class: "linkbtn", onclick: () => document.getElementById("q-" + nextQ.key).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }) }, "Go to the next question") : null)));
     window.scrollTo(0, keep);
     return;
   }
-  if (S.baseline == null) { S.baseline = compute(S.A).co2; S.baseA = Object.assign({}, S.A); }
+  if (S.baseline == null || !S.baseA) { S.baseline = compute(S.A).co2; S.baseA = Object.assign({}, S.A); S.on = []; }
   const r = compute(S.A), ref = compute(PRESETS.moyen.a), N = S.students;
-  const lv = topLevers(S.A), better = compute(withLevers(S.A));
+  const lv = topLevers(S.baseA, 5), better = compute(S.A), base0 = compute(S.baseA), hasOn = (S.on || []).length > 0;
   const dc = (r.co2 / ref.co2 - 1) * 100, dk = (r.kwh / ref.kwh - 1) * 100;
   const dtxt = (d) => (Math.abs(d) < 1 ? "≈ the typical student footprint" : (d > 0 ? "▲ +" : "▼ −") + n0(Math.abs(d)) + "% versus the typical student");
   const cats = CATS.map((c) => ({ c, v: r.c[c.k].co2 })).sort((a, b) => b.v - a.v);
@@ -911,48 +1047,48 @@ function renderBilan() {
     h("div", { class: "hero-nums" },
       h("div", { class: "stat co2" }, h("span", { class: "v" }, n0(r.co2)), h("span", { class: "u" }, "kg CO₂e per year"), h("p", { class: "delta " + (dc > 1 ? "up" : dc < -1 ? "down" : "") }, dtxt(dc))),
       h("div", { class: "stat nrg" }, h("span", { class: "v" }, n0(r.kwh)), h("span", { class: "u" }, "kWh of energy per year"), h("p", { class: "delta " + (dk > 1 ? "up" : dk < -1 ? "down" : "") }, dtxt(dk)))),
-    h("p", { class: "muted", style: "margin-top:12px" }, "≈ " + area(r.co2 / 1000 * F.iceM2PerT) + " of Arctic sea ice per year · it would take " + n0(r.co2 / F.treeKg) + " trees to absorb your CO₂"));
+    h("p", { class: "muted", style: "margin-top:12px" }, "≈ " + area(r.co2 / 1000 * F.iceM2PerT) + " of Arctic sea ice per year · it would take " + n0(r.co2 / F.treeKg) + " trees to absorb your CO₂"), say(dc < -10 ? "cheer" : dc > 10 ? "think" : "happy", dc < -10 ? TX.heroLow : dc > 10 ? TX.heroHigh : TX.heroMid));
 
   const red = (1 - r.co2 / S.baseline) * 100;
   const pct = Math.max(0, Math.min(100, red / 40 * 100));
   const defi = h("div", { class: "card" },
     h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, "30% reduction challenge"), pic("target", "ico-h")),
-    h("p", { class: "muted" }, "Try the changes that make the biggest difference to cut your annual footprint by 30%."),
+    h("p", { class: "muted" }, TX.defiP), say(hasOn ? "cheer" : "wave", hasOn ? TX.leverOn.replace("{p}", n0(red)) : TX.leverOff),
     h("div", { class: "prog" }, h("div", { class: "fill" + (red >= 30 ? " ok" : ""), style: "width:" + pct + "%" }), h("div", { class: "goal", style: "left:75%" }, h("span", null, "−30 %"))),
     h("p", { style: "margin-top:14px;font-weight:800" }, red >= 30 ? "Challenge complete: −" + n0(red) + " % !" : red >= 0.5 ? "−" + n0(red) + "% so far" : "0% so far"),
-    lv.length ? lv.map((l, i) => h("div", { class: "lever" }, pic(l.img), h("div", null, h("div", { class: "t" }, (i + 1) + ". " + l.t), h("div", { class: "s" }, "−" + kg(l.save) + " CO₂e per year (−" + n0(l.save / r.co2 * 100) + " %)")),
-      h("button", { type: "button", class: "btn small", onclick: () => { const before = compute(S.A).co2; S.A = applyL(S.A, l); refreshAll(); showDelta(compute(S.A).co2 - before); } }, "Apply")))
+    lv.length ? lv.map((l, i) => { const on = (S.on || []).includes(LEVERS.findIndex((x) => x.t === l.t)); return h("div", { class: "lever" + (on ? " on" : "") }, pic(l.img), h("div", null, h("div", { class: "t" }, (i + 1) + ". " + l.t), h("div", { class: "s" }, "−" + kg(l.save) + " CO₂e per year (−" + n0(l.save / base0.co2 * 100) + " %)")),
+      h("button", { type: "button", class: "btn small" + (on ? "" : " ghost"), "aria-pressed": String(on), onclick: () => toggleLever(l) }, on ? TX.on : TX.tryit)); })
       : h("p", { class: "muted", style: "margin-top:10px" }, "Your estimated footprint is already low, with few major changes available."),
-    S.baseA && JSON.stringify(S.baseA) !== JSON.stringify(S.A) ? h("button", { type: "button", class: "linkbtn", onclick: () => { S.A = Object.assign({}, S.baseA); refreshAll(); } }, "Back to my answers") : null);
+    hasOn ? h("button", { type: "button", class: "linkbtn", onclick: () => { S.on = []; rebuildA(); refreshAll(); } }, TX.reset) : null);
 
   const inp = h("input", { type: "number", id: "students", min: "100", step: "100", value: String(N), "aria-label": "Number of students" });
   inp.addEventListener("change", () => { const v = parseInt(inp.value, 10); if (v > 0) { S.students = v; refreshAll(); } });
-  const saved = (r.co2 - better.co2) * N;
+  const saved = (base0.co2 - better.co2) * N;
   const coll = h("div", { class: "card collective" },
     h("h3", null, "If everyone at UNIGE lived like you"),
     h("p", { class: "big" }, "≈ " + tonnes(approx(r.co2 * N)) + " CO₂e per year"),
-    h("p", { style: "margin-top:8px" }, saved > 1000 ? ["With your three changes, UNIGE would save ", h("b", null, "≈ " + tonnes(approx(saved)) + " a year"), ", equivalent to about " + big(approx(saved / (F.longKm * F.longKg))) + " Geneva–New York round trips."] : "Your footprint is already low. If everyone lived like you, that would make a substantial difference."),
+    h("p", { style: "margin-top:8px" }, hasOn && saved > 1000 ? [TX.collWith, h("b", null, "≈ " + tonnes(approx(saved)) + " a year"), ", equivalent to about " + big(approx(saved / (F.longKm * F.longKg))) + " Geneva–New York round trips."] : lv.length ? TX.collNone : "Your footprint is already low. If everyone lived like you, that would make a substantial difference."),
     h("p", { style: "margin-top:10px" }, h("label", { for: "students" }, "Number of students: "), inp),
     h("p", { class: "small", style: "margin-top:10px;color:#fff;opacity:.8" }, "Illustration only: your profile multiplied by the number of students. This is not an estimate of UNIGE's real footprint."));
 
   const chart = h("div", { class: "card wide" }, h("h3", null, "By 2040"),
     h("div", { class: "chart-wrap" }),
-    h("div", { class: "legend" }, h("span", null, h("i", { style: "background:var(--ember)" }), "Your current habits"), h("span", null, h("i", { style: "background:var(--lake)" }), "With your three changes (dashed line)")),
-    h("p", { class: "muted", style: "margin-top:10px" }, cumText(r.co2, better.co2)));
+    h("div", { class: "legend" }, h("span", null, h("i", { style: "background:var(--ember)" }), "Your current habits"), hasOn ? h("span", null, h("i", { style: "background:var(--lake)" }), TX.legendLev) : h("span", { class: "small" }, TX.chartHint)),
+    h("p", { class: "muted", style: "margin-top:10px" }, cumText(base0.co2, better.co2)));
 
   const compare = h("div", { class: "card" }, h("h3", null, "Compare with a sample profile"),
     h("div", { class: "chips", style: "margin-top:12px" }, presetChips()),
     h("div", { class: "row", style: "margin-top:16px" }, h("button", { type: "button", class: "btn ghost small", onclick: restart }, "Restart the questionnaire")));
 
-  box.replaceChildren(h("div", { class: "bilan-grid" }, hero, defi, ticketCard(), coll, chart, compare, h("div", { class: "card wide" }, sourcesBlock())));
+  box.replaceChildren(h("div", { class: "bilan-grid" }, hero, defi, chart, saveCard(), coll, ticketCard(), compare, h("div", { class: "card wide" }, sourcesBlock())));
   window.scrollTo(0, keep);
-  requestAnimationFrame(() => drawChart(chart.querySelector(".chart-wrap"), r.co2, better.co2));
+  requestAnimationFrame(() => drawChart(chart.querySelector(".chart-wrap"), base0.co2, better.co2));
 }
 function cumText(a, b) {
   const ca = a * 15 / 1000, cb = b * 15 / 1000;
   const r1 = (v) => v >= 10 ? n0(v) : n1(v);
   let t = "By 2040, you would emit about " + r1(ca) + " t CO₂e with your current habits";
-  if (ca - cb > 0.05) t += ", or about " + r1(cb) + " t with your three changes, saving about " + r1(ca - cb) + " t, equivalent to about " + area((ca - cb) * F.iceM2PerT) + " of Arctic sea ice preserved.";
+  if (ca - cb > 0.05) t += ", or about " + r1(cb) + " t with the changes you chose, saving about " + r1(ca - cb) + " t, equivalent to about " + area((ca - cb) * F.iceM2PerT) + " of Arctic sea ice preserved.";
   else t += ".";
   return t;
 }
@@ -982,14 +1118,15 @@ function drawChart(wrap, a, b) {
     svg.append(el("text", { x: pl - 8, y: y(v) + 4, "text-anchor": "end", class: "axis" }, (nice.step < 1 ? n1(v) : n0(v)) + " t"));
   }
   [0, 4, 9, 14].forEach((i) => svg.append(el("text", { x: x(i), y: H - 8, "text-anchor": "middle", class: "axis" }, String(years[i]))));
-  svg.append(el("path", { d: path(ca) + cb.slice().reverse().map((v, j) => "L" + x(14 - j).toFixed(1) + "," + y(v).toFixed(1)).join("") + "Z", class: "area" }));
+  const one = Math.abs(a - b) < 1;
+  if (!one) svg.append(el("path", { d: path(ca) + cb.slice().reverse().map((v, j) => "L" + x(14 - j).toFixed(1) + "," + y(v).toFixed(1)).join("") + "Z", class: "area" }));
   svg.append(el("path", { d: path(ca), class: "l-now" }));
-  svg.append(el("path", { d: path(cb), class: "l-lev" }));
+  if (!one) svg.append(el("path", { d: path(cb), class: "l-lev" }));
   svg.append(el("circle", { cx: x(14), cy: y(ca[14]), r: 5, class: "dot-now" }));
-  svg.append(el("circle", { cx: x(14), cy: y(cb[14]), r: 5, class: "dot-lev" }));
-  const ya = y(ca[14]), yb = y(cb[14]), sep = Math.abs(ya - yb) < 16 ? 9 : 0;
+  if (!one) svg.append(el("circle", { cx: x(14), cy: y(cb[14]), r: 5, class: "dot-lev" }));
+  const ya = y(ca[14]), yb = y(cb[14]), sep = !one && Math.abs(ya - yb) < 16 ? 9 : 0;
   svg.append(el("text", { x: x(14) + 10, y: ya + 4 - sep, class: "lab now" }, n1(ca[14]) + " t"));
-  svg.append(el("text", { x: x(14) + 10, y: yb + 4 + sep, class: "lab lev" }, n1(cb[14]) + " t"));
+  if (!one) svg.append(el("text", { x: x(14) + 10, y: yb + 4 + sep, class: "lab lev" }, n1(cb[14]) + " t"));
   const cross = el("line", { x1: 0, x2: 0, y1: pt, y2: H - pb, class: "cross", visibility: "hidden" });
   svg.append(cross);
   const hit = el("rect", { x: pl, y: pt, width: W - pl - pr, height: H - pt - pb, fill: "transparent" });
@@ -1088,12 +1225,12 @@ async function ask(kind, question) {
 function presetChips() { return Object.entries(PRESETS).map(([k, p]) => h("button", { type: "button", class: "chip", onclick: () => loadPreset(k) }, pic(p.img), p.name)); }
 function loadPreset(k) {
   S.A = Object.assign({}, PRESETS[k].a);
-  S.baseline = null; S.baseA = null; S.ver = {}; S.ai = { kind: null, text: "", busy: false, chat: [] };
+  S.baseline = null; S.baseA = null; S.on = []; S.ver = {}; S.ai = { kind: null, text: "", busy: false, chat: [] };
   refreshAll();
   scrollToBilan();
 }
 function restart() {
-  S.A = {}; S.baseline = null; S.baseA = null; S.ver = {}; S.ai = { kind: null, text: "", busy: false, chat: [] };
+  S.A = {}; S.baseline = null; S.baseA = null; S.on = []; S.ver = {}; S.ai = { kind: null, text: "", busy: false, chat: [] };
   refreshAll();
   window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 }
@@ -1130,7 +1267,7 @@ const SOURCES = [
   ["Assumptions: four campus days and 40 teaching weeks per year, 14 meals a week, 1,300 km for a European round trip such as Barcelona, and 12,400 km for a long-haul round trip such as New York. Earth's circumference ≈ 40,075 km, bathtub ≈ 150 litres, 1 kg CO₂ ≈ 0.54 m³, classroom ≈ 200 m³, cup of tea ≈ 0.025 kWh, football pitch ≈ 7,140 m².", null, true]
 ];
 function sourcesBlock() {
-  return h("details", { class: "sources" }, h("summary", null, "Methods and sources (" + SOURCES.length + ")"),
+  return h("details", { class: "sources", open: true }, h("summary", null, "Methods and sources (" + SOURCES.length + ")"),
     h("p", { class: "small", style: "margin-top:8px" }, "Energy means final energy consumed. Food and clothing show CO₂ only and exclude embodied energy. The UNIGE estimate multiplies your profile by the student count."),
     h("ul", null, SOURCES.map(([t, u, est]) => h("li", null, t, est ? h("span", { class: "est" }, "assumption") : null, u ? [" ", h("a", { href: u, target: "_blank", rel: "noopener" }, "Link")] : null))));
 }
@@ -1232,6 +1369,7 @@ function drawGame() {
     let better = null;
     if (gstats && gstats.scores.length >= 5) better = Math.round(gstats.scores.filter((x) => x <= share).length / gstats.scores.length * 100);
     el.replaceChildren(...[h("p", { class: "gq" }, "Score: " + gs + " / " + GAME.length + (gs >= 8 ? " 🏆" : gs >= 5 ? " 👍" : " 🤔")),
+      say(gs >= 7 ? "cheer" : gs >= 4 ? "happy" : "think", gs >= 7 ? TX.gHigh : gs >= 4 ? TX.gMid : TX.gLow),
       better != null ? h("p", { style: "font-weight:700" }, "You did as well as or better than " + better + " %" + " of recorded games.") : null,
       h("p", { class: "muted" }, "Our intuition about climate impact can be wrong. Comparing estimates helps us see what matters most."),
       h("p", { class: "small", style: "margin-top:6px" }, "Your game is recorded anonymously (score and answers only)."),
@@ -1239,7 +1377,7 @@ function drawGame() {
     return;
   }
   const G = GAME[gi], win = G.a[2] >= G.b[2] ? 0 : 1;
-  const why = h("p", { class: "muted", style: "margin-top:12px" });
+  const why = h("div", { class: "why" });
   const btns = [G.a, G.b].map((o, i) => h("button", { type: "button", class: "gopt", onclick: () => pick(i) }, h("div", { class: "e" }, o[0]), h("div", null, o[1]), h("div", { class: "v" }, kg(o[2]) + " CO₂e")));
   const next = h("button", { type: "button", class: "btn small", style: "margin-top:12px", hidden: true, onclick: () => { glock = false; gi++; drawGame(); } }, gi + 1 < GAME.length ? "Next pair →" : "See my score →");
   function pick(i) {
@@ -1248,9 +1386,9 @@ function drawGame() {
     btns.forEach((b, j) => b.classList.add("reveal", j === win ? "win" : "lose"));
     const r = Math.max(G.a[2], G.b[2]) / Math.max(0.001, Math.min(G.a[2], G.b[2]));
     const st = gstats && gstats.by[G.id];
-    why.replaceChildren(...[(ok ? "✅ Correct! " : "❌ Incorrect! ") + (r < 1.15 ? "Almost a tie: the impacts are about the same." : "That is about " + (r >= 10 ? n0(r) : n1(r)) + " times as much."),
+    why.replaceChildren(mascot(ok ? "cheer" : "oops", "masc-s"), h("div", null, ...[(ok ? "✅ Correct! " : "❌ Incorrect! ") + (r < 1.15 ? "Almost a tie: the impacts are about the same." : "That is about " + (r >= 10 ? n0(r) : n1(r)) + " times as much."),
       G.note ? h("span", { style: "display:block;margin-top:6px" }, G.note) : null,
-      st && st.n >= 5 ? h("span", { style: "display:block;margin-top:6px;font-weight:700" }, Math.round(st.ok / st.n * 100) + " %" + " of players got it right.") : null].filter(Boolean));
+      st && st.n >= 5 ? h("span", { style: "display:block;margin-top:6px;font-weight:700" }, Math.round(st.ok / st.n * 100) + " %" + " of players got it right.") : null].filter(Boolean)));
     next.hidden = false;
   }
   const bar = h("div", { class: "prog", style: "height:8px;margin:0 0 10px" }, h("div", { class: "fill", style: "width:" + (gi / GAME.length * 100) + "%" }));
@@ -1276,6 +1414,7 @@ function statusCard() {
   return h("div", { class: "card stcard" },
     h("p", { class: "qnum" }, "Before you start"),
     h("h3", null, "What is your role?"),
+    say("happy", TX.status),
     h("div", { class: "opts", style: "margin-top:12px" }, STATUS.map((s) => h("button", { type: "button", class: "opt", "aria-pressed": String(S.status === s.k), onclick: () => setStatus(s.k) }, pic(s.i), h("span", { class: "t" }, s.l)))),
     h("div", { class: "row", style: "margin-top:12px" }, h("span", { class: "small", style: "font-weight:800" }, "Faculty or department:"), sel),
     h("p", { class: "small", style: "margin-top:8px" }, "This lets us compare groups in the anonymous open dataset. Only staff see the question about work travel."));
@@ -1414,17 +1553,18 @@ function renderDash(docs) {
   csvText = [head.join(",")].concat(docs.map((d) => [d.status || "", '"' + (d.unit || "") + '"', d.total || 0, d.kwh || 0, d.baseTotal || 0].concat(CATS.map((c) => (d.co2 && d.co2[c.k] != null) ? d.co2[c.k] : "")).join(","))).join("\n");
   document.getElementById("csv").textContent = csvText;
   document.getElementById("csvInfo").textContent = docs.length ? docs.length + " anonymous rows · no names or identifiers · CC BY 4.0" : "Waiting for data.";
-  const hc = document.getElementById("homeCount"); if (hc) hc.textContent = docs.length ? n0(docs.length) + " people at UNIGE have completed their footprint" : "Be among the first to calculate your footprint";
+  const hc = document.getElementById("homeCount"); if (hc) hc.textContent = docs.length >= 10 ? n0(docs.length) + " people at UNIGE have completed their footprint" : "Be among the first to calculate your footprint";
 }
 
 /* ---------- Onglets ---------- */
-const VIEWS = ["accueil", "simuler", "tirage", "devine", "donnees", "apropos"];
+const VIEWS = ["accueil", "simuler", "tirage", "devine", "donnees", "methode", "apropos"];
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "accueil";
   VIEWS.forEach((x) => { const e = document.getElementById("v-" + x); if (e) e.classList.toggle("on", x === v); });
   document.querySelectorAll(".navlink").forEach((a) => a.classList.toggle("on", a.dataset.v === v));
   document.body.classList.toggle("on-sim", v === "simuler");
   window.scrollTo(0, 0);
+  if (v === "accueil" || v === "simuler") { try { renderHistoryAll(); } catch (e) { } }
 }
 function initV5() {
   document.getElementById("statusCard").replaceChildren(statusCard());
@@ -1433,6 +1573,10 @@ function initV5() {
   if (lotsEl) lotsEl.replaceChildren(...LOTS.map((l) => h("div", { class: "lot" }, h("span", { class: "e" }, l[0]), h("span", null, l[1]))));
   const bigEl = document.getElementById("bigLots");
   if (bigEl) bigEl.replaceChildren(...BIG.map((l) => h("div", { class: "lot" }, h("span", { class: "e" }, l[0]), h("span", null, l[1]))));
+  { const hm = document.getElementById("heroMasc"); if (hm) hm.replaceChildren(say("wave", TX.hero)); }
+  { const st = document.getElementById("strip"); if (st) st.replaceChildren(...TX.strip.map(([cap, mood, img, txt]) => h("div", { class: "panel" }, h("span", { class: "cap" }, cap), h("p", { class: "bubble" }, txt), h("div", { class: "pscene" }, mascot(mood, "masc-m"), pic(img))))); }
+  { const mc = document.getElementById("methodeCard"); if (mc) mc.replaceChildren(h("h3", null, TX.methodH), h("p", { class: "muted" }, TX.methodP), sourcesBlock()); }
+  renderHistoryAll();
   drawGame(); renderDash([]); refreshGameDash();
   const bg = document.getElementById("btnGameCsv");
   if (bg) bg.addEventListener("click", async () => { const m = document.getElementById("gameCsvMsg"); try { await navigator.clipboard.writeText(gameCsv); m.textContent = " ✓"; } catch (e) { m.textContent = " —"; } });
@@ -1466,8 +1610,8 @@ function setupLanguageSwitch() {
   updateLink();
   window.addEventListener("hashchange", updateLink);
   switcher.addEventListener("click", () => {
-    const { A, students, baseline, baseA, ver, status, unit, _autoWork } = S;
-    const next = { A, students, baseline, baseA, ver, status, unit, _autoWork };
+    const { A, students, baseline, baseA, ver, status, unit, _autoWork, on } = S;
+    const next = { A, students, baseline, baseA, ver, status, unit, _autoWork, on };
     const visibleQuestion = [...document.querySelectorAll(".qcard:not([hidden])")].find((card) => {
       const bounds = card.getBoundingClientRect();
       return bounds.bottom > 120 && bounds.top < window.innerHeight;
