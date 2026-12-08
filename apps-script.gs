@@ -26,7 +26,10 @@ function sheet_(kind) {
   return sh;
 }
 
-function json_(obj) {
+function json_(obj, callback) {
+  if (callback && /^[A-Za-z0-9_]+$/.test(callback)) {
+    return ContentService.createTextOutput(callback + "(" + JSON.stringify(obj) + ");").setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -47,13 +50,14 @@ function doPost(e) {
 
 function doGet(e) {
   const kind = e && e.parameter && e.parameter.kind;
-  if (KINDS.indexOf(kind) < 0) return json_({ rows: [] });
+  const cb = e && e.parameter && e.parameter.callback;
+  if (KINDS.indexOf(kind) < 0) return json_({ rows: [] }, cb);
   const sh = sheet_(kind);
   const last = sh.getLastRow();
-  if (last < 2) return json_({ rows: [] });
+  if (last < 2) return json_({ rows: [] }, cb);
   const start = Math.max(2, last - MAX_ROWS_RETURNED + 1);
   const values = sh.getRange(start, 2, last - start + 1, 1).getValues();
   const rows = [];
   values.forEach(function (v) { try { rows.push(JSON.parse(v[0])); } catch (err) { } });
-  return json_({ rows: rows });
+  return json_({ rows: rows }, cb);
 }

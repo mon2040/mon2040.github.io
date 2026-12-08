@@ -1719,6 +1719,15 @@ let dbNS = null, uid = null, csvText = "";
 /* ---------- v7 : enregistrement des données (local + Google Sheets ou Claude) ---------- */
 // Coller ici l'URL de l'application Web Google Apps Script (voir apps-script.gs). Vide = enregistrement sur l'appareil seulement.
 const DATA_URL = "https://script.google.com/macros/s/AKfycbwtl-ZtCSjpsZO5-xh8kUQBTZJMopAzbZSxUa54kiNJwrFvqPiXY9wS1__CzKyDpP4tgA/exec";
+function jsonp(url) {
+  return new Promise((res, rej) => {
+    const cb = "mon2040cb" + Math.random().toString(36).slice(2), sc = document.createElement("script");
+    const done = (v, err) => { try { delete window[cb]; } catch (e) { window[cb] = undefined; } sc.remove(); clearTimeout(tm); err ? rej(err) : res(v); };
+    const tm = setTimeout(() => done(null, new Error("timeout")), 12000);
+    window[cb] = (data) => done(data); sc.onerror = () => done(null, new Error("jsonp"));
+    sc.src = url + "&callback=" + cb; document.head.append(sc);
+  });
+}
 const REC = {
   key: (k) => "mon2040:rec:" + k,
   local(k) { try { return JSON.parse(localStorage.getItem(this.key(k)) || "[]"); } catch (e) { return []; } },
@@ -1731,7 +1740,10 @@ const REC = {
     return "local";
   },
   async list(k) {
-    if (DATA_URL) { try { const r = await fetch(DATA_URL + "?kind=" + encodeURIComponent(k)); const j = await r.json(); if (j && Array.isArray(j.rows)) return { rows: j.rows, src: "remote" }; } catch (e) { } }
+    if (DATA_URL) {
+      try { const r = await fetch(DATA_URL + "?kind=" + encodeURIComponent(k) + "&t=" + Date.now(), { cache: "no-store" }); const j = await r.json(); if (j && Array.isArray(j.rows)) return { rows: j.rows, src: "remote" }; } catch (e) { }
+      try { const j = await jsonp(DATA_URL + "?kind=" + encodeURIComponent(k) + "&t=" + Date.now()); if (j && Array.isArray(j.rows)) return { rows: j.rows, src: "remote" }; } catch (e) { }
+    }
     if (dbNS) { try { const snap = await dbNS.collection(k).get(); return { rows: snap.docs.filter((d) => d.exists).map((d) => d.data()), src: "remote" }; } catch (e) { } }
     return { rows: this.local(k), src: "local" };
   }
