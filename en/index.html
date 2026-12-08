@@ -102,7 +102,7 @@ p { margin: 0; }
 .opt { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border-radius: 16px; border: 2px solid var(--line); background: var(--card); cursor: pointer; text-align: left; font-weight: 800; font-size: 15px; line-height: 1.2; transition: transform .12s ease, border-color .15s ease, background-color .15s ease; }
 .opt img { width: 34px; height: 34px; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
 .opt .t small { display: block; font-weight: 600; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-.opt.noimg { grid-template-columns: minmax(0, 1fr); }
+.opt.noimg { grid-template-columns: minmax(0, 1fr); min-height: 52px; padding: 10px 14px; }
 .opt:hover { border-color: var(--lake); }
 .opt:hover img { transform: scale(1.12) rotate(-5deg); }
 .opt[aria-pressed="true"] { border-color: var(--lake); background: var(--lake-soft); }
@@ -771,8 +771,8 @@ function impact(key) {
 function buildQuestions() {
   $("#qlist").replaceChildren(...QUESTIONS.map((q, i) => {
     const opts = h("div", { class: "opts", role: "group", "aria-label": q.q },
-      q.opts.map((o) => h("button", { type: "button", class: "opt" + (o.i ? "" : " noimg"), "aria-pressed": "false", "data-v": JSON.stringify(o.v), onclick: () => answer(q, o.v) },
-        o.i ? pic(o.i) : null, h("span", { class: "t" }, o.l, o.s ? h("small", null, o.s) : null))));
+      q.opts.map((o) => h("button", { type: "button", class: "opt noimg", "aria-pressed": "false", "data-v": JSON.stringify(o.v), onclick: () => answer(q, o.v) },
+        h("span", { class: "t" }, o.l, o.s ? h("small", null, o.s) : null))));
     return h("article", { class: "card qcard", id: "q-" + q.key },
       h("div", { class: "qtop" }, pic(q.img, "qimg"),
         h("div", null, h("p", { class: "qnum" }, "Question " + (i + 1) + " / " + QUESTIONS.length, h("span", { class: "ok" }, "✓ answered")), h("h3", null, q.q), q.sub ? h("p", { class: "small", style: "margin-top:4px" }, q.sub) : null)),
