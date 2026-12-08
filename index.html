@@ -34,6 +34,21 @@ details.sources[open] summary{font-weight:800}
 .strip-more{margin-top:12px}
 .strip{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 </style>
+<style>
+/* v7.3 */
+.masc{height:105px}.hero .bd .masc{width:96px;height:114px}.masc-s{width:54px;height:64px}.masc-m{width:72px;height:86px}
+.chip.on{border-color:var(--lake);background:var(--lake-soft)}
+.vslegend{display:flex;gap:16px;margin:12px 0 4px;font-weight:700;font-size:14px}.vslegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.vslegend i.me,.vsbar.me i{background:var(--lake)}.vslegend i.them,.vsbar.them i{background:#BDB3B8}
+.vsrows{display:grid;gap:10px;margin-top:8px}.vsrow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:2px 10px;align-items:center}
+.vslab{grid-row:span 2;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px}.vslab img{width:26px;height:26px}
+.vsbar{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--muted)}.vsbar i{display:block;height:10px;border-radius:5px;min-width:3px}
+.vsrow.tot{border-top:1px solid var(--line);padding-top:8px}.vsrow.tot .vslab{grid-row:auto}.vstot{font-size:16px}
+details.more{padding:0}details.more>summary{padding:16px 18px;font-weight:800;cursor:pointer}details.more>.in{padding:0 16px 16px;display:grid;gap:12px}
+.sharebox{margin-top:12px}.sharepic{width:min(100%,280px);border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:block;margin-bottom:10px}
+.why .bubble{font-size:16.5px;margin:8px 0 0}.why .bubble::before{left:-14px;top:14px;bottom:auto}.why .bubble::after{left:-9px;top:16px;bottom:auto}
+.coach-out{white-space:pre-wrap}
+</style>
 </head><body>
 <title>Ma journée → Mon 2040</title><meta name="claude:search" content="Simulateur climat pour la communauté UNIGE : un questionnaire de 17 questions sur les habitudes quotidiennes calcule l'énergie et le CO₂ d'une année et projette le total jusqu'en 2040. Comprend un jeu de duels « Devine », un tableau de données ouvertes anonymes et un tirage proposé. Interface mobile aux couleurs bordeaux.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -328,7 +343,7 @@ h1{font-size:clamp(32px,5vw,52px)}
   <header class="head">
     <p class="eyebrow">hackademIA 2026 · Défi 18 · Simulateur de décisions environnementales</p>
     <h1>Ma journée <span class="arrow">→</span> Mon 2040</h1>
-    <p class="sub">17 questions, 2 minutes : ton année en énergie et en CO₂, à l'échelle de l'UNIGE et d'ici 2040. Personnel : une question en plus.</p>
+    <p class="sub">17 questions, 2 minutes : ton année en énergie et en CO₂, à l'échelle de l'UNIGE et d'ici 2040.</p>
     <div class="chips" id="presets"></div>
   </header>
   <div class="layout">
@@ -538,7 +553,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 </div></section>
 <div class="bottombar" id="bottombar"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<footer class="foot wrap"><p>Prototype réalisé pendant hackademIA 2026 (Université de Genève), défi n°18 « Environmental Decision Simulator », contact : 2050 Today. Les valeurs sont des ordres de grandeur tirés de sources publiques ; les hypothèses de l'équipe sont signalées. Illustrations : univers de Pousse, dessiné pour le projet. Version 7.2 · intégration app UNIGE. <b>Prototype étudiant : ce n'est pas une application officielle de l'Université de Genève</b> ; les couleurs s'inspirent de l'app UNIGE pour montrer à quoi ressemblerait l'intégration. Données partagées anonymes, licence CC BY 4.0</p></footer>
+<footer class="foot wrap"><p>Prototype réalisé pendant hackademIA 2026 (Université de Genève), défi n°18 « Environmental Decision Simulator », contact : 2050 Today. Les valeurs sont des ordres de grandeur tirés de sources publiques ; les hypothèses de l'équipe sont signalées. Illustrations : univers de Pousse, dessiné pour le projet. Version 7.3 · intégration app UNIGE. <b>Prototype étudiant : ce n'est pas une application officielle de l'Université de Genève</b> ; les couleurs s'inspirent de l'app UNIGE pour montrer à quoi ressemblerait l'intégration. Données partagées anonymes, licence CC BY 4.0</p></footer>
 
 <script>
 (function () {
@@ -600,12 +615,10 @@ const QUESTIONS = [
     { v: 0, l: "Aucun" }, { v: 1, l: "Un" }, { v: 3, l: "2 à 4" }, { v: 6, l: "5 ou plus" }] },
   { key: "bottles", cat: "conso", img: "drop", q: "Pour boire : gourde ou bouteilles en plastique ?", opts: [
     { v: 0, l: "Toujours ma gourde", i: "drop" }, { v: 3, l: "Quelques bouteilles par semaine", i: "recycle" }, { v: 7, l: "Une bouteille par jour" }, { v: 14, l: "Deux bouteilles ou plus par jour" }] },
-  { key: "eu", cat: "voyages", img: "plane", q: "Par an, combien de fois prends-tu l'avion pour l'Europe ?", sub: "Week-ends, vacances, Erasmus : un aller-retour compte pour un.", opts: [
+  { key: "eu", cat: "voyages", img: "plane", q: "Par an, combien de fois prends-tu l'avion pour l'Europe ?", sub: "Week-ends, vacances, Erasmus, études ou travail : un aller-retour compte pour un.", opts: [
     { v: 0, l: "Jamais" }, { v: 2, l: "1 ou 2 fois" }, { v: 4, l: "3 à 5 fois" }, { v: 7, l: "Plus de 5 fois" }] },
   { key: "long", cat: "voyages", img: "liberty", q: "Et des vols lointains (Amérique, Asie…) ?", opts: [
     { v: 0, l: "Jamais" }, { v: 1, l: "Une fois par an" }, { v: 2, l: "Plus d'une fois par an" }] },
-  { key: "work", cat: "voyages", img: "luggage", staff: true, q: "Voyages professionnels en avion par an (conférences, terrain…) ?", sub: "Seulement pour le personnel de l'UNIGE. Un aller-retour compte pour un.", opts: [
-    { v: 0, l: "Aucun" }, { v: 2, l: "1 ou 2" }, { v: 4, l: "3 à 5" }, { v: 7, l: "Plus de 5" }] }
 ];
 const DEF = { mode: "tpg", dist: 3.5, meat: 7, beef: 1, temp: 21, shower: 10, video: 2, ai: 10, social: 2, phone: 3, clothes: 1.5, second: false, deliv: 1, parcels: 1, bottles: 3, eu: 2, long: 0, train: 0, work: 0 };
 
@@ -650,10 +663,21 @@ function h(tag, props, ...kids) {
   return el;
 }
 function pic(key, cls, alt) { return h("img", { src: IMG[key], class: cls || null, alt: alt || "", draggable: "false", width: "256", height: "256" }); }
-const TX = {"locale": "fr-CH", "nav_m": "Méthode", "hero": "Salut, moi c'est Pousse ! On regarde ensemble ce que pèse ta journée ?", "status": "Réponds comme tu vis vraiment : personne ne juge, et c'est anonyme.", "heroLow": "Bravo, tu es sous la moyenne étudiante ! Tu peux encore tester les leviers juste en dessous.", "heroHigh": "Pas de panique : regarde les leviers juste en dessous, c'est là que ça se joue.", "heroMid": "Pile dans la moyenne. Et si tu testais un ou deux leviers ?", "defiP": "Clique sur un levier pour l'activer ou le retirer : ta courbe 2040 et l'UNIGE changent en direct.", "leverOff": "Essaie un levier : la courbe en dessous bouge tout de suite !", "leverOn": "Avec tes choix : −{p} % sur ton année. Bien joué !", "on": "✓ Activé", "tryit": "Essayer", "reset": "Retirer tous les leviers", "legendLev": "Avec tes leviers choisis (tirets)", "chartHint": "Active un levier au-dessus : une deuxième courbe apparaît ici.", "collNone": "Active un levier au-dessus pour voir ce que ça donnerait à l'échelle de l'UNIGE.", "collWith": "Avec tes leviers choisis, l'UNIGE économiserait ", "saveH": "Enregistrer ton bilan", "saveP": "Garde ce bilan pour toi (avec la date) pour le comparer dans quelques mois, et ajoute-le si tu veux aux données ouvertes, de façon anonyme.", "saveBtn": "💾 Garder pour moi", "saved": "✅ Enregistré le {d}. Tu le retrouves sur l'accueil et ici.", "saveErr": "Impossible d'enregistrer sur ce navigateur (mode privé ?).", "shareBtn": "📤 Ajouter aux données ouvertes (anonyme)", "histH": "Ton suivi", "histOne": "Premier bilan enregistré le {d}. Reviens dans quelques mois, refais le questionnaire et compare !", "histSince": "Depuis le {d} : ", "histDevice": "Enregistré sur cet appareil et ce navigateur seulement.", "histOpen": "Revoir", "histDel": "Supprimer", "histDate": "Date", "histTot": "kg CO₂e/an", "histVs": "Évolution", "histRedo": "Refaire le questionnaire →", "histCats": "Ce qui a le plus changé", "methodH": "Méthode et sources", "methodP": "Comment on calcule, d'où viennent les chiffres, et ce qui est une hypothèse de l'équipe.", "strip": [["Midi, à la cafète", "wow", "burger", "Un burger au bœuf, c'est autant de CO₂ que 14 repas végés !"], ["Le soir, chez toi", "think", "thermo", "Et si je baissais d'un degré ? C'est −7 % d'énergie."], ["Révisions de nuit", "happy", "robot", "Une question à une IA émet bien moins qu'une heure de streaming."]], "gHigh": "Impressionnant ! Tu as l'œil pour les données.", "gMid": "Pas mal ! Certains duels piègent presque tout le monde.", "gLow": "Normal : notre intuition sur le CO₂ se trompe souvent. C'est tout l'intérêt du jeu !", "home_hist_title": "Ton dernier bilan"};
+const TX = Object.assign({"growTip": "Active des leviers et regarde-moi pousser !", "grow1": "Je pousse ! Encore un levier ?", "grow2": "Regarde mes feuilles !", "grow3": "Je fleuris ! Défi −30 % réussi !", "levH": "Tes leviers et ta courbe 2040", "moreH": "Plus de détails : toute l'UNIGE, le tirage", "methodLink": "Comment c'est calculé ? Voir la méthode et les sources →", "restart": "Recommencer le questionnaire", "vsH": "Toi vs un profil type", "vsYou": "Toi", "vsTot": "Total", "vsLess": "Tu émets {p} % de moins que ce profil. Ton plus grand écart : {c}.", "vsMore": "Tu émets {p} % de plus que ce profil. Ton plus grand écart : {c}.", "vsSame": "Vous êtes presque pareils ! Petit écart surtout sur : {c}.", "demo": "Pas le temps de répondre ? Voir un exemple :", "cardBtn": "Créer ma carte Mon 2040", "cardShare": "Partager", "cardDl": "Télécharger l'image", "cardHint": "Sur téléphone, tu peux aussi appuyer longtemps sur l'image pour l'enregistrer.", "cardTitle": "Ma journée → Mon 2040", "cardUnit": "kg de CO₂e par an", "cardLev": "−{p} % avec mes leviers", "cardBig": "Mon plus gros poste : {c}", "cardCta": "Et toi ? Fais ton bilan", "cardUrl": "mon2040.github.io", "cardFoot": "Projet étudiant · hackademIA 2026 · UNIGE", "coachH": "Demande à Pousse", "coachP": "Pousse commente tes réponses avec les chiffres du simulateur, te lance un défi, ou écrit la une du journal de 2040. Il ne choisit pas à ta place.", "coachPh": "Pose ta question à Pousse…", "coachA": "Analyse mes choix", "coachB": "La une de 2040", "coachSend": "Envoyer", "coachStop": "Arrêter", "coachThink": "Pousse réfléchit…", "flightSub": "Week-ends, vacances, Erasmus, études ou travail : un aller-retour compte pour un."}, {"locale": "fr-CH", "nav_m": "Méthode", "hero": "Salut, moi c'est Pousse ! On regarde ensemble ce que pèse ta journée ?", "status": "Réponds comme tu vis vraiment : personne ne juge, et c'est anonyme.", "heroLow": "Bravo, tu es sous la moyenne étudiante ! Tu peux encore tester les leviers juste en dessous.", "heroHigh": "Pas de panique : regarde les leviers juste en dessous, c'est là que ça se joue.", "heroMid": "Pile dans la moyenne. Et si tu testais un ou deux leviers ?", "defiP": "Clique sur un levier pour l'activer ou le retirer : ta courbe 2040 et l'UNIGE changent en direct.", "leverOff": "Essaie un levier : la courbe en dessous bouge tout de suite !", "leverOn": "Avec tes choix : −{p} % sur ton année. Bien joué !", "on": "✓ Activé", "tryit": "Essayer", "reset": "Retirer tous les leviers", "legendLev": "Avec tes leviers choisis (tirets)", "chartHint": "Active un levier au-dessus : une deuxième courbe apparaît ici.", "collNone": "Active un levier au-dessus pour voir ce que ça donnerait à l'échelle de l'UNIGE.", "collWith": "Avec tes leviers choisis, l'UNIGE économiserait ", "saveH": "Enregistrer ton bilan", "saveP": "Garde ce bilan pour toi (avec la date) pour le comparer dans quelques mois, et ajoute-le si tu veux aux données ouvertes, de façon anonyme.", "saveBtn": "💾 Garder pour moi", "saved": "✅ Enregistré le {d}. Tu le retrouves sur l'accueil et ici.", "saveErr": "Impossible d'enregistrer sur ce navigateur (mode privé ?).", "shareBtn": "📤 Ajouter aux données ouvertes (anonyme)", "histH": "Ton suivi", "histOne": "Premier bilan enregistré le {d}. Reviens dans quelques mois, refais le questionnaire et compare !", "histSince": "Depuis le {d} : ", "histDevice": "Enregistré sur cet appareil et ce navigateur seulement.", "histOpen": "Revoir", "histDel": "Supprimer", "histDate": "Date", "histTot": "kg CO₂e/an", "histVs": "Évolution", "histRedo": "Refaire le questionnaire →", "histCats": "Ce qui a le plus changé", "methodH": "Méthode et sources", "methodP": "Comment on calcule, d'où viennent les chiffres, et ce qui est une hypothèse de l'équipe.", "strip": [["Midi, à la cafète", "wow", "burger", "Un burger au bœuf, c'est autant de CO₂ que 14 repas végés !"], ["Le soir, chez toi", "think", "thermo", "Et si je baissais d'un degré ? C'est −7 % d'énergie."], ["Révisions de nuit", "happy", "robot", "Une question à une IA émet bien moins qu'une heure de streaming."]], "gHigh": "Impressionnant ! Tu as l'œil pour les données.", "gMid": "Pas mal ! Certains duels piègent presque tout le monde.", "gLow": "Normal : notre intuition sur le CO₂ se trompe souvent. C'est tout l'intérêt du jeu !", "home_hist_title": "Ton dernier bilan"});
 /* ---------- v7.1 : Pousse, la mascotte BD ---------- */
 let mascN = 0;
-function mascotSVG(mood) {
+function sproutSVG(grow, droop) {
+  grow = Math.max(0, Math.min(3, grow || 0));
+  const top = 22 - 5 * grow, k = 1 + 0.22 * grow, dl = droop ? -48 : 0, dr = droop ? 48 : 0;
+  let s = '<path d="M62 38 C62 32 ' + (droop ? 67 : 63) + ' ' + (top + 8) + ' 62 ' + top + '" stroke="#2E7D3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  if (grow >= 2) s += '<g transform="translate(62 31)"><path d="M0 0 C6 -8 15 -6 14 0 C10 4 4 4 0 0Z" fill="#5CC067" stroke="#2E7D3A" stroke-width="1.4"/></g>';
+  s += '<g transform="translate(62 ' + top + ') scale(' + k + ') rotate(' + dl + ')"><path d="M0 0 C-12 -13 -25 -7 -23 2 C-17 6 -6 6 0 0Z" fill="#3FA34D" stroke="#2E7D3A" stroke-width="1.5"/></g>';
+  s += '<g transform="translate(62 ' + (top - 3) + ') scale(' + k + ') rotate(' + dr + ')"><path d="M0 0 C10 -13 25 -9 23 0 C17 6 6 6 0 0Z" fill="#5CC067" stroke="#2E7D3A" stroke-width="1.5"/></g>';
+  if (grow >= 3) { const cy = top - 9; for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180; s += '<circle cx="' + (62 + 5.5 * Math.cos(a)).toFixed(1) + '" cy="' + (cy + 5.5 * Math.sin(a)).toFixed(1) + '" r="4.6" fill="#FF8FB1" stroke="#C3195D" stroke-width="1.2"/>'; } s += '<circle cx="62" cy="' + cy + '" r="3.6" fill="#FFC83D" stroke="#C3195D" stroke-width="1.2"/>'; }
+  return s;
+}
+function mascotSVG(mood, opt) {
+  opt = opt || {};
   const gid = "pg" + (++mascN);
   const ink = "#2A1020";
   let eyes, mouth, arms, extra = "";
@@ -691,12 +715,10 @@ function mascotSVG(mood) {
     mouth = '<path d="M51 89 Q60 99 69 89" stroke="' + ink + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
     arms = armsDown;
   }
-  return '<svg viewBox="0 0 124 132" aria-hidden="true" focusable="false">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 124 148" aria-hidden="true" focusable="false">' +
     '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8418A"/><stop offset="1" stop-color="#A3134C"/></linearGradient></defs>' +
     '<ellipse cx="62" cy="124" rx="32" ry="5" fill="rgba(0,0,0,.14)"/>' +
-    '<path d="M62 38 C62 30 63 24 62 16" stroke="#2E7D3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
-    '<path d="M62 22 C50 9 37 15 39 24 C45 28 56 28 62 22Z" fill="#3FA34D" stroke="#2E7D3A" stroke-width="1.5"/>' +
-    '<path d="M62 18 C72 5 87 9 85 18 C79 24 68 24 62 18Z" fill="#5CC067" stroke="#2E7D3A" stroke-width="1.5"/>' +
+    sproutSVG(opt.grow, opt.droop) +
     '<ellipse cx="48" cy="121" rx="10" ry="5.5" fill="#7E0E3A"/><ellipse cx="76" cy="121" rx="10" ry="5.5" fill="#7E0E3A"/>' +
     arms +
     '<path d="M62 36 C90 36 102 58 102 82 C102 106 86 119 62 119 C38 119 22 106 22 82 C22 58 34 36 62 36Z" fill="url(#' + gid + ')" stroke="#6E0C33" stroke-width="2.5"/>' +
@@ -705,8 +727,8 @@ function mascotSVG(mood) {
     '<ellipse cx="36" cy="86" rx="6.5" ry="4" fill="#FF8FB1" opacity=".85"/><ellipse cx="88" cy="86" rx="6.5" ry="4" fill="#FF8FB1" opacity=".85"/>' +
     '<g transform="translate(2 0)">' + eyes + mouth + "</g>" + extra + "</svg>";
 }
-function mascot(mood, cls) { const w = h("span", { class: "masc " + (cls || "") }); w.innerHTML = mascotSVG(mood); return w; }
-function say(mood, text, cls) { return h("div", { class: "bd " + (cls || "") }, mascot(mood), h("p", { class: "bubble" }, text)); }
+function mascot(mood, cls, opt) { const w = h("span", { class: "masc " + (cls || "") }); w.innerHTML = mascotSVG(mood, opt); return w; }
+function say(mood, text, cls, opt) { return h("div", { class: "bd " + (cls || "") }, mascot(mood, "", opt), h("p", { class: "bubble" }, text)); }
 
 /* ---------- v7.2 : l'univers de Pousse (icônes originales, style BD) ---------- */
 const ICO = (() => {
@@ -1045,7 +1067,7 @@ function showDelta(d) {
   st.querySelectorAll(".dchip").forEach((x) => x.remove());
   st.append(h("span", { class: "dchip " + (d < 0 ? "down" : "up") }, (d < 0 ? "▼ −" : "▲ +") + kg(Math.abs(d))));
 }
-function refreshAll() { syncQuestions(); renderSummary(); renderBottom(); renderBilan(); }
+function refreshAll() { { const pr = document.getElementById("presets"); if (pr) pr.hidden = nAnswered() > 0; } syncQuestions(); renderSummary(); renderBottom(); renderBilan(); }
 
 /* ---------------- Résumé (colonne de droite) ---------------- */
 function scrollToBilan() { $("#bilan").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }
@@ -1152,7 +1174,7 @@ function saveCard() {
   const b2 = h("button", { type: "button", class: "btn ghost small", onclick: () => shareData(b2, msg2) }, TX.shareBtn);
   const slot = h("div", { id: "histSlot", style: "margin-top:12px" });
   const c = historyCard(false); if (c) slot.append(c);
-  return h("div", { class: "card wide" }, h("h3", null, TX.saveH), h("p", { class: "muted" }, TX.saveP), h("div", { class: "savebtns" }, b1, b2), msg, msg2, slot);
+  return h("div", { class: "card wide" }, h("h3", null, TX.saveH), h("p", { class: "muted" }, TX.saveP), h("div", { class: "savebtns" }, b1, b2), msg, msg2, shareCardBox(), slot);
 }
 
 const FACTS = [["Midi, à la cafète", "wow", "burger", "Un burger au bœuf, c'est autant de CO₂ que 14 repas végés !"], ["Le soir, chez toi", "think", "thermo", "Et si je baissais d'un degré ? C'est −7 % d'énergie."], ["Révisions de nuit", "happy", "robot", "Une question à une IA émet bien moins qu'une heure de streaming."], ["Saint-Valentin", "wow", "rose", "Des roses néerlandaises sous serre chauffée émettent environ 6 fois plus que des roses du Kenya venues en avion !"], ["Week-end à Zurich", "cheer", "train", "En train plutôt qu'en voiture : environ 20 fois moins de CO₂."], ["Sous la douche", "oops", "shower", "Un an de douches de 10 minutes pèse plus qu'un aller-retour en avion pour Barcelone."], ["Shopping", "think", "jeans", "Un jean neuf, c'est autant de CO₂ que 6 ans de séries, 2 heures par jour."], ["Nouveau téléphone ?", "think", "phone", "Garder ton téléphone 4 ans au lieu d'1, c'est environ 60 kg de CO₂ en moins par an."], ["À la bibli", "happy", "bottle", "L'eau en bouteille émet plus de 500 fois plus que l'eau du robinet."], ["Soirée fondue", "wow", "fondue", "Une fondue (200 g de fromage) pèse autant que 3 repas au poulet."], ["Riz ou pâtes ?", "think", "rice", "Le riz émet environ 3 fois plus que les pâtes : les rizières inondées dégagent du méthane."], ["Aux courses", "wow", "meat", "1 kg de bœuf pèse plus qu'une année entière de tram pour aller à l'uni."]];
@@ -1165,6 +1187,75 @@ function drawStrip() {
   let more = document.getElementById("stripMore");
   if (!more) { more = h("button", { type: "button", class: "btn ghost small strip-more", id: "stripMore", onclick: () => drawStrip() }, "Autres histoires ↻"); st.after(more); }
 }
+
+/* ---------- v7.3 : comparaison, carte partageable ---------- */
+function vsCard() {
+  S.cmp = S.cmp && PRESETS[S.cmp] ? S.cmp : "moyen";
+  const me = compute(S.A), them = compute(PRESETS[S.cmp].a);
+  const rows = CATS.map((c) => ({ c, a: me.c[c.k].co2, b: them.c[c.k].co2 }));
+  const mx = Math.max(1, ...rows.map((r) => Math.max(r.a, r.b)));
+  const gap = rows.slice().sort((x, y) => Math.abs(y.a - y.b) - Math.abs(x.a - x.b))[0];
+  const p = (me.co2 / Math.max(1, them.co2) - 1) * 100;
+  const msg = (Math.abs(p) < 5 ? TX.vsSame : p < 0 ? TX.vsLess : TX.vsMore).replace("{p}", n0(Math.abs(p))).replace("{c}", gap.c.label.toLowerCase());
+  const chips = h("div", { class: "chips", style: "margin-top:10px" }, Object.entries(PRESETS).map(([k, pr]) => h("button", { type: "button", class: "chip" + (k === S.cmp ? " on" : ""), "aria-pressed": String(k === S.cmp), onclick: () => { S.cmp = k; const c = document.getElementById("vsCard"); if (c) c.replaceWith(vsCard()); } }, pic(pr.img), pr.name)));
+  const bar = (v, cls) => h("div", { class: "vsbar " + cls }, h("i", { style: "width:" + (v / mx * 72).toFixed(1) + "%" }), h("span", null, kg(v)));
+  return h("div", { class: "card wide", id: "vsCard" }, h("h3", null, TX.vsH), chips,
+    h("div", { class: "vslegend" }, h("span", null, h("i", { class: "me" }), TX.vsYou), h("span", null, h("i", { class: "them" }), PRESETS[S.cmp].name)),
+    h("div", { class: "vsrows" }, rows.map((r) => h("div", { class: "vsrow" }, h("div", { class: "vslab" }, pic(r.c.img), r.c.label), bar(r.a, "me"), bar(r.b, "them"))),
+      h("div", { class: "vsrow tot" }, h("div", { class: "vslab" }, TX.vsTot), h("div", { class: "vstot" }, h("b", null, kg(me.co2)), " vs ", kg(them.co2)))),
+    say(Math.abs(p) < 5 ? "happy" : p < 0 ? "cheer" : "think", msg, "", pousseState()));
+}
+function pousseState() {
+  const r = compute(S.A), base = S.baseline || r.co2, red = (1 - r.co2 / base) * 100, n = (S.on || []).length;
+  const avg = compute(PRESETS.moyen.a).co2;
+  return { grow: red >= 30 ? 3 : Math.min(2, n), droop: n === 0 && r.co2 > avg * 1.1 };
+}
+function growText() { const g = pousseState().grow, n = (S.on || []).length; return n === 0 ? TX.growTip : g >= 3 ? TX.grow3 : g >= 2 ? TX.grow2 : TX.grow1; }
+function svgImg(svg) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }); }
+function wrapText(ctx, text, maxW) { const words = String(text).split(" "), lines = []; let line = ""; for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; } if (line) lines.push(line); return lines; }
+async function makeShareCard() {
+  const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d"), r = compute(S.A), base = S.baseline || r.co2, red = (1 - r.co2 / base) * 100;
+  const cats = CATS.map((c) => ({ c, v: r.c[c.k].co2 })).sort((a, b) => b.v - a.v);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#C3195D"); g.addColorStop(1, "#4A0824"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(255,255,255,.06)"; for (let y = 0; y < H; y += 36) for (let x = (y / 36) % 2 ? 18 : 0; x < W; x += 36) { ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); }
+  const F1 = "'Source Sans 3', 'Helvetica Neue', Arial, sans-serif", FH = "'Patrick Hand', 'Comic Sans MS', " + F1;
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = "800 64px " + F1; ctx.fillText(TX.cardTitle, W / 2, 150);
+  ctx.globalAlpha = .8; ctx.font = "600 38px " + F1; ctx.fillText(fmtDate(todayStr()), W / 2, 210); ctx.globalAlpha = 1;
+  const st = pousseState(), bubble = growText();
+  const msg = (S.on || []).length ? bubble : (r.co2 < compute(PRESETS.moyen.a).co2 * 0.9 ? TX.heroLow.split("!")[0] + " !" : TX.growTip);
+  ctx.font = "44px " + FH; const lines = wrapText(ctx, msg, 760), bh = 60 + lines.length * 56, bx = 120, by = 280, bw = 840;
+  ctx.fillStyle = "#22121B"; ctx.beginPath(); ctx.roundRect(bx + 8, by + 8, bw, bh, 40); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.strokeStyle = "#22121B"; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 40); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W / 2 - 30, by + bh - 3); ctx.lineTo(W / 2, by + bh + 46); ctx.lineTo(W / 2 + 30, by + bh - 3); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.fillRect(W / 2 - 27, by + bh - 9, 54, 8);
+  ctx.fillStyle = "#22121B"; lines.forEach((l, i) => ctx.fillText(l, W / 2, by + 70 + i * 56));
+  try { const im = await svgImg(mascotSVG((S.on || []).length ? "cheer" : "happy", st)); const mh = 500, mw = mh * im.width / im.height || 470; ctx.drawImage(im, W / 2 - mw / 2, by + bh + 50, mw, mh); } catch (e) { }
+  const ny = by + bh + 720;
+  ctx.fillStyle = "#fff"; ctx.font = "900 190px " + F1; ctx.fillText(n0(r.co2), W / 2, ny);
+  ctx.font = "700 50px " + F1; ctx.fillText(TX.cardUnit, W / 2, ny + 70);
+  let y2 = ny + 170;
+  if ((S.on || []).length && red >= 0.5) { ctx.fillStyle = "#FFE45C"; ctx.beginPath(); ctx.roundRect(W / 2 - 300, y2 - 62, 600, 88, 44); ctx.fill(); ctx.fillStyle = "#22121B"; ctx.font = "800 52px " + F1; ctx.fillText(TX.cardLev.replace("{p}", n0(red)), W / 2, y2); y2 += 110; }
+  ctx.fillStyle = "#fff"; ctx.font = "600 44px " + F1; ctx.fillText(TX.cardBig.replace("{c}", cats[0].c.label.toLowerCase()), W / 2, y2);
+  ctx.font = "800 54px " + F1; ctx.fillText(TX.cardCta, W / 2, H - 200); ctx.fillStyle = "#FFE45C"; ctx.font = "900 60px " + F1; ctx.fillText(TX.cardUrl, W / 2, H - 125);
+  ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = "600 32px " + F1; ctx.fillText(TX.cardFoot, W / 2, H - 60);
+  return await new Promise((res) => cv.toBlob(res, "image/png"));
+}
+function shareCardBox() {
+  const out = h("div", { class: "sharebox" });
+  const btn = h("button", { type: "button", class: "btn small", onclick: async () => {
+    btn.disabled = true;
+    try {
+      const blob = await makeShareCard(); const url = URL.createObjectURL(blob); const file = new File([blob], "mon2040.png", { type: "image/png" });
+      const acts = h("div", { class: "savebtns" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) acts.append(h("button", { type: "button", class: "btn small", onclick: () => navigator.share({ files: [file], title: TX.cardTitle }).catch(() => { }) }, TX.cardShare));
+      acts.append(h("a", { class: "btn ghost small", href: url, download: "mon2040.png", style: "text-decoration:none" }, TX.cardDl));
+      out.replaceChildren(h("img", { src: url, alt: TX.cardTitle, class: "sharepic" }), acts, h("p", { class: "small" }, TX.cardHint));
+    } catch (e) { out.textContent = "—"; } finally { btn.disabled = false; }
+  } }, TX.cardBtn);
+  return h("div", null, btn, out);
+}
+
 /* ---------------- Bilan ---------------- */
 function renderBilan() {
   const box = $("#bilan");
@@ -1193,13 +1284,13 @@ function renderBilan() {
     h("div", { class: "hero-nums" },
       h("div", { class: "stat co2" }, h("span", { class: "v" }, n0(r.co2)), h("span", { class: "u" }, "kg de CO₂e par an"), h("p", { class: "delta " + (dc > 1 ? "up" : dc < -1 ? "down" : "") }, dtxt(dc))),
       h("div", { class: "stat nrg" }, h("span", { class: "v" }, n0(r.kwh)), h("span", { class: "u" }, "kWh d'énergie par an"), h("p", { class: "delta " + (dk > 1 ? "up" : dk < -1 ? "down" : "") }, dtxt(dk)))),
-    h("p", { class: "muted", style: "margin-top:12px" }, "≈ " + area(r.co2 / 1000 * F.iceM2PerT) + " de banquise arctique par an · il faudrait " + n0(r.co2 / F.treeKg) + " arbres pour absorber ton CO₂"), say(dc < -10 ? "cheer" : dc > 10 ? "think" : "happy", dc < -10 ? TX.heroLow : dc > 10 ? TX.heroHigh : TX.heroMid));
+    h("p", { class: "muted", style: "margin-top:12px" }, "≈ " + area(r.co2 / 1000 * F.iceM2PerT) + " de banquise arctique par an · il faudrait " + n0(r.co2 / F.treeKg) + " arbres pour absorber ton CO₂"), say(dc < -10 ? "cheer" : dc > 10 ? "think" : "happy", dc < -10 ? TX.heroLow : dc > 10 ? TX.heroHigh : TX.heroMid, "", pousseState()));
 
   const red = (1 - r.co2 / S.baseline) * 100;
   const pct = Math.max(0, Math.min(100, red / 40 * 100));
-  const defi = h("div", { class: "card" },
-    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, "Défi −30 %"), pic("target", "ico-h")),
-    h("p", { class: "muted" }, TX.defiP), say(hasOn ? "cheer" : "wave", hasOn ? TX.leverOn.replace("{p}", n0(red)) : TX.leverOff),
+  const defi = h("div", { class: "card wide" },
+    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, TX.levH), pic("target", "ico-h")),
+    h("p", { class: "muted" }, TX.defiP), say(hasOn ? "cheer" : "wave", hasOn ? TX.leverOn.replace("{p}", n0(red)) + " " + growText() : TX.leverOff + " " + TX.growTip, "", pousseState()),
     h("div", { class: "prog" }, h("div", { class: "fill" + (red >= 30 ? " ok" : ""), style: "width:" + pct + "%" }), h("div", { class: "goal", style: "left:75%" }, h("span", null, "−30 %"))),
     h("p", { style: "margin-top:14px;font-weight:800" }, red >= 30 ? "Défi réussi : −" + n0(red) + " % !" : red >= 0.5 ? "−" + n0(red) + " % pour l'instant" : "0 % pour l'instant"),
     lv.length ? lv.map((l, i) => { const on = (S.on || []).includes(LEVERS.findIndex((x) => x.t === l.t)); return h("div", { class: "lever" + (on ? " on" : "") }, pic(l.img), h("div", null, h("div", { class: "t" }, (i + 1) + ". " + l.t), h("div", { class: "s" }, "−" + kg(l.save) + " de CO₂e par an (−" + n0(l.save / base0.co2 * 100) + " %)")),
@@ -1217,7 +1308,7 @@ function renderBilan() {
     h("p", { style: "margin-top:10px" }, h("label", { for: "students" }, "Nombre d'étudiant·e·s : "), inp),
     h("p", { class: "small", style: "margin-top:10px;color:#fff;opacity:.8" }, "Illustration : ton profil multiplié par le nombre d'étudiant·e·s. Ce n'est pas une estimation du bilan réel de l'UNIGE."));
 
-  const chart = h("div", { class: "card wide" }, h("h3", null, "D'ici 2040"),
+  const chart = h("div", { class: "card wide" }, h("h3", { style: "margin-top:18px" }, "D'ici 2040"),
     h("div", { class: "chart-wrap" }),
     h("div", { class: "legend" }, h("span", null, h("i", { style: "background:var(--ember)" }), "Tes habitudes actuelles"), hasOn ? h("span", null, h("i", { style: "background:var(--lake)" }), TX.legendLev) : h("span", { class: "small" }, TX.chartHint)),
     h("p", { class: "muted", style: "margin-top:10px" }, cumText(base0.co2, better.co2)));
@@ -1226,9 +1317,12 @@ function renderBilan() {
     h("div", { class: "chips", style: "margin-top:12px" }, presetChips()),
     h("div", { class: "row", style: "margin-top:16px" }, h("button", { type: "button", class: "btn ghost small", onclick: restart }, "Recommencer le questionnaire")));
 
-  box.replaceChildren(h("div", { class: "bilan-grid" }, hero, defi, chart, saveCard(), coll, ticketCard(), compare, h("div", { class: "card wide" }, sourcesBlock())));
+  defi.append(...[...chart.childNodes]); { const hh = defi.querySelector("h3"); }
+  const more = h("details", { class: "card wide more" }, h("summary", null, TX.moreH), h("div", { class: "in" }, coll, ticketCard(), h("p", null, h("a", { href: "#methode" }, TX.methodLink))));
+  const coach = coachState === "off" ? null : coachCard();
+  box.replaceChildren(h("div", { class: "bilan-grid" }, hero, defi, coach, saveCard(), vsCard(), more, h("div", { class: "card wide" }, h("div", { class: "row" }, h("button", { type: "button", class: "btn ghost small", onclick: restart }, TX.restart), h("a", { href: "#methode", class: "small" }, TX.methodLink)))));
   window.scrollTo(0, keep);
-  requestAnimationFrame(() => drawChart(chart.querySelector(".chart-wrap"), base0.co2, better.co2));
+  requestAnimationFrame(() => drawChart(defi.querySelector(".chart-wrap"), base0.co2, better.co2));
 }
 function cumText(a, b) {
   const ca = a * 15 / 1000, cb = b * 15 / 1000;
@@ -1298,7 +1392,7 @@ let sampleFn = null, coachState = "loading", coachCtl = null;
 (async () => {
   try { const c = window.claude; sampleFn = c && typeof c.use === "function" ? await c.use("sample") : null; } catch (e) { sampleFn = null; }
   coachState = sampleFn ? "on" : "off";
-  const box = document.getElementById("coach"); if (box) box.replaceWith(coachCard());
+  const box = document.getElementById("coach"); if (box) { if (coachState === "off") box.remove(); else box.replaceWith(coachCard()); }
 })();
 function profileText() {
   const r = compute(S.A), a = full(S.A), lv = topLevers(S.A);
@@ -1311,20 +1405,18 @@ function profileText() {
     "Repères : l'UNIGE compte " + S.students + " étudiant·e·s ; ≈ 3 m² de banquise arctique fondent par tonne de CO2 ; un arbre absorbe ≈ 25 kg de CO2 par an.";
 }
 function coachCard() {
-  const out = h("div", { class: "ai-out", hidden: !S.ai.text }, S.ai.text);
-  if (S.ai.kind === "paper") out.classList.add("paper");
-  const btnA = h("button", { type: "button", class: "btn small", onclick: () => ask("coach") }, pic("robot"), "Analyse mes choix");
-  const btnP = h("button", { type: "button", class: "btn ghost small", onclick: () => ask("paper") }, pic("news"), "La une de 2040");
-  const stop = h("button", { type: "button", class: "btn ghost small", hidden: true, onclick: () => coachCtl && coachCtl.abort() }, "Arrêter");
-  const input = h("input", { type: "text", id: "aiq", placeholder: "Pose ta question au coach…", "aria-label": "Ta question au coach" });
-  const send = h("button", { type: "button", class: "btn small", onclick: () => { const q = input.value.trim(); if (q) { ask("chat", q); input.value = ""; } } }, "Envoyer");
+  const out = h("p", { class: "bubble coach-out", hidden: !S.ai.text }, S.ai.text);
+  const btnA = h("button", { type: "button", class: "btn small", onclick: () => ask("coach") }, TX.coachA);
+  const btnP = h("button", { type: "button", class: "btn ghost small", onclick: () => ask("paper") }, TX.coachB);
+  const stop = h("button", { type: "button", class: "btn ghost small", hidden: true, onclick: () => coachCtl && coachCtl.abort() }, TX.coachStop);
+  const input = h("input", { type: "text", id: "aiq", placeholder: TX.coachPh, "aria-label": TX.coachPh });
+  const send = h("button", { type: "button", class: "btn small", onclick: () => { const q = input.value.trim(); if (q) { ask("chat", q); input.value = ""; } } }, TX.coachSend);
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); send.click(); } });
-  const na = h("p", { class: "muted", hidden: coachState !== "off", style: "margin-top:10px" }, "Le coach IA fonctionne quand la page est ouverte dans Claude avec un compte connecté. Le simulateur, lui, marche partout.");
-  const card = h("div", { class: "card", id: "coach" },
-    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, "Coach IA"), pic("robot", "ico-h")),
-    h("p", { class: "muted" }, "L'IA ne choisit pas à ta place : elle commente tes réponses avec les chiffres du simulateur, te lance un défi, ou écrit la une du journal de 2040 que tes choix produiraient."),
+  const card = h("div", { class: "card wide", id: "coach" },
+    h("h3", null, TX.coachH), h("p", { class: "muted" }, TX.coachP),
     h("div", { class: "row", style: "margin-top:12px" }, btnA, btnP, stop),
-    h("div", { class: "ai-ask" }, input, send), out, na);
+    h("div", { class: "ai-ask" }, input, send),
+    h("div", { class: "bd" }, mascot(S.ai.busy ? "think" : "happy", "", pousseState()), out));
   const dis = coachState !== "on" || S.ai.busy;
   [btnA, btnP, send, input].forEach((b) => { b.disabled = dis; });
   card._refs = { out, btnA, btnP, stop, send, input };
@@ -1336,18 +1428,18 @@ async function ask(kind, question) {
   const R = card._refs;
   S.ai.busy = true; S.ai.kind = kind;
   [R.btnA, R.btnP, R.send, R.input].forEach((b) => { b.disabled = true; });
-  R.stop.hidden = false; R.out.hidden = false; R.out.classList.toggle("paper", kind === "paper"); R.out.textContent = "Réflexion…";
+  R.stop.hidden = false; R.out.hidden = false; R.out.classList.toggle("paper", kind === "paper"); R.out.textContent = TX.coachThink;
   const data = profileText();
   let input;
   if (kind === "coach") {
-    input = "Tu es un coach climat bienveillant mais franc pour des étudiant·e·s de l'Université de Genève. Voici les réponses et le bilan d'un·e étudiant·e calculés par un simulateur (ordres de grandeur suisses).\n" + data +
+    input = "Tu es Pousse, la petite mascotte du simulateur (une pousse bordeaux avec deux feuilles sur la tête). Tu parles à la première personne, avec chaleur et une pointe d'humour, en tutoyant. Tu es un coach climat bienveillant mais franc pour des étudiant·e·s de l'Université de Genève. Voici les réponses et le bilan d'un·e étudiant·e calculés par un simulateur (ordres de grandeur suisses).\n" + data +
       "\nRéponds en français, en 120 mots maximum, sans titre ni markdown, en 3 courts paragraphes :\n1) Ce qui pèse le plus et pourquoi, en t'appuyant sur les chiffres fournis (n'invente aucun autre chiffre).\n2) Un défi concret et réaliste pour les 30 prochains jours, qui ne sacrifie pas ce qui compte pour un·e étudiant·e (études, Erasmus, vie sociale).\n3) Une seule question ouverte qui fait réfléchir l'étudiant·e à ses arbitrages.";
   } else if (kind === "paper") {
-    input = "Écris la une fictive d'un journal genevois daté du 18 novembre 2040, imaginant les conséquences si les " + S.students + " étudiant·e·s de l'UNIGE avaient vécu de 2026 à 2040 exactement selon ce profil :\n" + data +
+    input = "Tu es Pousse, la mascotte du simulateur, et tu joues au journaliste. Écris la une fictive d'un journal genevois daté du 18 novembre 2040, imaginant les conséquences si les " + S.students + " étudiant·e·s de l'UNIGE avaient vécu de 2026 à 2040 exactement selon ce profil :\n" + data +
       "\nFormat en français, sans markdown : une ligne TITRE en majuscules, une ligne de sous-titre, puis un article de 90 mots maximum, concret et vivant (Genève, le lac, les TPG, le campus), cohérent avec les chiffres fournis (positif si le profil est sobre, préoccupant s'il est lourd). N'invente pas de nouveaux chiffres précis. Termine par une phrase sur la décision de 2026 qui a tout changé. Fais comprendre que c'est un scénario imaginé.";
   } else {
     S.ai.chat.push({ role: "user", content: question });
-    const rules = "Tu es le coach du simulateur « Ma journée → Mon 2040 » (hackathon hackademIA, Université de Genève). Réponds en français, en 100 mots maximum, sans markdown. Utilise uniquement les chiffres ci-dessous, n'en invente aucun ; si une information manque, dis-le. Ton encourageant, jamais moralisateur. Si la question sort du sujet (énergie, climat, choix du quotidien), ramène gentiment au simulateur.\nDONNÉES :\n" + data;
+    const rules = "Tu es Pousse, la petite mascotte (une pousse bordeaux) et coach du simulateur « Ma journée → Mon 2040 » (hackathon hackademIA, Université de Genève). Réponds en français, en 100 mots maximum, sans markdown. Utilise uniquement les chiffres ci-dessous, n'en invente aucun ; si une information manque, dis-le. Ton encourageant, jamais moralisateur. Si la question sort du sujet (énergie, climat, choix du quotidien), ramène gentiment au simulateur.\nDONNÉES :\n" + data;
     input = [{ role: "user", content: rules }].concat(S.ai.chat.slice(-8));
   }
   coachCtl = new AbortController();
@@ -1383,6 +1475,7 @@ function restart() {
 
 /* ---------------- Sources ---------------- */
 const SOURCES = [
+  ["Jeu Devine : recharger un téléphone ≈ 6,5 kWh par an, pertes du chargeur comprises (ordre de grandeur).", null, true],
   ["Jeu Devine : aliments par kg (bœuf, agneau, fromage, chocolat noir, café, crevettes, poulet, porc, riz, tofu, lait, tomates, blé, bananes, lait d'avoine), Poore et Nemecek, Science, 2018, via Our World in Data.", "https://ourworldindata.org/grapher/ghg-per-kg-poore"],
   ["Jeu Devine : roses du Kenya contre roses néerlandaises sous serre (Williams, Cranfield University, 2007).", null, true],
   ["Jeu Devine : sapin naturel ≈ 3,5 kg, sapin artificiel de 2 m ≈ 40 kg CO₂e (Carbon Trust).", "https://www.carbontrust.com/news-and-insights/news/what-is-the-carbon-footprint-of-a-real-christmas-tree"],
@@ -1449,44 +1542,39 @@ const D = {
   choc: 46.65, cheese: 23.88, coffee: 28.53, milk: 3.15, oat: 0.9, prawns: 26.87, chicken: 9.87, tofu: 3.16,
   beef: 99.48, lamb: 39.72, pork: 12.31, rice: 4.45, wheat: 1.57, banana: 0.86, tomato: 2.09, tapL: 0.0003,
   roseNL: 35 / 12, roseKE: 6 / 12, treeReal: 3.5, treeFake: 40, jeans: 33.4, laptop: 156,
-  dryerKWh: 2.5, consoleKWh: 0.2, fridgeKWh: 150, coffeeG: 7
+  dryerKWh: 2.5, consoleKWh: 0.2, fridgeKWh: 150, coffeeG: 7, chargeKWh: 6.5
 };
 const POOL = [
-    { id: "bcn-douche", a: ["✈️", "1 aller-retour Genève–Barcelone en avion", F.euKm * F.euKg], b: ["🚿", "1 an de douches de 10 minutes", 10 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg] },
-    { id: "boeuf-voiture", a: ["🥩", "1 an de bœuf 3 fois par semaine (au lieu de végé)", 3 * 52 * (F.meal.red - F.meal.veg)], b: ["🚗", "1 an de voiture pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.car.co2] },
+    { id: "bcn-douche", a: ["✈️", "1 aller-retour Genève–Barcelone en avion", F.euKm * F.euKg], b: ["🚿", "1 an de douches de 10 minutes", 10 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg], note: "L'eau chaude, c'est de l'énergie tous les jours. 10 minutes × 365 jours, ça finit par dépasser un vol !" },
+    { id: "boeuf-voiture", a: ["🥩", "1 an de bœuf 3 fois par semaine (au lieu de végé)", 3 * 52 * (F.meal.red - F.meal.veg)], b: ["🚗", "1 an de voiture pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.car.co2], note: "Les vaches rejettent du méthane en digérant : le bœuf pèse très lourd, même face à la voiture." },
     { id: "ia-chauffage", a: ["🤖", "1 an de questions à une IA (15 par jour)", 15 * 365 * F.aiKWh * F.elec], b: ["🌡️", "Chauffer à 22 °C au lieu de 20 °C pendant 1 an", F.area * F.heatPerM2 * F.perDegree * 2 / F.gasEff * F.gasKg], note: "L'électricité suisse est très peu carbonée : les écrans pèsent peu, le chauffage au gaz beaucoup." },
-    { id: "tel-tram", a: ["📱", "Changer de téléphone chaque année au lieu de tous les 4 ans", F.phoneKg - F.phoneKg / 4], b: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2] },
-    { id: "bouteille-reseaux", a: ["🧴", "1 an d'une bouteille en plastique par jour", 365 * F.bottleKg], b: ["🤳", "1 an de réseaux sociaux, 3 heures par jour", 3 * 365 * F.socialKWh * F.elec] },
-    { id: "livraison-moto", a: ["🛵", "1 livraison de repas par semaine pendant 1 an", 52 * F.delivKg], b: ["🏍️", "1 an de moto pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.scooter.co2] },
-    { id: "habits-series", a: ["👕", "5 vêtements neufs", 5 * F.clothesNew], b: ["📺", "1 an de séries, 2 heures par jour", 2 * 365 * F.streamKWh * F.elec] },
-    { id: "chocolat-voiture", a: ["🍫", "Une tablette de chocolat noir (100 g)", 0.1 * D.choc], b: ["🚗", "10 km seul·e en voiture", 10 * F.modes.car.co2], note: "Le cacao pousse souvent sur des terres déboisées : c'est ce qui pèse, pas le transport." },
+    { id: "tel-tram", a: ["📱", "Changer de téléphone chaque année au lieu de tous les 4 ans", F.phoneKg - F.phoneKg / 4], b: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], note: "Fabriquer un téléphone émet bien plus que l'utiliser. Le garder longtemps, c'est ça qui compte." },
+    { id: "bouteille-reseaux", a: ["🧴", "1 an d'une bouteille en plastique par jour", 365 * F.bottleKg], b: ["🤳", "1 an de réseaux sociaux, 3 heures par jour", 3 * 365 * F.socialKWh * F.elec], note: "Le plastique se fabrique avec du pétrole, et l'électricité suisse est très propre : la bouteille gagne." },
+    { id: "livraison-moto", a: ["🛵", "1 livraison de repas par semaine pendant 1 an", 52 * F.delivKg], b: ["🏍️", "1 an de moto pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.scooter.co2], note: "Une moto tous les jours, ça fait beaucoup de km. Une livraison par semaine pèse moins qu'on croit." },
+    { id: "habits-series", a: ["👕", "5 vêtements neufs", 5 * F.clothesNew], b: ["📺", "1 an de séries, 2 heures par jour", 2 * 365 * F.streamKWh * F.elec], note: "Coton, teinture, transport : un vêtement neuf pèse autour de 10 kg. Les séries, presque rien en Suisse." },
+    { id: "chocolat-voiture", a: ["🍫", "Une tablette de chocolat noir (100 g)", 0.1 * D.choc], b: ["🚗", "10 km seul·e en voiture", 10 * F.modes.car.co2], note: "Le cacao pousse souvent sur des terres déboisées : c'est ça qui pèse, pas le transport." },
     { id: "fondue-poulet", a: ["🫕", "Une fondue (200 g de fromage par personne)", 0.2 * D.cheese], b: ["🍗", "Un repas au poulet", F.meal.white], note: "Il faut environ 10 litres de lait pour 1 kg de fromage : le fromage pèse plus que le poulet." },
-    { id: "cafe-smartphone", a: ["☕", "1 an de café, 2 tasses par jour", 2 * 365 * D.coffeeG / 1000 * D.coffee], b: ["📱", "Un smartphone neuf (fabrication)", F.phoneKg] },
-    { id: "lait-tram", a: ["🥛", "1 an d'un verre de lait de vache par jour", 365 * 0.25 * D.milk], b: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2] },
+    { id: "cafe-smartphone", a: ["☕", "1 an de café, 2 tasses par jour", 2 * 365 * D.coffeeG / 1000 * D.coffee], b: ["📱", "Un smartphone neuf (fabrication)", F.phoneKg], note: "Le café pousse souvent sur des terres déboisées. Deux tasses par jour, ça s'accumule !" },
+    { id: "lait-tram", a: ["🥛", "1 an d'un verre de lait de vache par jour", 365 * 0.25 * D.milk], b: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], note: "Le lait vient des vaches, donc du méthane. Le tram roule à l'électricité suisse, très propre." },
     { id: "crevettes-poulet", a: ["🦐", "1 kg de crevettes d'élevage", D.prawns], b: ["🍗", "1 kg de poulet", D.chicken], note: "Les fermes à crevettes remplacent souvent des mangroves, qui stockaient beaucoup de carbone." },
     { id: "roses", a: ["🌷", "12 roses cultivées sous serre chauffée aux Pays-Bas", 12 * D.roseNL], b: ["✈️", "12 roses du Kenya, venues en avion", 12 * D.roseKE], note: "Surprise : chauffer une serre en hiver émet plus que l'avion depuis le Kenya, où les roses poussent au soleil." },
-    { id: "sapin", a: ["🎄", "Un sapin en plastique utilisé un seul Noël", D.treeFake], b: ["🌲", "Un vrai sapin, composté après Noël", D.treeReal], note: "Un sapin en plastique devient intéressant seulement s'il sert une dizaine d'années." },
-    { id: "jean-series", a: ["👖", "Un jean neuf", D.jeans], b: ["📺", "1 an de séries, 2 heures par jour", 2 * 365 * F.streamKWh * F.elec] },
-    { id: "laptop-londres", a: ["💻", "Un ordinateur portable neuf (fabrication)", D.laptop], b: ["✈️", "1 aller-retour Genève–Londres en avion", 2 * 750 * F.euKg] },
-    { id: "zurich-train-voiture", a: ["🚆", "Genève–Zurich aller-retour en train", 2 * 280 * F.trainKg], b: ["🚗", "Genève–Zurich aller-retour seul·e en voiture", 2 * 280 * F.modes.car.co2] },
-    { id: "paris-douches", a: ["✈️", "1 aller-retour Genève–Paris en avion", 2 * 410 * F.euKg], b: ["🚿", "1 an de douches de 15 minutes", 15 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg], note: "Une longue douche quotidienne au gaz, c'est de l'eau chaude tous les jours de l'année." },
-    { id: "bain-douche", a: ["🛁", "Un bain", F.bathL * F.waterKWhPerL / F.gasEff * F.gasKg], b: ["🚿", "Une douche de 5 minutes", 5 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg] },
+    { id: "sapin", a: ["🎄", "Un sapin en plastique utilisé un seul Noël", D.treeFake], b: ["🌲", "Un vrai sapin, composté après Noël", D.treeReal], note: "Un sapin en plastique ne devient intéressant que s'il sert une dizaine d'années." },
+    { id: "jean-series", a: ["👖", "Un jean neuf", D.jeans], b: ["📺", "1 an de séries, 2 heures par jour", 2 * 365 * F.streamKWh * F.elec], note: "Un jean, c'est des milliers de litres d'eau et beaucoup d'énergie. Garde-le longtemps !" },
+    { id: "laptop-londres", a: ["💻", "Un ordinateur portable neuf (fabrication)", D.laptop], b: ["✈️", "1 aller-retour Genève–Londres en avion", 2 * 750 * F.euKg], note: "L'avion brûle du kérosène, et ses traînées réchauffent aussi. Même un ordi neuf pèse moins." },
+    { id: "paris-douches", a: ["✈️", "1 aller-retour Genève–Paris en avion", 2 * 410 * F.euKg], b: ["🚿", "1 an de douches de 15 minutes", 15 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg], note: "Une longue douche au gaz chaque jour, c'est de l'eau chaude tous les jours de l'année." },
     { id: "riz-pates", a: ["🍚", "1 kg de riz", D.rice], b: ["🍝", "1 kg de pâtes", D.wheat], note: "Les rizières inondées dégagent du méthane, un gaz à effet de serre puissant." },
-    { id: "tofu-fromage", a: ["🧈", "1 kg de tofu", D.tofu], b: ["🧀", "1 kg de fromage", D.cheese] },
-    { id: "tomates-bananes", a: ["🍅", "1 kg de tomates (moyenne mondiale)", D.tomato], b: ["🍌", "1 kg de bananes venues d'Amérique latine en bateau", D.banana], note: "Le bateau émet très peu par kilo. Les tomates sont souvent cultivées sous serre chauffée." },
-    { id: "agneau-porc", a: ["🐑", "1 kg d'agneau", D.lamb], b: ["🐖", "1 kg de porc", D.pork] },
-    { id: "console-fondue", a: ["🎮", "1 an de console, 2 heures par jour", 2 * 365 * D.consoleKWh * F.elec], b: ["🫕", "Une fondue (200 g de fromage par personne)", 0.2 * D.cheese] },
-    { id: "sechelinge-voiture", a: ["🧺", "1 an de sèche-linge, 3 machines par semaine", 3 * 52 * D.dryerKWh * F.elec], b: ["🚗", "100 km seul·e en voiture", 100 * F.modes.car.co2] },
-    { id: "newyork-chauffage", a: ["✈️", "1 aller-retour Genève–New York en avion", F.longKm * F.longKg], b: ["🔥", "Chauffer un studio de 30 m² au gaz pendant 1 an", F.area * F.heatPerM2 / F.gasEff * F.gasKg] },
-    { id: "burger-lausanne", a: ["🍔", "Un burger au bœuf", F.meal.red], b: ["🚗", "Genève–Lausanne seul·e en voiture (aller simple)", 62 * F.modes.car.co2] },
-    { id: "colis-smartphone", a: ["📦", "1 colis livré par semaine pendant 1 an", 52 * F.parcelKg], b: ["📱", "Un smartphone neuf (fabrication)", F.phoneKg] },
-    { id: "velo-chocolat", a: ["🚲", "1 an de vélo électrique pour l'uni (8 km par jour)", 8 * F.days * F.weeks * F.modes.ebike.co2], b: ["🍫", "1 tablette de chocolat par semaine pendant 1 an", 52 * 0.1 * D.choc] },
-    { id: "frigo-agneau", a: ["🧊", "Un frigo allumé pendant 1 an", D.fridgeKWh * F.elec], b: ["🐑", "500 g d'agneau", 0.5 * D.lamb] },
-    { id: "cafe-chauffage", a: ["☕", "1 an d'un café par jour", 365 * D.coffeeG / 1000 * D.coffee], b: ["🌡️", "Chauffer à 21 °C au lieu de 20 °C pendant 1 an", F.area * F.heatPerM2 * F.perDegree / F.gasEff * F.gasKg] },
-    { id: "lait-avoine", a: ["🥛", "1 an d'un verre de lait de vache par jour", 365 * 0.25 * D.milk], b: ["🌾", "1 an d'un verre de lait d'avoine par jour", 365 * 0.25 * D.oat] },
-    { id: "reseaux-rose", a: ["🤳", "1 an de réseaux sociaux, 3 heures par jour", 3 * 365 * F.socialKWh * F.elec], b: ["🌷", "Une seule rose cultivée sous serre aux Pays-Bas", D.roseNL] },
-    { id: "tram-boeuf", a: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], b: ["🥩", "1 kg de bœuf", D.beef], note: "Un kilo de bœuf pèse plus qu'une année entière de tram." },
-    { id: "bouteille-robinet", a: ["🧴", "1 an d'eau en bouteille (une bouteille par jour)", 365 * F.bottleKg], b: ["🚰", "1 an d'eau du robinet (même quantité)", 365 * 0.5 * D.tapL] }
+    { id: "tomates-bananes", a: ["🍅", "1 kg de tomates (moyenne mondiale)", D.tomato], b: ["🍌", "1 kg de bananes venues d'Amérique latine en bateau", D.banana], note: "Le bateau émet très peu par kilo. Les tomates, elles, poussent souvent sous serre chauffée." },
+    { id: "sechelinge-voiture", a: ["🧺", "1 an de sèche-linge, 3 machines par semaine", 3 * 52 * D.dryerKWh * F.elec], b: ["🚗", "100 km seul·e en voiture", 100 * F.modes.car.co2], note: "Un sèche-linge, c'est un gros radiateur : 3 fois par semaine, ça dépasse 100 km de voiture. Le fil à linge, c'est zéro." },
+    { id: "newyork-chauffage", a: ["✈️", "1 aller-retour Genève–New York en avion", F.longKm * F.longKg], b: ["🔥", "Chauffer un studio de 30 m² au gaz pendant 1 an", F.area * F.heatPerM2 / F.gasEff * F.gasKg], note: "Un vol long-courrier brûle des tonnes de kérosène en quelques heures. Une année de chauffage pèse 3 fois moins." },
+    { id: "burger-lausanne", a: ["🍔", "Un seul burger au bœuf", F.meal.red], b: ["🚗", "Genève–Lausanne seul·e en voiture (aller simple)", 62 * F.modes.car.co2], note: "La voiture gagne, mais de peu : un seul burger, c'est déjà la moitié du trajet jusqu'à Lausanne !" },
+    { id: "velo-chocolat", a: ["🚲", "1 an de vélo électrique pour l'uni (8 km par jour)", 8 * F.days * F.weeks * F.modes.ebike.co2], b: ["🍫", "1 tablette de chocolat par semaine pendant 1 an", 52 * 0.1 * D.choc], note: "Le vélo électrique ne consomme presque rien. Le chocolat chaque semaine, lui, s'accumule." },
+    { id: "cafe-chauffage", a: ["☕", "1 an d'un café par jour", 365 * D.coffeeG / 1000 * D.coffee], b: ["🌡️", "Chauffer à 21 °C au lieu de 20 °C pendant 1 an", F.area * F.heatPerM2 * F.perDegree / F.gasEff * F.gasKg], note: "Un seul café par jour pèse plus qu'un degré de chauffage en plus. Le café, c'est sérieux !" },
+    { id: "tram-boeuf", a: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], b: ["🥩", "1 kg de bœuf", D.beef], note: "Un seul kilo de bœuf pèse plus qu'une année entière de tram." },
+    { id: "charge-chocolat", a: ["🔌", "Recharger ton téléphone tous les jours pendant 1 an", D.chargeKWh * F.elec], b: ["🍫", "Une seule tablette de chocolat noir", 0.1 * D.choc], note: "Recharger ton téléphone ne coûte presque rien en CO₂, surtout avec l'électricité suisse." },
+    { id: "series-burger", a: ["📺", "1 an de séries, 2 heures par jour", 2 * 365 * F.streamKWh * F.elec], b: ["🍔", "Un seul burger au bœuf", F.meal.red], note: "Un an de séries pèse moins qu'un seul burger. En Suisse, les écrans ne sont vraiment pas le problème !" },
+    { id: "train-burger", a: ["🚆", "100 km en train CFF", 100 * F.trainKg], b: ["🍔", "Un seul burger au bœuf", F.meal.red], note: "Les CFF roulent surtout à l'hydroélectricité : 100 km de train, c'est presque rien." },
+    { id: "fabrique-charge", a: ["🏭", "Fabriquer un smartphone", F.phoneKg], b: ["🔌", "Le recharger tous les jours pendant 10 ans", 10 * D.chargeKWh * F.elec], note: "Presque tout le CO₂ d'un téléphone vient de sa fabrication, pas de sa recharge." },
+    { id: "ski-tram", a: ["⛷️", "Un week-end de ski à Verbier, seul·e en voiture (aller-retour)", 2 * 160 * F.modes.car.co2], b: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], note: "Un seul week-end de ski en voiture pèse plus que toute une année de tram !" }
   ];
 const GAME_N = 10;
 let GAME = null, gi = 0, gs = 0, glock = false, gpicks = [], gstats = null, gsaved = false;
@@ -1533,7 +1621,7 @@ function drawGame() {
     const r = Math.max(G.a[2], G.b[2]) / Math.max(0.001, Math.min(G.a[2], G.b[2]));
     const st = gstats && gstats.by[G.id];
     why.replaceChildren(mascot(ok ? "cheer" : "oops", "masc-s"), h("div", null, ...[(ok ? "✅ Bien vu ! " : "❌ Raté ! ") + (r < 1.15 ? "Presque égalité : les deux pèsent à peu près pareil." : "C'est environ " + (r >= 10 ? n0(r) : n1(r)) + " fois plus."),
-      G.note ? h("span", { style: "display:block;margin-top:6px" }, G.note) : null,
+      G.note ? h("p", { class: "bubble" }, G.note) : null,
       st && st.n >= 5 ? h("span", { style: "display:block;margin-top:6px;font-weight:700" }, Math.round(st.ok / st.n * 100) + " %" + " des joueur·euse·s ont trouvé.") : null].filter(Boolean)));
     next.hidden = false;
   }
@@ -1562,7 +1650,7 @@ function statusCard() {
     say("happy", TX.status),
     h("div", { class: "opts", style: "margin-top:12px" }, STATUS.map((s) => h("button", { type: "button", class: "opt", "aria-pressed": String(S.status === s.k), onclick: () => setStatus(s.k) }, pic(s.i), h("span", { class: "t" }, s.l)))),
     h("div", { class: "row", style: "margin-top:12px" }, h("span", { class: "small", style: "font-weight:800" }, "Faculté ou service :"), sel),
-    h("p", { class: "small", style: "margin-top:8px" }, "Ça sert à comparer les groupes dans les données ouvertes (anonymes). Les questions sur les voyages professionnels ne s'affichent que pour le personnel."));
+    h("p", { class: "small", style: "margin-top:8px" }, "Ça sert à comparer les groupes dans les données ouvertes (anonymes)."));
 }
 function setStatus(k) {
   S.status = k;
@@ -1785,7 +1873,7 @@ function boot(data) {
     gi = transfer.gi;
     gs = transfer.gs;
   }
-  $("#presets").replaceChildren(h("span", { class: "small", style: "font-weight:800" }, "Ou teste un profil type :"), ...presetChips());
+  $("#presets").replaceChildren(h("span", { class: "small", style: "font-weight:800" }, TX.demo), ...presetChips());
   buildQuestions();
   refreshAll();
   initV5();

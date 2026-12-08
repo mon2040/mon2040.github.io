@@ -34,6 +34,21 @@ details.sources[open] summary{font-weight:800}
 .strip-more{margin-top:12px}
 .strip{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 </style>
+<style>
+/* v7.3 */
+.masc{height:105px}.hero .bd .masc{width:96px;height:114px}.masc-s{width:54px;height:64px}.masc-m{width:72px;height:86px}
+.chip.on{border-color:var(--lake);background:var(--lake-soft)}
+.vslegend{display:flex;gap:16px;margin:12px 0 4px;font-weight:700;font-size:14px}.vslegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.vslegend i.me,.vsbar.me i{background:var(--lake)}.vslegend i.them,.vsbar.them i{background:#BDB3B8}
+.vsrows{display:grid;gap:10px;margin-top:8px}.vsrow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:2px 10px;align-items:center}
+.vslab{grid-row:span 2;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px}.vslab img{width:26px;height:26px}
+.vsbar{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12.5px;font-weight:700;color:var(--muted)}.vsbar i{display:block;height:10px;border-radius:5px;min-width:3px}
+.vsrow.tot{border-top:1px solid var(--line);padding-top:8px}.vsrow.tot .vslab{grid-row:auto}.vstot{font-size:16px}
+details.more{padding:0}details.more>summary{padding:16px 18px;font-weight:800;cursor:pointer}details.more>.in{padding:0 16px 16px;display:grid;gap:12px}
+.sharebox{margin-top:12px}.sharepic{width:min(100%,280px);border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:block;margin-bottom:10px}
+.why .bubble{font-size:16.5px;margin:8px 0 0}.why .bubble::before{left:-14px;top:14px;bottom:auto}.why .bubble::after{left:-9px;top:16px;bottom:auto}
+.coach-out{white-space:pre-wrap}
+</style>
 </head><body>
 <title>My Day → My 2040</title><meta name="claude:search" content="Climate simulator for the UNIGE community: a 17-question quiz on daily habits estimates a year of energy and CO₂ and projects the total to 2040. Includes a Guess game of paired comparisons, an anonymous open-data dashboard and a proposed prize draw. Mobile interface in burgundy colours.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -328,7 +343,7 @@ h1{font-size:clamp(32px,5vw,52px)}
   <header class="head">
     <p class="eyebrow">hackademIA 2026 · Challenge 18 · Environmental Decision Simulator</p>
     <h1>My Day <span class="arrow">→</span> My 2040</h1>
-    <p class="sub">17 questions, two minutes: your year in energy and CO₂, across UNIGE and up to 2040. Staff get one extra question.</p>
+    <p class="sub">17 questions, two minutes: your year in energy and CO₂, across UNIGE and up to 2040.</p>
     <div class="chips" id="presets"></div>
   </header>
   <div class="layout">
@@ -538,7 +553,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 </div></section>
 <div class="bottombar" id="bottombar"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<footer class="foot wrap"><p>Student prototype created at hackademIA 2026 (University of Geneva) for Challenge 18, Environmental Decision Simulator. Contact: 2050 Today. Estimates use public sources and indicate assumptions made by the team. Illustrations: the Sprout universe, drawn for the project. Version 7.2 · UNIGE app integration. <b>Student prototype, unaffiliated with the official University of Geneva app.</b> The colours draw on the UNIGE app to illustrate potential integration. Shared data are anonymous and licensed CC BY 4.0.</p></footer>
+<footer class="foot wrap"><p>Student prototype created at hackademIA 2026 (University of Geneva) for Challenge 18, Environmental Decision Simulator. Contact: 2050 Today. Estimates use public sources and indicate assumptions made by the team. Illustrations: the Sprout universe, drawn for the project. Version 7.3 · UNIGE app integration. <b>Student prototype, unaffiliated with the official University of Geneva app.</b> The colours draw on the UNIGE app to illustrate potential integration. Shared data are anonymous and licensed CC BY 4.0.</p></footer>
 
 <script>
 (function () {
@@ -600,12 +615,10 @@ const QUESTIONS = [
     { v: 0, l: "None" }, { v: 1, l: "One" }, { v: 3, l: "2 to 4" }, { v: 6, l: "5 or more" }] },
   { key: "bottles", cat: "conso", img: "drop", q: "Do you drink from a reusable bottle or disposable plastic bottles?", opts: [
     { v: 0, l: "Always my reusable bottle", i: "drop" }, { v: 3, l: "A few plastic bottles a week", i: "recycle" }, { v: 7, l: "One plastic bottle a day" }, { v: 14, l: "Two or more plastic bottles a day" }] },
-  { key: "eu", cat: "voyages", img: "plane", q: "How many European flights do you take in a year?", sub: "Count one round trip for each weekend away, holiday or Erasmus trip.", opts: [
+  { key: "eu", cat: "voyages", img: "plane", q: "How many European flights do you take in a year?", sub: "Weekends, holidays, Erasmus, study or work: count one round trip for each.", opts: [
     { v: 0, l: "Never" }, { v: 2, l: "1 or 2 times" }, { v: 4, l: "3 to 5 times" }, { v: 7, l: "Over 5 times" }] },
   { key: "long", cat: "voyages", img: "liberty", q: "How often do you fly long-haul (Americas, Asia…)?", opts: [
     { v: 0, l: "Never" }, { v: 1, l: "Once a year" }, { v: 2, l: "More than once a year" }] },
-  { key: "work", cat: "voyages", img: "luggage", staff: true, q: "How often do you fly for work (conferences, fieldwork…)?", sub: "For UNIGE staff only. Count each round trip once.", opts: [
-    { v: 0, l: "None" }, { v: 2, l: "1 or 2" }, { v: 4, l: "3 to 5" }, { v: 7, l: "Over 5" }] }
 ];
 const DEF = { mode: "tpg", dist: 3.5, meat: 7, beef: 1, temp: 21, shower: 10, video: 2, ai: 10, social: 2, phone: 3, clothes: 1.5, second: false, deliv: 1, parcels: 1, bottles: 3, eu: 2, long: 0, train: 0, work: 0 };
 
@@ -650,10 +663,21 @@ function h(tag, props, ...kids) {
   return el;
 }
 function pic(key, cls, alt) { return h("img", { src: IMG[key], class: cls || null, alt: alt || "", draggable: "false", width: "256", height: "256" }); }
-const TX = {"locale": "en-GB", "nav_m": "Method", "hero": "Hi, I'm Sprout! Shall we see what your day weighs?", "status": "Answer the way you really live: nobody is judging, and it's anonymous.", "heroLow": "Well done, you're below the typical student! You can still try the changes just below.", "heroHigh": "Don't panic: the changes just below are where it all happens.", "heroMid": "Right on the average. Why not try one or two changes?", "defiP": "Tap a change to switch it on or off: your 2040 curve and the UNIGE totals update live.", "leverOff": "Try a change: the curve below moves straight away!", "leverOn": "With your choices: −{p}% on your year. Nice one!", "on": "✓ On", "tryit": "Try it", "reset": "Switch off all changes", "legendLev": "With the changes you chose (dashed)", "chartHint": "Switch on a change above: a second curve appears here.", "collNone": "Switch on a change above to see what it would mean across UNIGE.", "collWith": "With the changes you chose, UNIGE would save ", "saveH": "Save your footprint", "saveP": "Keep this footprint for yourself (with the date) to compare in a few months, and add it to the open data anonymously if you like.", "saveBtn": "💾 Keep it for me", "saved": "✅ Saved on {d}. You'll find it on the home page and here.", "saveErr": "Could not save in this browser (private mode?).", "shareBtn": "📤 Add to the open data (anonymous)", "histH": "Your progress", "histOne": "First footprint saved on {d}. Come back in a few months, retake the quiz and compare!", "histSince": "Since {d}: ", "histDevice": "Saved on this device and browser only.", "histOpen": "View", "histDel": "Delete", "histDate": "Date", "histTot": "kg CO₂e/yr", "histVs": "Change", "histRedo": "Retake the quiz →", "histCats": "What changed most", "methodH": "Method and sources", "methodP": "How we calculate, where the figures come from, and which values are team assumptions.", "strip": [["Lunchtime at the cafeteria", "wow", "burger", "A beef burger emits as much CO₂ as 14 vegetarian meals!"], ["Evening at home", "think", "thermo", "What if I turned it down a degree? That's −7% energy."], ["Late-night revision", "happy", "robot", "An AI question emits far less than an hour of streaming."]], "gHigh": "Impressive! You have an eye for data.", "gMid": "Not bad! Some pairs trick almost everyone.", "gLow": "That's normal: our intuition about CO₂ is often wrong. That's the whole point of the game!", "home_hist_title": "Your last footprint"};
+const TX = Object.assign({"growTip": "Switch on some changes and watch me grow!", "grow1": "I'm growing! One more change?", "grow2": "Look at my leaves!", "grow3": "I'm blooming! 30% challenge complete!", "levH": "Your changes and your 2040 curve", "moreH": "More details: all of UNIGE, the prize draw", "methodLink": "How is it calculated? See the method and sources →", "restart": "Retake the quiz", "vsH": "You vs a sample profile", "vsYou": "You", "vsTot": "Total", "vsLess": "You emit {p}% less than this profile. Biggest gap: {c}.", "vsMore": "You emit {p}% more than this profile. Biggest gap: {c}.", "vsSame": "You're almost the same! The small gap is mostly: {c}.", "demo": "No time to answer? See an example:", "cardBtn": "Create my My 2040 card", "cardShare": "Share", "cardDl": "Download the image", "cardHint": "On a phone, you can also long-press the image to save it.", "cardTitle": "My Day → My 2040", "cardUnit": "kg CO₂e per year", "cardLev": "−{p}% with my changes", "cardBig": "My biggest source: {c}", "cardCta": "What about you? Try it", "cardUrl": "mon2040.github.io", "cardFoot": "Student project · hackademIA 2026 · UNIGE", "coachH": "Ask Sprout", "coachP": "Sprout comments on your answers using the simulator's figures, sets you a challenge, or writes the front page of a 2040 newspaper. It doesn't choose for you.", "coachPh": "Ask Sprout a question…", "coachA": "Analyse my choices", "coachB": "The 2040 front page", "coachSend": "Send", "coachStop": "Stop", "coachThink": "Sprout is thinking…", "flightSub": "Weekends, holidays, Erasmus, study or work: count one round trip for each."}, {"locale": "en-GB", "nav_m": "Method", "hero": "Hi, I'm Sprout! Shall we see what your day weighs?", "status": "Answer the way you really live: nobody is judging, and it's anonymous.", "heroLow": "Well done, you're below the typical student! You can still try the changes just below.", "heroHigh": "Don't panic: the changes just below are where it all happens.", "heroMid": "Right on the average. Why not try one or two changes?", "defiP": "Tap a change to switch it on or off: your 2040 curve and the UNIGE totals update live.", "leverOff": "Try a change: the curve below moves straight away!", "leverOn": "With your choices: −{p}% on your year. Nice one!", "on": "✓ On", "tryit": "Try it", "reset": "Switch off all changes", "legendLev": "With the changes you chose (dashed)", "chartHint": "Switch on a change above: a second curve appears here.", "collNone": "Switch on a change above to see what it would mean across UNIGE.", "collWith": "With the changes you chose, UNIGE would save ", "saveH": "Save your footprint", "saveP": "Keep this footprint for yourself (with the date) to compare in a few months, and add it to the open data anonymously if you like.", "saveBtn": "💾 Keep it for me", "saved": "✅ Saved on {d}. You'll find it on the home page and here.", "saveErr": "Could not save in this browser (private mode?).", "shareBtn": "📤 Add to the open data (anonymous)", "histH": "Your progress", "histOne": "First footprint saved on {d}. Come back in a few months, retake the quiz and compare!", "histSince": "Since {d}: ", "histDevice": "Saved on this device and browser only.", "histOpen": "View", "histDel": "Delete", "histDate": "Date", "histTot": "kg CO₂e/yr", "histVs": "Change", "histRedo": "Retake the quiz →", "histCats": "What changed most", "methodH": "Method and sources", "methodP": "How we calculate, where the figures come from, and which values are team assumptions.", "strip": [["Lunchtime at the cafeteria", "wow", "burger", "A beef burger emits as much CO₂ as 14 vegetarian meals!"], ["Evening at home", "think", "thermo", "What if I turned it down a degree? That's −7% energy."], ["Late-night revision", "happy", "robot", "An AI question emits far less than an hour of streaming."]], "gHigh": "Impressive! You have an eye for data.", "gMid": "Not bad! Some pairs trick almost everyone.", "gLow": "That's normal: our intuition about CO₂ is often wrong. That's the whole point of the game!", "home_hist_title": "Your last footprint"});
 /* ---------- v7.1 : Pousse, la mascotte BD ---------- */
 let mascN = 0;
-function mascotSVG(mood) {
+function sproutSVG(grow, droop) {
+  grow = Math.max(0, Math.min(3, grow || 0));
+  const top = 22 - 5 * grow, k = 1 + 0.22 * grow, dl = droop ? -48 : 0, dr = droop ? 48 : 0;
+  let s = '<path d="M62 38 C62 32 ' + (droop ? 67 : 63) + ' ' + (top + 8) + ' 62 ' + top + '" stroke="#2E7D3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  if (grow >= 2) s += '<g transform="translate(62 31)"><path d="M0 0 C6 -8 15 -6 14 0 C10 4 4 4 0 0Z" fill="#5CC067" stroke="#2E7D3A" stroke-width="1.4"/></g>';
+  s += '<g transform="translate(62 ' + top + ') scale(' + k + ') rotate(' + dl + ')"><path d="M0 0 C-12 -13 -25 -7 -23 2 C-17 6 -6 6 0 0Z" fill="#3FA34D" stroke="#2E7D3A" stroke-width="1.5"/></g>';
+  s += '<g transform="translate(62 ' + (top - 3) + ') scale(' + k + ') rotate(' + dr + ')"><path d="M0 0 C10 -13 25 -9 23 0 C17 6 6 6 0 0Z" fill="#5CC067" stroke="#2E7D3A" stroke-width="1.5"/></g>';
+  if (grow >= 3) { const cy = top - 9; for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180; s += '<circle cx="' + (62 + 5.5 * Math.cos(a)).toFixed(1) + '" cy="' + (cy + 5.5 * Math.sin(a)).toFixed(1) + '" r="4.6" fill="#FF8FB1" stroke="#C3195D" stroke-width="1.2"/>'; } s += '<circle cx="62" cy="' + cy + '" r="3.6" fill="#FFC83D" stroke="#C3195D" stroke-width="1.2"/>'; }
+  return s;
+}
+function mascotSVG(mood, opt) {
+  opt = opt || {};
   const gid = "pg" + (++mascN);
   const ink = "#2A1020";
   let eyes, mouth, arms, extra = "";
@@ -691,12 +715,10 @@ function mascotSVG(mood) {
     mouth = '<path d="M51 89 Q60 99 69 89" stroke="' + ink + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
     arms = armsDown;
   }
-  return '<svg viewBox="0 0 124 132" aria-hidden="true" focusable="false">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 124 148" aria-hidden="true" focusable="false">' +
     '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8418A"/><stop offset="1" stop-color="#A3134C"/></linearGradient></defs>' +
     '<ellipse cx="62" cy="124" rx="32" ry="5" fill="rgba(0,0,0,.14)"/>' +
-    '<path d="M62 38 C62 30 63 24 62 16" stroke="#2E7D3A" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
-    '<path d="M62 22 C50 9 37 15 39 24 C45 28 56 28 62 22Z" fill="#3FA34D" stroke="#2E7D3A" stroke-width="1.5"/>' +
-    '<path d="M62 18 C72 5 87 9 85 18 C79 24 68 24 62 18Z" fill="#5CC067" stroke="#2E7D3A" stroke-width="1.5"/>' +
+    sproutSVG(opt.grow, opt.droop) +
     '<ellipse cx="48" cy="121" rx="10" ry="5.5" fill="#7E0E3A"/><ellipse cx="76" cy="121" rx="10" ry="5.5" fill="#7E0E3A"/>' +
     arms +
     '<path d="M62 36 C90 36 102 58 102 82 C102 106 86 119 62 119 C38 119 22 106 22 82 C22 58 34 36 62 36Z" fill="url(#' + gid + ')" stroke="#6E0C33" stroke-width="2.5"/>' +
@@ -705,8 +727,8 @@ function mascotSVG(mood) {
     '<ellipse cx="36" cy="86" rx="6.5" ry="4" fill="#FF8FB1" opacity=".85"/><ellipse cx="88" cy="86" rx="6.5" ry="4" fill="#FF8FB1" opacity=".85"/>' +
     '<g transform="translate(2 0)">' + eyes + mouth + "</g>" + extra + "</svg>";
 }
-function mascot(mood, cls) { const w = h("span", { class: "masc " + (cls || "") }); w.innerHTML = mascotSVG(mood); return w; }
-function say(mood, text, cls) { return h("div", { class: "bd " + (cls || "") }, mascot(mood), h("p", { class: "bubble" }, text)); }
+function mascot(mood, cls, opt) { const w = h("span", { class: "masc " + (cls || "") }); w.innerHTML = mascotSVG(mood, opt); return w; }
+function say(mood, text, cls, opt) { return h("div", { class: "bd " + (cls || "") }, mascot(mood, "", opt), h("p", { class: "bubble" }, text)); }
 
 /* ---------- v7.2 : l'univers de Pousse (icônes originales, style BD) ---------- */
 const ICO = (() => {
@@ -1045,7 +1067,7 @@ function showDelta(d) {
   st.querySelectorAll(".dchip").forEach((x) => x.remove());
   st.append(h("span", { class: "dchip " + (d < 0 ? "down" : "up") }, (d < 0 ? "▼ −" : "▲ +") + kg(Math.abs(d))));
 }
-function refreshAll() { syncQuestions(); renderSummary(); renderBottom(); renderBilan(); }
+function refreshAll() { { const pr = document.getElementById("presets"); if (pr) pr.hidden = nAnswered() > 0; } syncQuestions(); renderSummary(); renderBottom(); renderBilan(); }
 
 /* ---------------- Résumé (colonne de droite) ---------------- */
 function scrollToBilan() { $("#bilan").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }
@@ -1152,7 +1174,7 @@ function saveCard() {
   const b2 = h("button", { type: "button", class: "btn ghost small", onclick: () => shareData(b2, msg2) }, TX.shareBtn);
   const slot = h("div", { id: "histSlot", style: "margin-top:12px" });
   const c = historyCard(false); if (c) slot.append(c);
-  return h("div", { class: "card wide" }, h("h3", null, TX.saveH), h("p", { class: "muted" }, TX.saveP), h("div", { class: "savebtns" }, b1, b2), msg, msg2, slot);
+  return h("div", { class: "card wide" }, h("h3", null, TX.saveH), h("p", { class: "muted" }, TX.saveP), h("div", { class: "savebtns" }, b1, b2), msg, msg2, shareCardBox(), slot);
 }
 
 const FACTS = [["Lunchtime at the cafeteria", "wow", "burger", "A beef burger emits as much CO₂ as 14 vegetarian meals!"], ["Evening at home", "think", "thermo", "What if I turned it down a degree? That's −7% energy."], ["Late-night revision", "happy", "robot", "An AI question emits far less than an hour of streaming."], ["Valentine's Day", "wow", "rose", "Dutch roses from heated greenhouses emit about 6 times more than Kenyan roses flown in!"], ["Weekend in Zurich", "cheer", "train", "By train instead of by car: about 20 times less CO₂."], ["In the shower", "oops", "shower", "A year of ten-minute showers weighs more than a return flight to Barcelona."], ["Shopping", "think", "jeans", "A new pair of jeans emits as much CO₂ as 6 years of streaming, two hours a day."], ["New phone?", "think", "phone", "Keeping your phone 4 years instead of 1 saves about 60 kg of CO₂ a year."], ["At the library", "happy", "bottle", "Bottled water emits more than 500 times as much as tap water."], ["Fondue night", "wow", "fondue", "A fondue (200 g of cheese) weighs as much as 3 chicken meals."], ["Rice or pasta?", "think", "rice", "Rice emits about 3 times more than pasta: flooded paddy fields release methane."], ["At the shops", "wow", "meat", "1 kg of beef weighs more than a whole year of taking the tram to university."]];
@@ -1165,6 +1187,75 @@ function drawStrip() {
   let more = document.getElementById("stripMore");
   if (!more) { more = h("button", { type: "button", class: "btn ghost small strip-more", id: "stripMore", onclick: () => drawStrip() }, "More stories ↻"); st.after(more); }
 }
+
+/* ---------- v7.3 : comparaison, carte partageable ---------- */
+function vsCard() {
+  S.cmp = S.cmp && PRESETS[S.cmp] ? S.cmp : "moyen";
+  const me = compute(S.A), them = compute(PRESETS[S.cmp].a);
+  const rows = CATS.map((c) => ({ c, a: me.c[c.k].co2, b: them.c[c.k].co2 }));
+  const mx = Math.max(1, ...rows.map((r) => Math.max(r.a, r.b)));
+  const gap = rows.slice().sort((x, y) => Math.abs(y.a - y.b) - Math.abs(x.a - x.b))[0];
+  const p = (me.co2 / Math.max(1, them.co2) - 1) * 100;
+  const msg = (Math.abs(p) < 5 ? TX.vsSame : p < 0 ? TX.vsLess : TX.vsMore).replace("{p}", n0(Math.abs(p))).replace("{c}", gap.c.label.toLowerCase());
+  const chips = h("div", { class: "chips", style: "margin-top:10px" }, Object.entries(PRESETS).map(([k, pr]) => h("button", { type: "button", class: "chip" + (k === S.cmp ? " on" : ""), "aria-pressed": String(k === S.cmp), onclick: () => { S.cmp = k; const c = document.getElementById("vsCard"); if (c) c.replaceWith(vsCard()); } }, pic(pr.img), pr.name)));
+  const bar = (v, cls) => h("div", { class: "vsbar " + cls }, h("i", { style: "width:" + (v / mx * 72).toFixed(1) + "%" }), h("span", null, kg(v)));
+  return h("div", { class: "card wide", id: "vsCard" }, h("h3", null, TX.vsH), chips,
+    h("div", { class: "vslegend" }, h("span", null, h("i", { class: "me" }), TX.vsYou), h("span", null, h("i", { class: "them" }), PRESETS[S.cmp].name)),
+    h("div", { class: "vsrows" }, rows.map((r) => h("div", { class: "vsrow" }, h("div", { class: "vslab" }, pic(r.c.img), r.c.label), bar(r.a, "me"), bar(r.b, "them"))),
+      h("div", { class: "vsrow tot" }, h("div", { class: "vslab" }, TX.vsTot), h("div", { class: "vstot" }, h("b", null, kg(me.co2)), " vs ", kg(them.co2)))),
+    say(Math.abs(p) < 5 ? "happy" : p < 0 ? "cheer" : "think", msg, "", pousseState()));
+}
+function pousseState() {
+  const r = compute(S.A), base = S.baseline || r.co2, red = (1 - r.co2 / base) * 100, n = (S.on || []).length;
+  const avg = compute(PRESETS.moyen.a).co2;
+  return { grow: red >= 30 ? 3 : Math.min(2, n), droop: n === 0 && r.co2 > avg * 1.1 };
+}
+function growText() { const g = pousseState().grow, n = (S.on || []).length; return n === 0 ? TX.growTip : g >= 3 ? TX.grow3 : g >= 2 ? TX.grow2 : TX.grow1; }
+function svgImg(svg) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }); }
+function wrapText(ctx, text, maxW) { const words = String(text).split(" "), lines = []; let line = ""; for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; } if (line) lines.push(line); return lines; }
+async function makeShareCard() {
+  const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d"), r = compute(S.A), base = S.baseline || r.co2, red = (1 - r.co2 / base) * 100;
+  const cats = CATS.map((c) => ({ c, v: r.c[c.k].co2 })).sort((a, b) => b.v - a.v);
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#C3195D"); g.addColorStop(1, "#4A0824"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(255,255,255,.06)"; for (let y = 0; y < H; y += 36) for (let x = (y / 36) % 2 ? 18 : 0; x < W; x += 36) { ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); }
+  const F1 = "'Source Sans 3', 'Helvetica Neue', Arial, sans-serif", FH = "'Patrick Hand', 'Comic Sans MS', " + F1;
+  ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = "800 64px " + F1; ctx.fillText(TX.cardTitle, W / 2, 150);
+  ctx.globalAlpha = .8; ctx.font = "600 38px " + F1; ctx.fillText(fmtDate(todayStr()), W / 2, 210); ctx.globalAlpha = 1;
+  const st = pousseState(), bubble = growText();
+  const msg = (S.on || []).length ? bubble : (r.co2 < compute(PRESETS.moyen.a).co2 * 0.9 ? TX.heroLow.split("!")[0] + " !" : TX.growTip);
+  ctx.font = "44px " + FH; const lines = wrapText(ctx, msg, 760), bh = 60 + lines.length * 56, bx = 120, by = 280, bw = 840;
+  ctx.fillStyle = "#22121B"; ctx.beginPath(); ctx.roundRect(bx + 8, by + 8, bw, bh, 40); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.strokeStyle = "#22121B"; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 40); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W / 2 - 30, by + bh - 3); ctx.lineTo(W / 2, by + bh + 46); ctx.lineTo(W / 2 + 30, by + bh - 3); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#fff"; ctx.fillRect(W / 2 - 27, by + bh - 9, 54, 8);
+  ctx.fillStyle = "#22121B"; lines.forEach((l, i) => ctx.fillText(l, W / 2, by + 70 + i * 56));
+  try { const im = await svgImg(mascotSVG((S.on || []).length ? "cheer" : "happy", st)); const mh = 500, mw = mh * im.width / im.height || 470; ctx.drawImage(im, W / 2 - mw / 2, by + bh + 50, mw, mh); } catch (e) { }
+  const ny = by + bh + 720;
+  ctx.fillStyle = "#fff"; ctx.font = "900 190px " + F1; ctx.fillText(n0(r.co2), W / 2, ny);
+  ctx.font = "700 50px " + F1; ctx.fillText(TX.cardUnit, W / 2, ny + 70);
+  let y2 = ny + 170;
+  if ((S.on || []).length && red >= 0.5) { ctx.fillStyle = "#FFE45C"; ctx.beginPath(); ctx.roundRect(W / 2 - 300, y2 - 62, 600, 88, 44); ctx.fill(); ctx.fillStyle = "#22121B"; ctx.font = "800 52px " + F1; ctx.fillText(TX.cardLev.replace("{p}", n0(red)), W / 2, y2); y2 += 110; }
+  ctx.fillStyle = "#fff"; ctx.font = "600 44px " + F1; ctx.fillText(TX.cardBig.replace("{c}", cats[0].c.label.toLowerCase()), W / 2, y2);
+  ctx.font = "800 54px " + F1; ctx.fillText(TX.cardCta, W / 2, H - 200); ctx.fillStyle = "#FFE45C"; ctx.font = "900 60px " + F1; ctx.fillText(TX.cardUrl, W / 2, H - 125);
+  ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = "600 32px " + F1; ctx.fillText(TX.cardFoot, W / 2, H - 60);
+  return await new Promise((res) => cv.toBlob(res, "image/png"));
+}
+function shareCardBox() {
+  const out = h("div", { class: "sharebox" });
+  const btn = h("button", { type: "button", class: "btn small", onclick: async () => {
+    btn.disabled = true;
+    try {
+      const blob = await makeShareCard(); const url = URL.createObjectURL(blob); const file = new File([blob], "mon2040.png", { type: "image/png" });
+      const acts = h("div", { class: "savebtns" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) acts.append(h("button", { type: "button", class: "btn small", onclick: () => navigator.share({ files: [file], title: TX.cardTitle }).catch(() => { }) }, TX.cardShare));
+      acts.append(h("a", { class: "btn ghost small", href: url, download: "mon2040.png", style: "text-decoration:none" }, TX.cardDl));
+      out.replaceChildren(h("img", { src: url, alt: TX.cardTitle, class: "sharepic" }), acts, h("p", { class: "small" }, TX.cardHint));
+    } catch (e) { out.textContent = "—"; } finally { btn.disabled = false; }
+  } }, TX.cardBtn);
+  return h("div", null, btn, out);
+}
+
 /* ---------------- Bilan ---------------- */
 function renderBilan() {
   const box = $("#bilan");
@@ -1193,13 +1284,13 @@ function renderBilan() {
     h("div", { class: "hero-nums" },
       h("div", { class: "stat co2" }, h("span", { class: "v" }, n0(r.co2)), h("span", { class: "u" }, "kg CO₂e per year"), h("p", { class: "delta " + (dc > 1 ? "up" : dc < -1 ? "down" : "") }, dtxt(dc))),
       h("div", { class: "stat nrg" }, h("span", { class: "v" }, n0(r.kwh)), h("span", { class: "u" }, "kWh of energy per year"), h("p", { class: "delta " + (dk > 1 ? "up" : dk < -1 ? "down" : "") }, dtxt(dk)))),
-    h("p", { class: "muted", style: "margin-top:12px" }, "≈ " + area(r.co2 / 1000 * F.iceM2PerT) + " of Arctic sea ice per year · it would take " + n0(r.co2 / F.treeKg) + " trees to absorb your CO₂"), say(dc < -10 ? "cheer" : dc > 10 ? "think" : "happy", dc < -10 ? TX.heroLow : dc > 10 ? TX.heroHigh : TX.heroMid));
+    h("p", { class: "muted", style: "margin-top:12px" }, "≈ " + area(r.co2 / 1000 * F.iceM2PerT) + " of Arctic sea ice per year · it would take " + n0(r.co2 / F.treeKg) + " trees to absorb your CO₂"), say(dc < -10 ? "cheer" : dc > 10 ? "think" : "happy", dc < -10 ? TX.heroLow : dc > 10 ? TX.heroHigh : TX.heroMid, "", pousseState()));
 
   const red = (1 - r.co2 / S.baseline) * 100;
   const pct = Math.max(0, Math.min(100, red / 40 * 100));
-  const defi = h("div", { class: "card" },
-    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, "30% reduction challenge"), pic("target", "ico-h")),
-    h("p", { class: "muted" }, TX.defiP), say(hasOn ? "cheer" : "wave", hasOn ? TX.leverOn.replace("{p}", n0(red)) : TX.leverOff),
+  const defi = h("div", { class: "card wide" },
+    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, TX.levH), pic("target", "ico-h")),
+    h("p", { class: "muted" }, TX.defiP), say(hasOn ? "cheer" : "wave", hasOn ? TX.leverOn.replace("{p}", n0(red)) + " " + growText() : TX.leverOff + " " + TX.growTip, "", pousseState()),
     h("div", { class: "prog" }, h("div", { class: "fill" + (red >= 30 ? " ok" : ""), style: "width:" + pct + "%" }), h("div", { class: "goal", style: "left:75%" }, h("span", null, "−30 %"))),
     h("p", { style: "margin-top:14px;font-weight:800" }, red >= 30 ? "Challenge complete: −" + n0(red) + " % !" : red >= 0.5 ? "−" + n0(red) + "% so far" : "0% so far"),
     lv.length ? lv.map((l, i) => { const on = (S.on || []).includes(LEVERS.findIndex((x) => x.t === l.t)); return h("div", { class: "lever" + (on ? " on" : "") }, pic(l.img), h("div", null, h("div", { class: "t" }, (i + 1) + ". " + l.t), h("div", { class: "s" }, "−" + kg(l.save) + " CO₂e per year (−" + n0(l.save / base0.co2 * 100) + " %)")),
@@ -1217,7 +1308,7 @@ function renderBilan() {
     h("p", { style: "margin-top:10px" }, h("label", { for: "students" }, "Number of students: "), inp),
     h("p", { class: "small", style: "margin-top:10px;color:#fff;opacity:.8" }, "Illustration only: your profile multiplied by the number of students. This is not an estimate of UNIGE's real footprint."));
 
-  const chart = h("div", { class: "card wide" }, h("h3", null, "By 2040"),
+  const chart = h("div", { class: "card wide" }, h("h3", { style: "margin-top:18px" }, "By 2040"),
     h("div", { class: "chart-wrap" }),
     h("div", { class: "legend" }, h("span", null, h("i", { style: "background:var(--ember)" }), "Your current habits"), hasOn ? h("span", null, h("i", { style: "background:var(--lake)" }), TX.legendLev) : h("span", { class: "small" }, TX.chartHint)),
     h("p", { class: "muted", style: "margin-top:10px" }, cumText(base0.co2, better.co2)));
@@ -1226,9 +1317,12 @@ function renderBilan() {
     h("div", { class: "chips", style: "margin-top:12px" }, presetChips()),
     h("div", { class: "row", style: "margin-top:16px" }, h("button", { type: "button", class: "btn ghost small", onclick: restart }, "Restart the questionnaire")));
 
-  box.replaceChildren(h("div", { class: "bilan-grid" }, hero, defi, chart, saveCard(), coll, ticketCard(), compare, h("div", { class: "card wide" }, sourcesBlock())));
+  defi.append(...[...chart.childNodes]); { const hh = defi.querySelector("h3"); }
+  const more = h("details", { class: "card wide more" }, h("summary", null, TX.moreH), h("div", { class: "in" }, coll, ticketCard(), h("p", null, h("a", { href: "#methode" }, TX.methodLink))));
+  const coach = coachState === "off" ? null : coachCard();
+  box.replaceChildren(h("div", { class: "bilan-grid" }, hero, defi, coach, saveCard(), vsCard(), more, h("div", { class: "card wide" }, h("div", { class: "row" }, h("button", { type: "button", class: "btn ghost small", onclick: restart }, TX.restart), h("a", { href: "#methode", class: "small" }, TX.methodLink)))));
   window.scrollTo(0, keep);
-  requestAnimationFrame(() => drawChart(chart.querySelector(".chart-wrap"), base0.co2, better.co2));
+  requestAnimationFrame(() => drawChart(defi.querySelector(".chart-wrap"), base0.co2, better.co2));
 }
 function cumText(a, b) {
   const ca = a * 15 / 1000, cb = b * 15 / 1000;
@@ -1298,7 +1392,7 @@ let sampleFn = null, coachState = "loading", coachCtl = null;
 (async () => {
   try { const c = window.claude; sampleFn = c && typeof c.use === "function" ? await c.use("sample") : null; } catch (e) { sampleFn = null; }
   coachState = sampleFn ? "on" : "off";
-  const box = document.getElementById("coach"); if (box) box.replaceWith(coachCard());
+  const box = document.getElementById("coach"); if (box) { if (coachState === "off") box.remove(); else box.replaceWith(coachCard()); }
 })();
 function profileText() {
   const r = compute(S.A), a = full(S.A), lv = topLevers(S.A);
@@ -1311,20 +1405,18 @@ function profileText() {
     "Reference points: UNIGE has " + S.students + " students. A tonne of CO₂ corresponds to around 3 m² of Arctic sea ice loss. One tree absorbs roughly 25 kg CO₂ per year.";
 }
 function coachCard() {
-  const out = h("div", { class: "ai-out", hidden: !S.ai.text }, S.ai.text);
-  if (S.ai.kind === "paper") out.classList.add("paper");
-  const btnA = h("button", { type: "button", class: "btn small", onclick: () => ask("coach") }, pic("robot"), "Analyse my choices");
-  const btnP = h("button", { type: "button", class: "btn ghost small", onclick: () => ask("paper") }, pic("news"), "2040 front page");
-  const stop = h("button", { type: "button", class: "btn ghost small", hidden: true, onclick: () => coachCtl && coachCtl.abort() }, "Stop");
-  const input = h("input", { type: "text", id: "aiq", placeholder: "Ask the coach a question…", "aria-label": "Your question to the coach" });
-  const send = h("button", { type: "button", class: "btn small", onclick: () => { const q = input.value.trim(); if (q) { ask("chat", q); input.value = ""; } } }, "Send");
+  const out = h("p", { class: "bubble coach-out", hidden: !S.ai.text }, S.ai.text);
+  const btnA = h("button", { type: "button", class: "btn small", onclick: () => ask("coach") }, TX.coachA);
+  const btnP = h("button", { type: "button", class: "btn ghost small", onclick: () => ask("paper") }, TX.coachB);
+  const stop = h("button", { type: "button", class: "btn ghost small", hidden: true, onclick: () => coachCtl && coachCtl.abort() }, TX.coachStop);
+  const input = h("input", { type: "text", id: "aiq", placeholder: TX.coachPh, "aria-label": TX.coachPh });
+  const send = h("button", { type: "button", class: "btn small", onclick: () => { const q = input.value.trim(); if (q) { ask("chat", q); input.value = ""; } } }, TX.coachSend);
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); send.click(); } });
-  const na = h("p", { class: "muted", hidden: coachState !== "off", style: "margin-top:10px" }, "The AI coach works when you open the page in Claude and sign in. The simulator works on its own.");
-  const card = h("div", { class: "card", id: "coach" },
-    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, "AI coach"), pic("robot", "ico-h")),
-    h("p", { class: "muted" }, "The AI coach can explain your results using the simulator's estimates, suggest a challenge or write a fictional 2040 newspaper front page based on your choices."),
+  const card = h("div", { class: "card wide", id: "coach" },
+    h("h3", null, TX.coachH), h("p", { class: "muted" }, TX.coachP),
     h("div", { class: "row", style: "margin-top:12px" }, btnA, btnP, stop),
-    h("div", { class: "ai-ask" }, input, send), out, na);
+    h("div", { class: "ai-ask" }, input, send),
+    h("div", { class: "bd" }, mascot(S.ai.busy ? "think" : "happy", "", pousseState()), out));
   const dis = coachState !== "on" || S.ai.busy;
   [btnA, btnP, send, input].forEach((b) => { b.disabled = dis; });
   card._refs = { out, btnA, btnP, stop, send, input };
@@ -1336,18 +1428,18 @@ async function ask(kind, question) {
   const R = card._refs;
   S.ai.busy = true; S.ai.kind = kind;
   [R.btnA, R.btnP, R.send, R.input].forEach((b) => { b.disabled = true; });
-  R.stop.hidden = false; R.out.hidden = false; R.out.classList.toggle("paper", kind === "paper"); R.out.textContent = "Thinking…";
+  R.stop.hidden = false; R.out.hidden = false; R.out.classList.toggle("paper", kind === "paper"); R.out.textContent = TX.coachThink;
   const data = profileText();
   let input;
   if (kind === "coach") {
-    input = "You are a supportive, direct climate coach for University of Geneva students. Here are a student's answers and footprint estimates based on Swiss data.\n" + data +
+    input = "You are Sprout, the simulator's little mascot (a burgundy sprout with two leaves on its head). Speak in the first person, warmly and with a touch of humour. You are a supportive, direct climate coach for University of Geneva students. Here are a student's answers and footprint estimates based on Swiss data.\n" + data +
       "\nWrite in English in no more than 120 words, with no heading or Markdown. Use three short paragraphs: identify the biggest contributor using only the supplied numbers, suggest one realistic 30-day challenge that respects the student's priorities, and ask one open-ended question about the trade-offs.";
   } else if (kind === "paper") {
     input = "Write a fictional front page for a Geneva newspaper dated 18 November 2040, imagining that all " + S.students + " UNIGE students followed this profile from 2026 to 2040:\n" + data +
       "\nWrite in English with no Markdown. Use an uppercase headline, a subtitle and an article of up to 90 words. Use concrete Geneva details and only the supplied figures. End with a line about the decisive choice in 2026. Make clear the scenario is fictional.";
   } else {
     S.ai.chat.push({ role: "user", content: question });
-    const rules = "You are the climate coach for My Day → My 2040, a University of Geneva hackademIA project. Answer in encouraging English within 100 words, without Markdown. Use only the figures supplied. Say when information is missing and redirect off-topic questions to everyday energy and climate choices.\nDATA:\n" + data;
+    const rules = "You are Sprout, the little mascot and climate coach for My Day → My 2040, a University of Geneva hackademIA project. Answer in encouraging English within 100 words, without Markdown. Use only the figures supplied. Say when information is missing and redirect off-topic questions to everyday energy and climate choices.\nDATA:\n" + data;
     input = [{ role: "user", content: rules }].concat(S.ai.chat.slice(-8));
   }
   coachCtl = new AbortController();
@@ -1383,6 +1475,7 @@ function restart() {
 
 /* ---------------- Sources ---------------- */
 const SOURCES = [
+  ["Guess game: charging a phone ≈ 6.5 kWh a year, including charger losses (order of magnitude).", null, true],
   ["Guess game: foods per kg (beef, lamb, cheese, dark chocolate, coffee, prawns, chicken, pork, rice, tofu, milk, tomatoes, wheat, bananas, oat milk), Poore and Nemecek, Science, 2018, via Our World in Data.", "https://ourworldindata.org/grapher/ghg-per-kg-poore"],
   ["Guess game: Kenyan roses versus Dutch greenhouse roses (Williams, Cranfield University, 2007).", null, true],
   ["Guess game: real Christmas tree ≈ 3.5 kg, 2 m artificial tree ≈ 40 kg CO₂e (Carbon Trust).", "https://www.carbontrust.com/news-and-insights/news/what-is-the-carbon-footprint-of-a-real-christmas-tree"],
@@ -1449,44 +1542,39 @@ const D = {
   choc: 46.65, cheese: 23.88, coffee: 28.53, milk: 3.15, oat: 0.9, prawns: 26.87, chicken: 9.87, tofu: 3.16,
   beef: 99.48, lamb: 39.72, pork: 12.31, rice: 4.45, wheat: 1.57, banana: 0.86, tomato: 2.09, tapL: 0.0003,
   roseNL: 35 / 12, roseKE: 6 / 12, treeReal: 3.5, treeFake: 40, jeans: 33.4, laptop: 156,
-  dryerKWh: 2.5, consoleKWh: 0.2, fridgeKWh: 150, coffeeG: 7
+  dryerKWh: 2.5, consoleKWh: 0.2, fridgeKWh: 150, coffeeG: 7, chargeKWh: 6.5
 };
 const POOL = [
-    { id: "bcn-douche", a: ["✈️", "One Geneva–Barcelona round trip by plane", F.euKm * F.euKg], b: ["🚿", "A year of ten-minute showers", 10 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg] },
-    { id: "boeuf-voiture", a: ["🥩", "Beef three times a week for a year instead of vegetarian meals", 3 * 52 * (F.meal.red - F.meal.veg)], b: ["🚗", "Driving to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.car.co2] },
+    { id: "bcn-douche", a: ["✈️", "One Geneva–Barcelona round trip by plane", F.euKm * F.euKg], b: ["🚿", "A year of ten-minute showers", 10 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg], note: "Hot water is energy every single day. Ten minutes × 365 days ends up beating a flight!" },
+    { id: "boeuf-voiture", a: ["🥩", "Beef three times a week for a year instead of vegetarian meals", 3 * 52 * (F.meal.red - F.meal.veg)], b: ["🚗", "Driving to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.car.co2], note: "Cows release methane as they digest: beef weighs a lot, even against driving." },
     { id: "ia-chauffage", a: ["🤖", "A year of AI questions (15 per day)", 15 * 365 * F.aiKWh * F.elec], b: ["🌡️", "Heating to 22 °C instead of 20 °C for a year", F.area * F.heatPerM2 * F.perDegree * 2 / F.gasEff * F.gasKg], note: "Swiss electricity is very low-carbon: screens weigh little, gas heating a lot." },
-    { id: "tel-tram", a: ["📱", "Replacing your phone every year instead of every four years", F.phoneKg - F.phoneKg / 4], b: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2] },
-    { id: "bouteille-reseaux", a: ["🧴", "One plastic bottle a day for a year", 365 * F.bottleKg], b: ["🤳", "Three hours of social media a day for a year", 3 * 365 * F.socialKWh * F.elec] },
-    { id: "livraison-moto", a: ["🛵", "One food delivery a week for a year", 52 * F.delivKg], b: ["🏍️", "Riding a motorcycle to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.scooter.co2] },
-    { id: "habits-series", a: ["👕", "Five new items of clothing", 5 * F.clothesNew], b: ["📺", "Two hours of streaming a day for a year", 2 * 365 * F.streamKWh * F.elec] },
-    { id: "chocolat-voiture", a: ["🍫", "One bar of dark chocolate (100 g)", 0.1 * D.choc], b: ["🚗", "Driving 10 km alone", 10 * F.modes.car.co2], note: "Cocoa is often grown on deforested land: that is what weighs, not transport." },
+    { id: "tel-tram", a: ["📱", "Replacing your phone every year instead of every four years", F.phoneKg - F.phoneKg / 4], b: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], note: "Making a phone emits far more than using it. Keeping it longer is what counts." },
+    { id: "bouteille-reseaux", a: ["🧴", "One plastic bottle a day for a year", 365 * F.bottleKg], b: ["🤳", "Three hours of social media a day for a year", 3 * 365 * F.socialKWh * F.elec], note: "Plastic is made from oil, and Swiss electricity is very clean: the bottle wins." },
+    { id: "livraison-moto", a: ["🛵", "One food delivery a week for a year", 52 * F.delivKg], b: ["🏍️", "Riding a motorcycle to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.scooter.co2], note: "A motorbike every day adds up to a lot of km. One delivery a week weighs less than you'd think." },
+    { id: "habits-series", a: ["👕", "Five new items of clothing", 5 * F.clothesNew], b: ["📺", "Two hours of streaming a day for a year", 2 * 365 * F.streamKWh * F.elec], note: "Cotton, dye, shipping: a new item of clothing weighs around 10 kg. Streaming, almost nothing in Switzerland." },
+    { id: "chocolat-voiture", a: ["🍫", "One bar of dark chocolate (100 g)", 0.1 * D.choc], b: ["🚗", "Driving 10 km alone", 10 * F.modes.car.co2], note: "Cocoa is often grown on deforested land: that's what weighs, not transport." },
     { id: "fondue-poulet", a: ["🫕", "A cheese fondue (200 g of cheese per person)", 0.2 * D.cheese], b: ["🍗", "A chicken meal", F.meal.white], note: "It takes about 10 litres of milk to make 1 kg of cheese: cheese weighs more than chicken." },
-    { id: "cafe-smartphone", a: ["☕", "A year of coffee, two cups a day", 2 * 365 * D.coffeeG / 1000 * D.coffee], b: ["📱", "A new smartphone (manufacturing)", F.phoneKg] },
-    { id: "lait-tram", a: ["🥛", "A glass of cow's milk every day for a year", 365 * 0.25 * D.milk], b: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2] },
+    { id: "cafe-smartphone", a: ["☕", "A year of coffee, two cups a day", 2 * 365 * D.coffeeG / 1000 * D.coffee], b: ["📱", "A new smartphone (manufacturing)", F.phoneKg], note: "Coffee is often grown on deforested land. Two cups a day adds up!" },
+    { id: "lait-tram", a: ["🥛", "A glass of cow's milk every day for a year", 365 * 0.25 * D.milk], b: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], note: "Milk comes from cows, so methane. The tram runs on very clean Swiss electricity." },
     { id: "crevettes-poulet", a: ["🦐", "1 kg of farmed prawns", D.prawns], b: ["🍗", "1 kg of chicken", D.chicken], note: "Prawn farms often replace mangroves, which stored a lot of carbon." },
     { id: "roses", a: ["🌷", "12 roses grown in heated greenhouses in the Netherlands", 12 * D.roseNL], b: ["✈️", "12 roses from Kenya, flown in", 12 * D.roseKE], note: "Surprise: heating a greenhouse in winter emits more than the flight from Kenya, where roses grow in the sun." },
     { id: "sapin", a: ["🎄", "A plastic Christmas tree used for one Christmas", D.treeFake], b: ["🌲", "A real tree, composted after Christmas", D.treeReal], note: "A plastic tree only pays off if you keep it for about ten years." },
-    { id: "jean-series", a: ["👖", "A new pair of jeans", D.jeans], b: ["📺", "Two hours of streaming a day for a year", 2 * 365 * F.streamKWh * F.elec] },
-    { id: "laptop-londres", a: ["💻", "A new laptop (manufacturing)", D.laptop], b: ["✈️", "One Geneva–London round trip by plane", 2 * 750 * F.euKg] },
-    { id: "zurich-train-voiture", a: ["🚆", "Geneva–Zurich round trip by train", 2 * 280 * F.trainKg], b: ["🚗", "Geneva–Zurich round trip alone by car", 2 * 280 * F.modes.car.co2] },
-    { id: "paris-douches", a: ["✈️", "One Geneva–Paris round trip by plane", 2 * 410 * F.euKg], b: ["🚿", "A year of fifteen-minute showers", 15 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg], note: "A long daily gas-heated shower means hot water every single day of the year." },
-    { id: "bain-douche", a: ["🛁", "A bath", F.bathL * F.waterKWhPerL / F.gasEff * F.gasKg], b: ["🚿", "A five-minute shower", 5 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg] },
+    { id: "jean-series", a: ["👖", "A new pair of jeans", D.jeans], b: ["📺", "Two hours of streaming a day for a year", 2 * 365 * F.streamKWh * F.elec], note: "Jeans take thousands of litres of water and lots of energy. Keep yours a long time!" },
+    { id: "laptop-londres", a: ["💻", "A new laptop (manufacturing)", D.laptop], b: ["✈️", "One Geneva–London round trip by plane", 2 * 750 * F.euKg], note: "Planes burn kerosene, and their contrails add warming. Even a new laptop weighs less." },
+    { id: "paris-douches", a: ["✈️", "One Geneva–Paris round trip by plane", 2 * 410 * F.euKg], b: ["🚿", "A year of fifteen-minute showers", 15 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg], note: "A long gas-heated shower every day means hot water every single day of the year." },
     { id: "riz-pates", a: ["🍚", "1 kg of rice", D.rice], b: ["🍝", "1 kg of pasta", D.wheat], note: "Flooded paddy fields release methane, a powerful greenhouse gas." },
-    { id: "tofu-fromage", a: ["🧈", "1 kg of tofu", D.tofu], b: ["🧀", "1 kg of cheese", D.cheese] },
     { id: "tomates-bananes", a: ["🍅", "1 kg of tomatoes (global average)", D.tomato], b: ["🍌", "1 kg of bananas shipped from Latin America", D.banana], note: "Shipping emits very little per kilo. Tomatoes are often grown in heated greenhouses." },
-    { id: "agneau-porc", a: ["🐑", "1 kg of lamb", D.lamb], b: ["🐖", "1 kg of pork", D.pork] },
-    { id: "console-fondue", a: ["🎮", "Two hours of gaming a day for a year", 2 * 365 * D.consoleKWh * F.elec], b: ["🫕", "A cheese fondue (200 g of cheese per person)", 0.2 * D.cheese] },
-    { id: "sechelinge-voiture", a: ["🧺", "A year of tumble drying, three loads a week", 3 * 52 * D.dryerKWh * F.elec], b: ["🚗", "Driving 100 km alone", 100 * F.modes.car.co2] },
-    { id: "newyork-chauffage", a: ["✈️", "One Geneva–New York round trip by plane", F.longKm * F.longKg], b: ["🔥", "Heating a 30 m² studio with gas for a year", F.area * F.heatPerM2 / F.gasEff * F.gasKg] },
-    { id: "burger-lausanne", a: ["🍔", "A beef burger", F.meal.red], b: ["🚗", "Geneva–Lausanne alone by car (one way)", 62 * F.modes.car.co2] },
-    { id: "colis-smartphone", a: ["📦", "One parcel delivered every week for a year", 52 * F.parcelKg], b: ["📱", "A new smartphone (manufacturing)", F.phoneKg] },
-    { id: "velo-chocolat", a: ["🚲", "A year of e-biking to university (8 km a day)", 8 * F.days * F.weeks * F.modes.ebike.co2], b: ["🍫", "One bar of chocolate a week for a year", 52 * 0.1 * D.choc] },
-    { id: "frigo-agneau", a: ["🧊", "Running a fridge for a year", D.fridgeKWh * F.elec], b: ["🐑", "500 g of lamb", 0.5 * D.lamb] },
-    { id: "cafe-chauffage", a: ["☕", "One coffee a day for a year", 365 * D.coffeeG / 1000 * D.coffee], b: ["🌡️", "Heating to 21 °C instead of 20 °C for a year", F.area * F.heatPerM2 * F.perDegree / F.gasEff * F.gasKg] },
-    { id: "lait-avoine", a: ["🥛", "A glass of cow's milk every day for a year", 365 * 0.25 * D.milk], b: ["🌾", "A glass of oat milk every day for a year", 365 * 0.25 * D.oat] },
-    { id: "reseaux-rose", a: ["🤳", "Three hours of social media a day for a year", 3 * 365 * F.socialKWh * F.elec], b: ["🌷", "One rose grown in a Dutch greenhouse", D.roseNL] },
-    { id: "tram-boeuf", a: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], b: ["🥩", "1 kg of beef", D.beef], note: "One kilo of beef weighs more than a whole year of tram rides." },
-    { id: "bouteille-robinet", a: ["🧴", "A year of bottled water (one bottle a day)", 365 * F.bottleKg], b: ["🚰", "A year of tap water (same amount)", 365 * 0.5 * D.tapL] }
+    { id: "sechelinge-voiture", a: ["🧺", "A year of tumble drying, three loads a week", 3 * 52 * D.dryerKWh * F.elec], b: ["🚗", "Driving 100 km alone", 100 * F.modes.car.co2], note: "A dryer is basically a big heater: three loads a week beats 100 km of driving. A clothes line is zero." },
+    { id: "newyork-chauffage", a: ["✈️", "One Geneva–New York round trip by plane", F.longKm * F.longKg], b: ["🔥", "Heating a 30 m² studio with gas for a year", F.area * F.heatPerM2 / F.gasEff * F.gasKg], note: "A long-haul flight burns tonnes of kerosene in a few hours. A year of heating weighs three times less." },
+    { id: "burger-lausanne", a: ["🍔", "One beef burger", F.meal.red], b: ["🚗", "Geneva–Lausanne alone by car (one way)", 62 * F.modes.car.co2], note: "The car wins, but only just: one burger is already half the drive to Lausanne!" },
+    { id: "velo-chocolat", a: ["🚲", "A year of e-biking to university (8 km a day)", 8 * F.days * F.weeks * F.modes.ebike.co2], b: ["🍫", "One bar of chocolate a week for a year", 52 * 0.1 * D.choc], note: "E-bikes use almost nothing. Chocolate every week, though, adds up." },
+    { id: "cafe-chauffage", a: ["☕", "One coffee a day for a year", 365 * D.coffeeG / 1000 * D.coffee], b: ["🌡️", "Heating to 21 °C instead of 20 °C for a year", F.area * F.heatPerM2 * F.perDegree / F.gasEff * F.gasKg], note: "One coffee a day weighs more than an extra degree of heating. Coffee is serious business!" },
+    { id: "tram-boeuf", a: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], b: ["🥩", "1 kg of beef", D.beef], note: "A single kilo of beef weighs more than a whole year of tram rides." },
+    { id: "charge-chocolat", a: ["🔌", "Charging your phone every day for a year", D.chargeKWh * F.elec], b: ["🍫", "A single bar of dark chocolate", 0.1 * D.choc], note: "Charging your phone costs almost nothing in CO₂, especially with Swiss electricity." },
+    { id: "series-burger", a: ["📺", "Two hours of streaming a day for a year", 2 * 365 * F.streamKWh * F.elec], b: ["🍔", "One beef burger", F.meal.red], note: "A year of streaming weighs less than one burger. In Switzerland, screens really aren't the problem!" },
+    { id: "train-burger", a: ["🚆", "100 km by Swiss train", 100 * F.trainKg], b: ["🍔", "One beef burger", F.meal.red], note: "Swiss trains run mostly on hydropower: 100 km by train is almost nothing." },
+    { id: "fabrique-charge", a: ["🏭", "Making a smartphone", F.phoneKg], b: ["🔌", "Charging it every day for 10 years", 10 * D.chargeKWh * F.elec], note: "Almost all of a phone's CO₂ comes from making it, not charging it." },
+    { id: "ski-tram", a: ["⛷️", "A ski weekend in Verbier, alone by car (round trip)", 2 * 160 * F.modes.car.co2], b: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], note: "One ski weekend by car weighs more than a whole year of tram rides!" }
   ];
 const GAME_N = 10;
 let GAME = null, gi = 0, gs = 0, glock = false, gpicks = [], gstats = null, gsaved = false;
@@ -1533,7 +1621,7 @@ function drawGame() {
     const r = Math.max(G.a[2], G.b[2]) / Math.max(0.001, Math.min(G.a[2], G.b[2]));
     const st = gstats && gstats.by[G.id];
     why.replaceChildren(mascot(ok ? "cheer" : "oops", "masc-s"), h("div", null, ...[(ok ? "✅ Correct! " : "❌ Incorrect! ") + (r < 1.15 ? "Almost a tie: the impacts are about the same." : "That is about " + (r >= 10 ? n0(r) : n1(r)) + " times as much."),
-      G.note ? h("span", { style: "display:block;margin-top:6px" }, G.note) : null,
+      G.note ? h("p", { class: "bubble" }, G.note) : null,
       st && st.n >= 5 ? h("span", { style: "display:block;margin-top:6px;font-weight:700" }, Math.round(st.ok / st.n * 100) + " %" + " of players got it right.") : null].filter(Boolean)));
     next.hidden = false;
   }
@@ -1786,7 +1874,7 @@ function boot(data) {
     gi = transfer.gi;
     gs = transfer.gs;
   }
-  $("#presets").replaceChildren(h("span", { class: "small", style: "font-weight:800" }, "Or try a sample profile:"), ...presetChips());
+  $("#presets").replaceChildren(h("span", { class: "small", style: "font-weight:800" }, TX.demo), ...presetChips());
   buildQuestions();
   refreshAll();
   initV5();
