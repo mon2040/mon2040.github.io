@@ -25,6 +25,15 @@
 .savebtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 details.sources[open] summary{font-weight:800}
 </style>
+<style>
+/* v7.2 : icônes de l'univers de Pousse */
+.ico{display:inline-block;flex:none;vertical-align:middle}.ico svg{width:100%;height:100%;display:block}
+.ico-in{width:1.35em;height:1.35em;margin-right:.3em;vertical-align:-.3em}
+.fe .ico-in{width:46px;height:46px;margin:0}.lot .e .ico-in{width:30px;height:30px;margin:0}
+.gopt .e .ico{width:54px;height:54px}
+.strip-more{margin-top:12px}
+.strip{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+</style>
 </head><body>
 <title>Ma journée → Mon 2040</title><meta name="claude:search" content="Simulateur climat pour la communauté UNIGE : un questionnaire de 17 questions sur les habitudes quotidiennes calcule l'énergie et le CO₂ d'une année et projette le total jusqu'en 2040. Comprend un jeu de duels « Devine », un tableau de données ouvertes anonymes et un tirage proposé. Interface mobile aux couleurs bordeaux.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -529,7 +538,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 </div></section>
 <div class="bottombar" id="bottombar"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<footer class="foot wrap"><p>Prototype réalisé pendant hackademIA 2026 (Université de Genève), défi n°18 « Environmental Decision Simulator », contact : 2050 Today. Les valeurs sont des ordres de grandeur tirés de sources publiques ; les hypothèses de l'équipe sont signalées. Illustrations : Microsoft Fluent Emoji (licence MIT). Version 7.1 · intégration app UNIGE. <b>Prototype étudiant : ce n'est pas une application officielle de l'Université de Genève</b> ; les couleurs s'inspirent de l'app UNIGE pour montrer à quoi ressemblerait l'intégration. Données partagées anonymes, licence CC BY 4.0</p></footer>
+<footer class="foot wrap"><p>Prototype réalisé pendant hackademIA 2026 (Université de Genève), défi n°18 « Environmental Decision Simulator », contact : 2050 Today. Les valeurs sont des ordres de grandeur tirés de sources publiques ; les hypothèses de l'équipe sont signalées. Illustrations : univers de Pousse, dessiné pour le projet. Version 7.2 · intégration app UNIGE. <b>Prototype étudiant : ce n'est pas une application officielle de l'Université de Genève</b> ; les couleurs s'inspirent de l'app UNIGE pour montrer à quoi ressemblerait l'intégration. Données partagées anonymes, licence CC BY 4.0</p></footer>
 
 <script>
 (function () {
@@ -699,6 +708,130 @@ function mascotSVG(mood) {
 function mascot(mood, cls) { const w = h("span", { class: "masc " + (cls || "") }); w.innerHTML = mascotSVG(mood); return w; }
 function say(mood, text, cls) { return h("div", { class: "bd " + (cls || "") }, mascot(mood), h("p", { class: "bubble" }, text)); }
 
+/* ---------- v7.2 : l'univers de Pousse (icônes originales, style BD) ---------- */
+const ICO = (() => {
+  const K = "#22121B", W = "#fff", BO = "#C3195D", PK = "#F6A5C0", LP = "#FDE6EE", GR = "#3FA34D", LG = "#7ED081", YE = "#FFC83D", BL = "#6FB7E9", LB = "#CDE8F8",
+    CR = "#FFF1D6", BR = "#9A5B34", GY = "#C9C2C6", OR = "#F28C38", RD = "#E5483B", DK = "#7E0E3A";
+  const f = (x, y, s, mood) => { s = s || 1; const e = (dx) => '<circle cx="' + (x + dx * s) + '" cy="' + y + '" r="' + 1.8 * s + '" fill="' + K + '" stroke="none"/>';
+    const m = mood === "o" ? '<ellipse cx="' + x + '" cy="' + (y + 4.5 * s) + '" rx="' + 1.6 * s + '" ry="' + 2 * s + '" fill="' + K + '" stroke="none"/>'
+      : '<path d="M' + (x - 3 * s) + " " + (y + 3 * s) + " Q" + x + " " + (y + 6.5 * s) + " " + (x + 3 * s) + " " + (y + 3 * s) + '" fill="none" stroke-width="' + 2 * s + '"/>';
+    return e(-4.5) + e(4.5) + m + '<ellipse cx="' + (x - 7.5 * s) + '" cy="' + (y + 3 * s) + '" rx="' + 2 * s + '" ry="' + 1.2 * s + '" fill="' + PK + '" stroke="none"/><ellipse cx="' + (x + 7.5 * s) + '" cy="' + (y + 3 * s) + '" rx="' + 2 * s + '" ry="' + 1.2 * s + '" fill="' + PK + '" stroke="none"/>'; };
+  const I = {
+    /* transports */
+    tram: '<path d="M22 8h20M32 8v6" fill="none"/><rect x="12" y="14" width="40" height="36" rx="9" fill="' + BO + '"/><rect x="17" y="19" width="30" height="13" rx="4" fill="' + LB + '"/>' + f(32, 39, .9) + '<path d="M18 50l-4 7M46 50l4 7M10 57h44" fill="none"/>',
+    bus: '<rect x="8" y="14" width="48" height="34" rx="8" fill="' + YE + '"/><rect x="13" y="19" width="38" height="12" rx="3" fill="' + LB + '"/>' + f(32, 37, .9) + '<circle cx="19" cy="50" r="5" fill="' + K + '"/><circle cx="45" cy="50" r="5" fill="' + K + '"/>',
+    train: '<path d="M14 46V22c0-8 8-12 18-12s18 4 18 12v24z" fill="' + RD + '"/><rect x="20" y="17" width="24" height="12" rx="4" fill="' + LB + '"/>' + f(32, 35, .9) + '<rect x="12" y="46" width="40" height="5" rx="2" fill="' + GY + '"/><path d="M18 51l-5 7M46 51l5 7" fill="none"/>',
+    car: '<path d="M8 42v-8l6-12c1-3 3-4 6-4h24c3 0 5 1 6 4l6 12v8z" fill="' + BL + '"/><path d="M17 32l4-9h22l4 9z" fill="' + LB + '"/>' + f(32, 37, .75) + '<circle cx="18" cy="44" r="6" fill="' + K + '"/><circle cx="46" cy="44" r="6" fill="' + K + '"/><circle cx="18" cy="44" r="2" fill="' + GY + '"/><circle cx="46" cy="44" r="2" fill="' + GY + '"/>',
+    bike: '<circle cx="16" cy="42" r="11" fill="' + W + '"/><circle cx="48" cy="42" r="11" fill="' + W + '"/><path d="M16 42l10-18h16l6 18M26 24l8 18 8-18M22 18h8M42 24l-2-6h6" fill="none" stroke="' + BO + '" stroke-width="3.4"/><circle cx="34" cy="42" r="2.5" fill="' + K + '"/>',
+    bolt: '<path d="M14 50h30M44 50L38 14h8" fill="none" stroke-width="3.4"/><circle cx="14" cy="50" r="6" fill="' + K + '"/><circle cx="46" cy="50" r="6" fill="' + K + '"/><path d="M26 18l-6 14h7l-4 12 12-16h-7l4-10z" fill="' + YE + '"/>',
+    scooter: '<path d="M12 44c0-8 6-12 14-12h12l4-10h8" fill="none" stroke-width="3"/><path d="M20 30h20l6 12H14c0-7 2-12 6-12z" fill="' + RD + '"/><circle cx="16" cy="46" r="7" fill="' + K + '"/><circle cx="48" cy="46" r="7" fill="' + K + '"/><circle cx="16" cy="46" r="2.4" fill="' + GY + '"/><circle cx="48" cy="46" r="2.4" fill="' + GY + '"/>',
+    plane: '<path d="M8 36l10-2 28-14c4-2 9-1 10 1s-1 5-5 7L30 40l-4 12-6 2 1-12-9 2-4 4-3-1 2-7z" fill="' + W + '"/><path d="M30 30l-8-14 6-2 14 10z" fill="' + BL + '"/>' + f(44, 26, .6),
+    walk: '<path d="M14 40c0-10 6-22 14-22 6 0 8 6 8 12 0 4 4 6 10 8 6 2 8 6 6 10H16c-2 0-2-4-2-8z" fill="' + BO + '"/><path d="M16 48h36" fill="none"/>' + f(30, 30, .7),
+    luggage: '<rect x="14" y="20" width="36" height="34" rx="6" fill="' + OR + '"/><path d="M24 20v-8h16v8M14 32h36" fill="none"/>' + f(32, 40, .9),
+    /* nourriture */
+    burger: '<path d="M10 30c0-12 10-18 22-18s22 6 22 18z" fill="' + YE + '"/><path d="M9 36c6-3 10 3 16 0s10 3 16 0 9 3 14 0" fill="none" stroke="' + GR + '" stroke-width="4"/><rect x="9" y="38" width="46" height="7" rx="3.5" fill="' + BR + '"/><path d="M10 48h44c0 6-4 8-10 8H20c-6 0-10-2-10-8z" fill="' + YE + '"/>' + f(32, 22, .8) + '<path d="M22 16l1 1M38 15l1 1M30 13l1 1" fill="none"/>',
+    meat: '<path d="M14 26c4-12 26-16 36-6s4 26-10 28-22 2-26-6-4-10 0-16z" fill="' + RD + '"/><path d="M20 30c4-6 16-8 22-2" fill="none" stroke="' + W + '" stroke-width="3"/><circle cx="44" cy="36" r="5" fill="' + LP + '"/>' + f(30, 38, .8),
+    chicken: '<path d="M38 26c0-10-8-16-16-14S10 22 12 30s10 12 18 10c4 0 8-6 8-14z" fill="' + OR + '"/><path d="M34 36l12 12" fill="none" stroke-width="6"/><path d="M34 36l12 12" fill="none" stroke="' + W + '" stroke-width="2.4"/><circle cx="48" cy="50" r="4" fill="' + W + '"/><circle cx="51" cy="46" r="3.4" fill="' + W + '"/>' + f(24, 24, .8),
+    salad: '<path d="M8 32h48c0 14-10 22-24 22S8 46 8 32z" fill="' + LB + '"/><circle cx="20" cy="28" r="7" fill="' + LG + '"/><circle cx="32" cy="24" r="8" fill="' + GR + '"/><circle cx="44" cy="28" r="7" fill="' + LG + '"/><circle cx="26" cy="30" r="3.5" fill="' + RD + '"/>' + f(32, 42, .8),
+    plate: '<ellipse cx="32" cy="38" rx="24" ry="14" fill="' + W + '"/><ellipse cx="32" cy="36" rx="14" ry="8" fill="' + LP + '"/><path d="M10 10v14M6 10v8c0 3 2 6 4 6s4-3 4-6v-8M54 10c-4 2-5 8-5 12h5z" fill="none"/>' + f(32, 34, .7),
+    cow: '<path d="M12 18l-6-4 2 8M52 18l6-4-2 8" fill="' + W + '"/><path d="M14 22c0-8 8-12 18-12s18 4 18 12v12c0 10-8 18-18 18s-18-8-18-18z" fill="' + W + '"/><path d="M20 14c4 4 8 4 8 10s-6 6-10 2" fill="' + K + '" stroke="none"/><ellipse cx="32" cy="44" rx="12" ry="8" fill="' + PK + '"/><circle cx="28" cy="44" r="1.6" fill="' + K + '"/><circle cx="36" cy="44" r="1.6" fill="' + K + '"/><circle cx="25" cy="28" r="2.2" fill="' + K + '" stroke="none"/><circle cx="39" cy="28" r="2.2" fill="' + K + '" stroke="none"/>',
+    seed: '<path d="M32 54V30" fill="none" stroke="' + GR + '" stroke-width="4"/><path d="M32 34C22 34 12 26 14 16c10-2 18 6 18 18zM32 30c0-10 8-18 18-16 2 10-8 18-18 16z" fill="' + LG + '"/><path d="M18 54h28" fill="none"/><path d="M16 54c2-6 8-8 16-8s14 2 16 8z" fill="' + BR + '"/>',
+    cheese: '<path d="M8 44l8-26 40 10v16z" fill="' + YE + '"/><path d="M8 44h48" fill="none"/><circle cx="22" cy="30" r="3" fill="' + OR + '"/><circle cx="44" cy="38" r="3.4" fill="' + OR + '"/>' + f(30, 37, .8),
+    fondue: '<path d="M30 6l4 22" fill="none" stroke-width="3"/><circle cx="35" cy="28" r="3" fill="' + CR + '"/><path d="M10 30h44c0 14-8 22-22 22S10 44 10 30z" fill="' + RD + '"/><path d="M10 30c4 4 8-2 12 2s8-2 12 2 8-2 12 2 6-2 8-6z" fill="' + YE + '"/><path d="M20 52l-4 6h32l-4-6" fill="' + GY + '"/>' + f(32, 42, .8),
+    choc: '<rect x="12" y="10" width="40" height="44" rx="4" fill="' + BR + '"/><path d="M12 25h40M12 40h40M25 10v44M39 10v44" fill="none" stroke="#6B3A1E"/><path d="M12 40l40-16v30H12z" fill="' + BO + '"/>' + f(32, 44, .8),
+    coffee: '<path d="M12 22h34v18c0 8-6 14-14 14h-6c-8 0-14-6-14-14z" fill="' + W + '"/><path d="M46 26c8 0 8 12 0 12" fill="none"/><path d="M14 24h30" fill="none" stroke="' + BR + '" stroke-width="4"/><path d="M24 8c-3 3 3 5 0 9M33 8c-3 3 3 5 0 9" fill="none"/>' + f(29, 36, .8),
+    milk: '<path d="M18 22l6-10h16l6 10v32H18z" fill="' + W + '"/><path d="M18 22h28" fill="none"/><rect x="18" y="30" width="28" height="12" fill="' + LB + '"/>' + f(32, 34, .75),
+    wheat: '<path d="M32 58V14" fill="none" stroke="' + BR + '"/>' + [18, 26, 34, 42].map((y) => '<ellipse cx="25" cy="' + y + '" rx="7" ry="4" transform="rotate(-30 25 ' + y + ')" fill="' + YE + '"/><ellipse cx="39" cy="' + y + '" rx="7" ry="4" transform="rotate(30 39 ' + y + ')" fill="' + YE + '"/>').join("") + '<ellipse cx="32" cy="11" rx="4" ry="6" fill="' + YE + '"/>',
+    prawn: '<path d="M44 14c-16-2-30 8-30 22 0 8 6 14 14 14 6 0 8-4 6-8" fill="' + OR + '"/><path d="M20 26l6 6M18 34l8 2M20 42l8-2" fill="none"/><path d="M34 42l10 10 6-6-8-4" fill="' + OR + '"/><path d="M44 14l10-6M42 16l12 2" fill="none"/><circle cx="38" cy="18" r="2" fill="' + K + '"/>',
+    rice: '<path d="M8 32h48c0 14-10 22-24 22S8 46 8 32z" fill="' + BL + '"/><path d="M10 32c0-10 10-16 22-16s22 6 22 16z" fill="' + W + '"/><path d="M20 24l2 1M30 21l2 1M40 24l2 1M26 28l2 1M36 28l2 1" fill="none"/>' + f(32, 42, .8),
+    pasta: '<path d="M8 34h48c0 12-10 20-24 20S8 46 8 34z" fill="' + W + '"/><path d="M12 34c2-10 10-14 20-14s18 4 20 14" fill="' + YE + '"/><path d="M18 30c4-6 8 4 12-2s8 4 12-2" fill="none" stroke="' + OR + '" stroke-width="2"/><circle cx="32" cy="22" r="4" fill="' + RD + '"/><path d="M46 8l-6 22M52 10l-8 20" fill="none"/>' + f(32, 42, .8),
+    tofu: '<path d="M10 24l22-10 22 10v20L32 54 10 44z" fill="' + CR + '"/><path d="M10 24l22 10 22-10M32 34v20" fill="none"/>' + f(21, 36, .7) + f(43, 36, .7),
+    tomato: '<circle cx="32" cy="36" r="20" fill="' + RD + '"/><path d="M32 16l-8-6 6 8-10 0 10 4-4 6 6-6 6 6-4-6 10-4-10 0 6-8z" fill="' + GR + '"/>' + f(32, 38, 1),
+    banana: '<path d="M12 18c-2 20 14 36 38 32 4-1 4-5 0-5-20 0-30-14-30-27z" fill="' + YE + '"/><path d="M12 18l2-8 6 2-2 6" fill="' + BR + '"/>' + f(30, 38, .8),
+    sheep: '<path d="M14 30c-4-6 2-14 8-12 2-6 12-6 14-2 6-4 14 2 12 8 6 2 6 12 0 14 2 6-6 10-10 6-4 4-12 4-14 0-6 2-12-4-8-8-6-2-6-8-2-6z" fill="' + W + '"/><ellipse cx="32" cy="34" rx="10" ry="11" fill="' + K + '"/><circle cx="28" cy="32" r="1.8" fill="' + W + '" stroke="none"/><circle cx="36" cy="32" r="1.8" fill="' + W + '" stroke="none"/><path d="M29 38q3 3 6 0" fill="none" stroke="' + W + '" stroke-width="1.8"/>',
+    pig: '<path d="M16 18l-2-8 10 4M48 18l2-8-10 4" fill="' + PK + '"/><circle cx="32" cy="34" r="20" fill="' + PK + '"/><ellipse cx="32" cy="40" rx="9" ry="6" fill="' + LP + '"/><circle cx="29" cy="40" r="1.6" fill="' + K + '"/><circle cx="35" cy="40" r="1.6" fill="' + K + '"/><circle cx="25" cy="28" r="2" fill="' + K + '" stroke="none"/><circle cx="39" cy="28" r="2" fill="' + K + '" stroke="none"/>',
+    /* maison, énergie */
+    thermo: '<rect x="26" y="8" width="12" height="36" rx="6" fill="' + W + '"/><circle cx="32" cy="48" r="9" fill="' + RD + '"/><rect x="29.5" y="20" width="5" height="26" rx="2.5" fill="' + RD + '" stroke="none"/><path d="M42 16h6M42 24h4M42 32h6" fill="none"/>' + f(32, 48, .55),
+    fire: '<path d="M32 6c4 10 18 16 18 32 0 10-8 18-18 18s-18-8-18-18c0-8 4-12 8-16 0 6 2 8 4 8-2-10 4-18 6-24z" fill="' + OR + '"/><path d="M32 30c2 4 8 6 8 14 0 5-4 8-8 8s-8-3-8-8c0-6 6-8 8-14z" fill="' + YE + '"/>' + f(32, 44, .7),
+    snow: '<path d="M32 8v48M12 20l40 24M12 44l40-24" fill="none" stroke="' + BL + '" stroke-width="4"/><path d="M26 12l6 6 6-6M26 52l6-6 6 6M10 28l8-2-2-8M54 36l-8 2 2 8M10 36l8 2-2 8M54 28l-8-2 2-8" fill="none" stroke="' + BL + '" stroke-width="3"/><circle cx="32" cy="32" r="9" fill="' + W + '"/>' + f(32, 31, .6),
+    house: '<path d="M8 30L32 10l24 20" fill="none" stroke-width="3"/><path d="M14 26v28h36V26L32 12z" fill="' + YE + '"/><rect x="27" y="38" width="10" height="16" rx="2" fill="' + BO + '"/>' + f(32, 28, .8),
+    building: '<rect x="14" y="8" width="36" height="48" rx="3" fill="' + LB + '"/>' + [16, 26, 36].map((y) => '<rect x="20" y="' + y + '" width="7" height="6" fill="' + W + '"/><rect x="37" y="' + y + '" width="7" height="6" fill="' + W + '"/>').join("") + '<rect x="27" y="46" width="10" height="10" fill="' + BO + '"/>',
+    city: '<rect x="6" y="26" width="16" height="30" fill="' + PK + '"/><rect x="22" y="12" width="20" height="44" fill="' + LB + '"/><rect x="42" y="22" width="16" height="34" fill="' + YE + '"/>' + f(32, 30, .8) + '<path d="M4 56h56" fill="none"/>',
+    shower: '<path d="M14 56V14c0-4 4-6 8-6h10v6" fill="none" stroke-width="3"/><path d="M24 14h18c4 0 6 2 6 6H22c0-4 1-6 2-6z" fill="' + GY + '"/>' + [28, 35, 42].map((x, i) => '<path d="M' + x + ' 28c-2 4 2 4 0 8" fill="none" stroke="' + BL + '" stroke-width="3"/>').join("") + '<path d="M30 44q2-4 4 0q-2 4-4 0z" fill="' + BL + '"/>',
+    bath: '<path d="M6 30h52v6c0 10-8 16-18 16H24c-10 0-18-6-18-16z" fill="' + W + '"/><path d="M14 30V16c0-4 6-6 8-2" fill="none"/><circle cx="24" cy="24" r="4" fill="' + LB + '"/><circle cx="33" cy="22" r="5" fill="' + LB + '"/><circle cx="42" cy="25" r="4" fill="' + LB + '"/><path d="M18 52l-2 5M46 52l2 5" fill="none"/>' + f(32, 39, .8),
+    drop: '<path d="M32 6C26 18 14 28 14 40c0 10 8 18 18 18s18-8 18-18C50 28 38 18 32 6z" fill="' + BL + '"/><ellipse cx="24" cy="36" rx="3" ry="5" fill="' + W + '" stroke="none" opacity=".7"/>' + f(34, 42, 1),
+    bulb: '<path d="M32 6c-11 0-18 8-18 17 0 8 6 12 7 18h22c1-6 7-10 7-18 0-9-7-17-18-17z" fill="' + YE + '"/><rect x="22" y="41" width="20" height="10" rx="3" fill="' + GY + '"/><path d="M22 46h20M28 56h8" fill="none"/>' + f(32, 24, .9),
+    fridge: '<rect x="16" y="6" width="32" height="52" rx="5" fill="' + W + '"/><path d="M16 26h32M42 14v6M42 32v8" fill="none"/>' + f(30, 42, .8),
+    dryer: '<rect x="12" y="8" width="40" height="48" rx="6" fill="' + W + '"/><path d="M12 18h40" fill="none"/><circle cx="20" cy="13" r="1.6" fill="' + K + '"/><circle cx="32" cy="37" r="13" fill="' + LB + '"/><path d="M24 40c4-6 10 4 16-2" fill="none" stroke="' + BO + '" stroke-width="2.4"/>',
+    tap: '<path d="M10 22h26c6 0 10 4 10 10v4h-8v-4c0-2-1-3-3-3H10z" fill="' + GY + '"/><path d="M18 22v-8h8v8M14 12h16" fill="none"/><path d="M42 44c-3 5-3 8 0 10 3-2 3-5 0-10z" fill="' + BL + '"/>',
+    plug: '<rect x="18" y="20" width="28" height="24" rx="6" fill="' + W + '"/><path d="M26 20V8M38 20V8M32 44v14" fill="none" stroke-width="3"/>' + f(32, 30, .8),
+    /* écrans */
+    phone: '<rect x="18" y="6" width="28" height="52" rx="6" fill="' + K + '"/><rect x="21" y="12" width="22" height="38" rx="2" fill="' + LB + '"/>' + f(32, 29, .9) + '<circle cx="32" cy="54" r="1.6" fill="' + GY + '"/>',
+    tv: '<rect x="6" y="12" width="52" height="34" rx="5" fill="' + K + '"/><rect x="10" y="16" width="44" height="26" rx="2" fill="' + LB + '"/>' + f(32, 27, 1) + '<path d="M24 46l-4 8M40 46l4 8M18 54h28" fill="none"/>',
+    robot: '<path d="M32 8v6" fill="none"/><circle cx="32" cy="7" r="3" fill="' + RD + '"/><rect x="12" y="14" width="40" height="32" rx="10" fill="' + GY + '"/><rect x="17" y="20" width="30" height="18" rx="7" fill="' + LB + '"/>' + f(32, 27, .9) + '<rect x="20" y="46" width="24" height="10" rx="3" fill="' + BO + '"/>',
+    laptop: '<rect x="12" y="12" width="40" height="28" rx="3" fill="' + K + '"/><rect x="15" y="15" width="34" height="22" rx="1" fill="' + LB + '"/>' + f(32, 24, .8) + '<path d="M6 42h52l-4 8H10z" fill="' + GY + '"/>',
+    pad: '<path d="M10 26c2-6 6-8 12-8h20c6 0 10 2 12 8l4 16c1 6-6 10-10 4l-4-6H20l-4 6c-4 6-11 2-10-4z" fill="' + BO + '"/><path d="M18 28v8M14 32h8" fill="none" stroke="' + W + '" stroke-width="3"/><circle cx="44" cy="29" r="2.6" fill="' + YE + '"/><circle cx="49" cy="34" r="2.6" fill="' + LG + '"/>' + f(32, 30, .6),
+    /* objets */
+    tshirt: '<path d="M22 8l-14 8 5 12 7-3v31h24V25l7 3 5-12-14-8c-2 4-6 6-10 6s-8-2-10-6z" fill="' + BL + '"/>' + f(32, 34, .9),
+    jeans: '<path d="M16 8h32l4 48H38l-6-30-6 30H12z" fill="#3E6FB0"/><path d="M16 16h32M32 16v10" fill="none" stroke="' + YE + '" stroke-width="2"/>' + f(32, 11, .45),
+    bag: '<path d="M14 22h36l-3 34H17z" fill="' + PK + '"/><path d="M24 22c0-8 3-12 8-12s8 4 8 12" fill="none"/>' + f(32, 38, .9),
+    box: '<path d="M8 22l24-10 24 10v24L32 56 8 46z" fill="#D9A066"/><path d="M8 22l24 10 24-10M32 32v24M20 17l24 10" fill="none"/>' + f(20, 38, .6),
+    bottle: '<path d="M26 6h12v8c6 4 8 8 8 14v26c0 2-2 4-4 4H22c-2 0-4-2-4-4V28c0-6 2-10 8-14z" fill="' + LB + '"/><rect x="25" y="4" width="14" height="6" rx="2" fill="' + BL + '"/><rect x="18" y="30" width="28" height="12" fill="' + W + '"/>' + f(32, 34, .65),
+    recycle: '<path d="M24 14l8-6 8 6-4 8M44 26l6 8-4 10h-10M20 44h-6l-4-10 6-8" fill="none" stroke="' + GR + '" stroke-width="5"/><circle cx="32" cy="34" r="10" fill="' + LG + '"/>' + f(32, 33, .7),
+    rose: '<path d="M32 58V34" fill="none" stroke="' + GR + '" stroke-width="3.4"/><path d="M32 46c-6-6-14-4-14 2 6 2 12 2 14-2z" fill="' + LG + '"/><path d="M18 20c0-8 6-12 14-12s14 4 14 12-6 16-14 16-14-8-14-16z" fill="' + RD + '"/><path d="M24 16c4 6 12 6 16 0" fill="none"/>' + f(32, 24, .7),
+    xtree: '<path d="M32 4l8 14h-4l10 14h-5l11 16H12l11-16h-5l10-14h-4z" fill="' + GR + '"/><rect x="28" y="48" width="8" height="10" fill="' + BR + '"/><path d="M32 2l2 4 4 0-3 3 1 4-4-2-4 2 1-4-3-3 4 0z" fill="' + YE + '"/><circle cx="26" cy="30" r="2.4" fill="' + RD + '"/><circle cx="40" cy="40" r="2.4" fill="' + YE + '"/>' + f(32, 36, .7),
+    tree: '<rect x="28" y="40" width="8" height="18" fill="' + BR + '"/><circle cx="32" cy="26" r="18" fill="' + GR + '"/><circle cx="22" cy="32" r="9" fill="' + LG + '"/>' + f(34, 26, .9),
+    /* planète, symboles */
+    earth: '<circle cx="32" cy="32" r="24" fill="' + BL + '"/><path d="M14 22c6 0 8 4 12 2s4 6 0 8-6 6-2 10-2 8-6 6M38 10c-2 6 4 8 8 6s6 4 4 8-6 2-6 8 6 6 8 4" fill="' + LG + '"/>' + f(32, 32, 1),
+    target: '<circle cx="32" cy="32" r="24" fill="' + W + '"/><circle cx="32" cy="32" r="16" fill="' + BO + '"/><circle cx="32" cy="32" r="8" fill="' + W + '"/><circle cx="32" cy="32" r="3" fill="' + BO + '"/><path d="M32 32L54 10M48 8h7v7" fill="none" stroke-width="3"/>',
+    trophy: '<path d="M18 8h28v14c0 10-6 16-14 16s-14-6-14-16z" fill="' + YE + '"/><path d="M18 14H8c0 8 4 12 10 12M46 14h10c0 8-4 12-10 12" fill="none"/><path d="M28 38h8v8h-8zM20 46h24v10H20z" fill="' + BR + '"/>' + f(32, 20, .85),
+    student: '<path d="M4 24L32 12l28 12-28 12z" fill="' + K + '"/><path d="M16 30v14c0 6 8 10 16 10s16-4 16-10V30L32 36z" fill="' + BO + '"/><path d="M56 26v14" fill="none" stroke="' + YE + '" stroke-width="3"/><circle cx="56" cy="42" r="3" fill="' + YE + '"/>' + f(32, 44, .8),
+    school: '<path d="M8 26L32 10l24 16" fill="' + BO + '"/><rect x="12" y="26" width="40" height="30" fill="' + W + '"/><path d="M20 32v18M28 32v18M36 32v18M44 32v18M8 56h48" fill="none"/><path d="M32 10V2h8v4h-8" fill="' + YE + '"/>',
+    news: '<rect x="8" y="10" width="42" height="44" rx="3" fill="' + W + '"/><path d="M50 18h6v30c0 4-3 6-6 6" fill="none"/><rect x="14" y="16" width="30" height="8" fill="' + BO + '"/><path d="M14 30h14M14 36h14M14 42h14M14 48h30" fill="none"/><rect x="32" y="30" width="12" height="12" fill="' + LB + '"/>',
+    liberty: '<path d="M26 58l2-30h8l2 30z" fill="' + LG + '"/><circle cx="32" cy="22" r="7" fill="' + LG + '"/><path d="M24 16l-2-6M32 14V8M40 16l2-6" fill="none"/><path d="M38 26l8-12" fill="none" stroke-width="3.4"/><path d="M46 14c-3-4 0-8 2-10 2 4 3 6 0 10z" fill="' + YE + '"/>',
+    ice: '<path d="M6 44h52" fill="none" stroke="' + BL + '" stroke-width="3"/><path d="M14 44l8-24 8 6 6-14 12 32z" fill="' + W + '"/><path d="M8 50c6-2 8 2 14 0s8 2 14 0 8 2 14 0" fill="none" stroke="' + BL + '"/>' + f(32, 34, .8),
+    bear: '<circle cx="18" cy="16" r="7" fill="' + W + '"/><circle cx="46" cy="16" r="7" fill="' + W + '"/><circle cx="32" cy="34" r="22" fill="' + W + '"/><ellipse cx="32" cy="42" rx="9" ry="7" fill="' + CR + '"/><ellipse cx="32" cy="39" rx="3.6" ry="2.6" fill="' + K + '"/><circle cx="24" cy="30" r="2.2" fill="' + K + '" stroke="none"/><circle cx="40" cy="30" r="2.2" fill="' + K + '" stroke="none"/><path d="M29 45q3 3 6 0" fill="none"/>',
+    tea: '<path d="M14 22h30v18c0 8-6 14-14 14h-2c-8 0-14-6-14-14z" fill="' + RD + '"/><path d="M44 26c8 0 8 12 0 12" fill="none"/><path d="M28 8c-3 3 3 5 0 9" fill="none"/>' + f(29, 36, .8),
+    ticket: '<path d="M8 18h48v8c-4 0-6 3-6 6s2 6 6 6v8H8v-8c4 0 6-3 6-6s-2-6-6-6z" fill="' + YE + '"/><path d="M40 18v28" fill="none" stroke-dasharray="3 4"/>' + f(25, 30, .9),
+    chart: '<path d="M8 56h48" fill="none"/><rect x="12" y="34" width="10" height="22" rx="2" fill="' + PK + '"/><rect x="27" y="20" width="10" height="36" rx="2" fill="' + BO + '"/><rect x="42" y="28" width="10" height="28" rx="2" fill="' + LG + '"/>' + f(32, 32, .6),
+    eye: '<path d="M4 32c8-12 18-18 28-18s20 6 28 18c-8 12-18 18-28 18S12 44 4 32z" fill="' + W + '"/><circle cx="32" cy="32" r="11" fill="' + BO + '"/><circle cx="32" cy="32" r="5" fill="' + K + '"/><circle cx="35" cy="29" r="2" fill="' + W + '" stroke="none"/>',
+    wrench: '<path d="M40 8c-6 0-10 6-8 12L10 42c-3 3-3 7 0 10s7 3 10 0l22-22c6 2 12-2 12-8l-6 2-4-4 2-6z" fill="' + GY + '"/>' + f(30, 34, .6),
+    unlock: '<rect x="12" y="28" width="40" height="28" rx="6" fill="' + YE + '"/><path d="M22 28v-8c0-6 4-10 10-10s10 4 10 8" fill="none" stroke-width="4"/>' + f(32, 40, .9),
+    hourglass: '<path d="M16 6h32M16 58h32M20 6c0 14 12 18 12 26S20 44 20 58h24c0-14-12-18-12-26S44 20 44 6z" fill="' + LB + '"/><path d="M24 54c2-6 6-8 8-8s6 2 8 8z" fill="' + YE + '"/>',
+    sun: '<circle cx="32" cy="32" r="13" fill="' + YE + '"/>' + [0,45,90,135,180,225,270,315].map((a) => '<path d="M' + (32 + 18 * Math.cos(a * Math.PI / 180)).toFixed(1) + ' ' + (32 + 18 * Math.sin(a * Math.PI / 180)).toFixed(1) + 'L' + (32 + 26 * Math.cos(a * Math.PI / 180)).toFixed(1) + ' ' + (32 + 26 * Math.sin(a * Math.PI / 180)).toFixed(1) + '" fill="none" stroke="' + OR + '" stroke-width="3.4"/>').join("") + f(32, 31, .8),
+    moon: '<path d="M40 8c-14 0-26 11-26 25s11 25 25 25c8 0 14-3 18-9-16 2-28-10-26-26 1-6 5-12 9-15z" fill="' + YE + '"/><path d="M46 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="' + YE + '"/>' + f(26, 34, .75),
+    penguin: '<ellipse cx="32" cy="34" rx="18" ry="22" fill="' + K + '"/><ellipse cx="32" cy="38" rx="12" ry="16" fill="' + W + '"/><circle cx="27" cy="26" r="2" fill="' + K + '" stroke="none"/><circle cx="37" cy="26" r="2" fill="' + K + '" stroke="none"/><path d="M28 31l4 4 4-4z" fill="' + OR + '"/><path d="M22 56h8M34 56h8" fill="none" stroke="' + OR + '" stroke-width="3"/>',
+    oil: '<rect x="16" y="10" width="32" height="46" rx="5" fill="' + K + '"/><path d="M16 22h32M16 44h32" fill="none" stroke="' + GY + '" stroke-width="2.4"/><path d="M32 28c-3 5-4 7-4 9a4 4 0 008 0c0-2-1-4-4-9z" fill="' + YE + '"/>',
+    wood: '<rect x="8" y="34" width="48" height="12" rx="6" fill="' + BR + '" transform="rotate(-12 32 40)"/><rect x="8" y="34" width="48" height="12" rx="6" fill="' + BR + '" transform="rotate(12 32 40)"/><circle cx="12" cy="30" r="5" fill="' + CR + '"/><circle cx="52" cy="30" r="5" fill="' + CR + '"/><path d="M32 6c3 6 10 8 10 16a10 10 0 01-20 0c0-6 6-8 10-16z" fill="' + OR + '"/>',
+    gift: '<rect x="10" y="26" width="44" height="30" rx="3" fill="' + BO + '"/><rect x="8" y="18" width="48" height="10" rx="3" fill="' + PK + '"/><path d="M32 18v38" fill="none" stroke="' + YE + '" stroke-width="5"/><path d="M32 18c-4-10-14-10-14-4s10 4 14 4c4 0 14 2 14-4s-10-6-14 4z" fill="' + YE + '"/>'
+  };
+  const ALIAS = { "✈️": "plane", "🚿": "shower", "🥩": "meat", "🚗": "car", "🤖": "robot", "🌡️": "thermo", "📱": "phone", "🚋": "tram", "🧴": "bottle", "🤳": "phone", "🛵": "box", "🏍️": "scooter",
+    "👕": "tshirt", "📺": "tv", "🍫": "choc", "🫕": "fondue", "🍗": "chicken", "☕": "coffee", "🥛": "milk", "🦐": "prawn", "🌷": "rose", "🎄": "xtree", "🌲": "tree", "👖": "jeans", "💻": "laptop",
+    "🚆": "train", "🛁": "bath", "🍚": "rice", "🍝": "pasta", "🧈": "tofu", "🧀": "cheese", "🍅": "tomato", "🍌": "banana", "🐑": "sheep", "🐖": "pig", "🎮": "pad", "🫕 ": "fondue", "🧺": "dryer",
+    "🔥": "fire", "🍔": "burger", "📦": "box", "🚲": "bike", "🧊": "fridge", "🌾": "wheat", "🚰": "tap", "🎟️": "ticket", "📊": "chart", "🌍": "earth", "👀": "eye", "🔧": "wrench", "🔓": "unlock",
+    meat2: "meat", plug: "plug", pool: "drop", swim: "drop", alarm: "hourglass", houses: "city", tea: "tea", cow: "cow", wave: "drop", puff: "fire", think: "bulb", bus: "bus" };
+  return { svg: (k) => { const key = I[k] ? k : ALIAS[k]; if (!key || !I[key]) return null;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke="' + K + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">' + I[key] + "</g></svg>"; }, keys: Object.keys(I) };
+})();
+function ico(k, cls) { const s = ICO.svg(k); if (!s) return null; const w = h("span", { class: "ico " + (cls || "") }); w.innerHTML = s; return w; }
+
+for (const k of new Set(Object.keys(IMG).concat(ICO.keys))) { const sv = ICO.svg(k); if (sv) IMG[k] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(sv); }
+
+/* v7.2 : remplace les émojis restants par l'univers de Pousse */
+const EMO_RE = /^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍\p{Extended_Pictographic})*)\s*/u;
+const EMO_ALIAS = { "🥗": "salad", "🫗": "bottle", "🌱": "seed", "🧰": "wrench", "📥": "box", "🧭": "earth", "📈": "chart", "🧮": "chart", "🎯": "target", "🤝": "gift", "👥": "student" };
+function deEmojiEl(el) {
+  if (el.dataset.de) return; el.dataset.de = "1";
+  const first = el.firstChild; if (!first || first.nodeType !== 3) return;
+  const m = first.nodeValue.match(EMO_RE); if (!m) return;
+  first.nodeValue = first.nodeValue.slice(m[0].length);
+  const e = m[1], icon = ico(EMO_ALIAS[e] || e, "ico-in");
+  if (icon) el.insertBefore(icon, first);
+}
+function deEmoji() { document.querySelectorAll("h2, h3, .step > b, .lot .e, .fe, .btn, .gq").forEach(deEmojiEl); }
+let deQ = false;
+new MutationObserver(() => { if (deQ) return; deQ = true; requestAnimationFrame(() => { deQ = false; deEmoji(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+
 function rich(parts) { return parts.map((p) => (typeof p === "string" ? p : h("b", null, p.b))); }
 function n0(v) { return NF0.format(Math.round(v)); }
 function n1(v) { return NF1.format(v); }
@@ -770,6 +903,9 @@ function partial(A) {
 }
 const nAnswered = () => QUESTIONS.filter((q) => q.key in S.A).length;
 const complete = () => nAnswered() === QUESTIONS.length;
+const shownQ = () => QUESTIONS.filter((q) => !(q.staff && S.status === "etu"));
+const qShown = () => shownQ().length;
+const nShown = () => shownQ().filter((q) => q.key in S.A).length;
 
 /* ---------------- Impact affiché sous chaque question ---------------- */
 function impact(key) {
@@ -925,9 +1061,9 @@ function renderSummary() {
       h("div", { class: "stat co2" }, h("span", { class: "v" }, n0(p.co2)), h("span", { class: "u" }, "kg de CO₂e par an")),
       h("div", { class: "stat nrg" }, h("span", { class: "v" }, n0(p.kwh)), h("span", { class: "u" }, "kWh d'énergie par an"))),
     h("div", { class: "progress" },
-      h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "small", style: "font-weight:800" }, n + " / " + QUESTIONS.length + " réponses"),
+      h("div", { class: "row", style: "justify-content:space-between" }, h("span", { class: "small", style: "font-weight:800" }, nShown() + " / " + qShown() + " réponses"),
         n === QUESTIONS.length ? h("button", { type: "button", class: "linkbtn", onclick: scrollToBilan }, "Voir mon bilan ↓") : null),
-      h("div", { class: "bar-p" }, h("i", { style: "width:" + (n / QUESTIONS.length * 100) + "%" }))),
+      h("div", { class: "bar-p" }, h("i", { style: "width:" + (nShown() / qShown() * 100) + "%" }))),
     h("div", { class: "bars" }, vals.map((x) => h("div", { class: "bar" + (x.v == null ? " todo" : "") + (x === topK ? " top" : "") }, pic(x.c.img), h("span", null, x.c.label),
       h("div", { class: "track" }, h("div", { class: "fill", style: "width:" + (x.v == null ? 0 : x.v / max * 100).toFixed(1) + "%" })),
       h("span", { class: "k" }, x.v == null ? "—" : kg(x.v))))),
@@ -938,7 +1074,7 @@ function renderBottom() {
   const p = partial(S.A), n = nAnswered();
   $("#bottombar").replaceChildren(
     h("span", { class: "t" }, "Ton année : ", h("b", null, n0(p.co2)), " kg CO₂e"),
-    h("span", { class: "small", style: "font-weight:800" }, n + " / " + QUESTIONS.length),
+    h("span", { class: "small", style: "font-weight:800" }, nShown() + " / " + qShown()),
     h("button", { type: "button", class: "btn small", disabled: n === QUESTIONS.length ? null : true, onclick: scrollToBilan }, "Bilan ↓"));
 }
 
@@ -1019,6 +1155,16 @@ function saveCard() {
   return h("div", { class: "card wide" }, h("h3", null, TX.saveH), h("p", { class: "muted" }, TX.saveP), h("div", { class: "savebtns" }, b1, b2), msg, msg2, slot);
 }
 
+const FACTS = [["Midi, à la cafète", "wow", "burger", "Un burger au bœuf, c'est autant de CO₂ que 14 repas végés !"], ["Le soir, chez toi", "think", "thermo", "Et si je baissais d'un degré ? C'est −7 % d'énergie."], ["Révisions de nuit", "happy", "robot", "Une question à une IA émet bien moins qu'une heure de streaming."], ["Saint-Valentin", "wow", "rose", "Des roses néerlandaises sous serre chauffée émettent environ 6 fois plus que des roses du Kenya venues en avion !"], ["Week-end à Zurich", "cheer", "train", "En train plutôt qu'en voiture : environ 20 fois moins de CO₂."], ["Sous la douche", "oops", "shower", "Un an de douches de 10 minutes pèse plus qu'un aller-retour en avion pour Barcelone."], ["Shopping", "think", "jeans", "Un jean neuf, c'est autant de CO₂ que 6 ans de séries, 2 heures par jour."], ["Nouveau téléphone ?", "think", "phone", "Garder ton téléphone 4 ans au lieu d'1, c'est environ 60 kg de CO₂ en moins par an."], ["À la bibli", "happy", "bottle", "L'eau en bouteille émet plus de 500 fois plus que l'eau du robinet."], ["Soirée fondue", "wow", "fondue", "Une fondue (200 g de fromage) pèse autant que 3 repas au poulet."], ["Riz ou pâtes ?", "think", "rice", "Le riz émet environ 3 fois plus que les pâtes : les rizières inondées dégagent du méthane."], ["Aux courses", "wow", "meat", "1 kg de bœuf pèse plus qu'une année entière de tram pour aller à l'uni."]];
+let stripSeen = [];
+function drawStrip() {
+  const st = document.getElementById("strip"); if (!st) return;
+  let pool = FACTS.map((x, i) => i).filter((i) => !stripSeen.includes(i)); if (pool.length < 4) { stripSeen = []; pool = FACTS.map((x, i) => i); }
+  const pick = shuffle(pool).slice(0, 4); stripSeen = stripSeen.concat(pick);
+  st.replaceChildren(...pick.map((i) => { const [cap, mood, img, txt] = FACTS[i]; return h("div", { class: "panel" }, h("span", { class: "cap" }, cap), h("p", { class: "bubble" }, txt), h("div", { class: "pscene" }, mascot(mood, "masc-m"), pic(img))); }));
+  let more = document.getElementById("stripMore");
+  if (!more) { more = h("button", { type: "button", class: "btn ghost small strip-more", id: "stripMore", onclick: () => drawStrip() }, "Autres histoires ↻"); st.after(more); }
+}
 /* ---------------- Bilan ---------------- */
 function renderBilan() {
   const box = $("#bilan");
@@ -1368,7 +1514,7 @@ function drawGame() {
     const share = gs / GAME.length;
     let better = null;
     if (gstats && gstats.scores.length >= 5) better = Math.round(gstats.scores.filter((x) => x <= share).length / gstats.scores.length * 100);
-    el.replaceChildren(...[h("p", { class: "gq" }, "Score : " + gs + " / " + GAME.length + (gs >= 8 ? " 🏆" : gs >= 5 ? " 👍" : " 🤔")),
+    el.replaceChildren(...[h("p", { class: "gq" }, "Score : " + gs + " / " + GAME.length),
       say(gs >= 7 ? "cheer" : gs >= 4 ? "happy" : "think", gs >= 7 ? TX.gHigh : gs >= 4 ? TX.gMid : TX.gLow),
       better != null ? h("p", { style: "font-weight:700" }, "Tu fais aussi bien ou mieux que " + better + " %" + " des parties enregistrées.") : null,
       h("p", { class: "muted" }, "Notre intuition sur le climat est souvent fausse : c'est pour ça qu'il faut des données, pas des impressions."),
@@ -1378,7 +1524,7 @@ function drawGame() {
   }
   const G = GAME[gi], win = G.a[2] >= G.b[2] ? 0 : 1;
   const why = h("div", { class: "why" });
-  const btns = [G.a, G.b].map((o, i) => h("button", { type: "button", class: "gopt", onclick: () => pick(i) }, h("div", { class: "e" }, o[0]), h("div", null, o[1]), h("div", { class: "v" }, kg(o[2]) + " de CO₂e")));
+  const btns = [G.a, G.b].map((o, i) => h("button", { type: "button", class: "gopt", onclick: () => pick(i) }, h("div", { class: "e" }, ico(o[0]) || o[0]), h("div", null, o[1]), h("div", { class: "v" }, kg(o[2]) + " de CO₂e")));
   const next = h("button", { type: "button", class: "btn small", style: "margin-top:12px", hidden: true, onclick: () => { glock = false; gi++; drawGame(); } }, gi + 1 < GAME.length ? "Duel suivant →" : "Voir mon score →");
   function pick(i) {
     if (glock) return; glock = true; const ok = i === win; if (ok) gs++;
@@ -1573,7 +1719,7 @@ function initV5() {
   const bigEl = document.getElementById("bigLots");
   if (bigEl) bigEl.replaceChildren(...BIG.map((l) => h("div", { class: "lot" }, h("span", { class: "e" }, l[0]), h("span", null, l[1]))));
   { const hm = document.getElementById("heroMasc"); if (hm) hm.replaceChildren(say("wave", TX.hero)); }
-  { const st = document.getElementById("strip"); if (st) st.replaceChildren(...TX.strip.map(([cap, mood, img, txt]) => h("div", { class: "panel" }, h("span", { class: "cap" }, cap), h("p", { class: "bubble" }, txt), h("div", { class: "pscene" }, mascot(mood, "masc-m"), pic(img))))); }
+  drawStrip();
   { const mc = document.getElementById("methodeCard"); if (mc) mc.replaceChildren(h("h3", null, TX.methodH), h("p", { class: "muted" }, TX.methodP), sourcesBlock()); }
   renderHistoryAll();
   drawGame(); renderDash([]); refreshGameDash();
