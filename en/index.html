@@ -202,7 +202,8 @@ details.sources ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6
 .foot p { max-width: 80ch; }
 /* ===== v5 : onglets & modules ===== */
 .tabs{position:sticky;top:0;z-index:28;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.tabs .in{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+.tabs .in{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+@media(max-width:760px){.tabs::after{content:"›";position:absolute;right:0;top:0;bottom:1px;width:34px;display:grid;place-items:center;font-weight:800;color:var(--muted);background:linear-gradient(to right,transparent,var(--card) 55%);pointer-events:none}.tabs .in{padding-right:40px}}
 .tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;padding:8px 12px;border-radius:12px}
 .tabs a.on{background:var(--lake);color:var(--lake-ink)}
 .view{display:none}.view.on{display:block}
@@ -278,19 +279,19 @@ h1{font-size:clamp(32px,5vw,52px)}
 
 <header class="appbar"><div class="in"><span class="logo">◆</span><span class="ttl">My Day → My 2040</span><span class="proto">Student prototype · hackademIA 2026</span><a class="language" id="languageSwitch" href="../" lang="fr" hreflang="fr" aria-label="Passer en français">FR / EN</a></div></header>
 <nav class="tabs" aria-label="Sections"><div class="in">
-  <a class="navlink" href="#accueil" data-v="accueil">🏠 Home</a>
-  <a class="navlink" href="#simuler" data-v="simuler">🧮 My footprint</a>
-  <a class="navlink" href="#tirage" data-v="tirage">🎟️ Prize draw</a>
-  <a class="navlink" href="#devine" data-v="devine">🎮 Guess</a>
-  <a class="navlink" href="#donnees" data-v="donnees">📊 Open data</a>
-  <a class="navlink" href="#apropos" data-v="apropos">🌍 About</a>
+  <a class="navlink" href="#accueil" data-v="accueil">Home</a>
+  <a class="navlink" href="#simuler" data-v="simuler">My footprint</a>
+  <a class="navlink" href="#tirage" data-v="tirage">Prize draw</a>
+  <a class="navlink" href="#devine" data-v="devine">Guess</a>
+  <a class="navlink" href="#donnees" data-v="donnees">Open data</a>
+  <a class="navlink" href="#apropos" data-v="apropos">About</a>
 </div></nav>
 <section class="view" id="v-simuler">
 <main class="wrap" id="main">
   <header class="head">
     <p class="eyebrow">hackademIA 2026 · Challenge 18 · Environmental Decision Simulator</p>
     <h1>My Day <span class="arrow">→</span> My 2040</h1>
-    <p class="sub">Answer 17 simple questions about your daily life in two minutes. UNIGE staff get one extra question about work travel. See your annual energy use and CO₂ emissions as you go, what the totals would look like across UNIGE, and what would add up by 2040.</p>
+    <p class="sub">17 questions, two minutes: your year in energy and CO₂, across UNIGE and up to 2040. Staff get one extra question.</p>
     <div class="chips" id="presets"></div>
   </header>
   <div class="layout">
@@ -312,11 +313,11 @@ h1{font-size:clamp(32px,5vw,52px)}
     <div class="flow" style="margin-top:12px">
       <div class="step"><b>👀 See the impact</b>It's easy to underestimate the impact of a long shower, a beef meal or a flight. See the difference in numbers and pictures.</div>
       <div class="step"><b>🔧 Take action</b>See the three changes that would make the biggest difference for you, plus Geneva programmes that can help.</div>
-      <div class="step"><b>📊 Measure together</b>Anonymous data about everyday habits across UNIGE can inform the university and Geneva's cantonal climate plan.</div>
+      <div class="step"><b>📊 Measure together</b>Goal: anonymous data about everyday habits across UNIGE can inform the university and Geneva's cantonal climate plan.</div>
       <div class="step"><b>🔓 Share openly</b>The data are open to everyone under CC BY 4.0, with public methods and sources. This is open science applied to climate.</div>
     </div>
   </div>
-  <a class="card feeditem" href="#tirage"><span class="fe">🎟️</span><span><b>Monthly prize draw</b><br><span class="muted">A 1 in 10 chance of an instant eco-friendly prize, plus a monthly grand draw. Your answers do not affect your odds.</span></span><span class="go">›</span></a>
+  <a class="card feeditem" href="#tirage"><span class="fe">🎟️</span><span><b>Monthly prize draw (proposal)</b><br><span class="muted">Idea: a 1 in 10 chance of an instant eco-friendly prize, plus a monthly grand draw. Your answers do not affect your odds.</span></span><span class="go">›</span></a>
   <a class="card feeditem" href="#devine"><span class="fe">🎮</span><span><b>Guess</b><br><span class="muted">Which has a bigger impact: a year of ten-minute showers or a round trip to Barcelona by plane?</span></span><span class="go">›</span></a>
   <div class="card"><h3>Did you know?</h3>
     <div class="flow" style="margin-top:12px">
@@ -324,10 +325,11 @@ h1{font-size:clamp(32px,5vw,52px)}
       <div class="step"><b>🌡️ −7 %</b>Turning the heating down by one degree saves roughly 7% of the energy.</div>
       <div class="step"><b>🤖 vs 📺</b>An AI question uses much less energy than an hour of streaming video.</div>
     </div></div>
-  <a class="card feeditem" href="#donnees"><span class="fe">📊</span><span><b>Open data</b><br><span class="muted">Anyone can download anonymous UNIGE results by role and faculty.</span></span><span class="go">›</span></a>
+  <a class="card feeditem" href="#donnees"><span class="fe">📊</span><span><b>Open data</b><br><span class="muted">Anonymous UNIGE results by role and faculty, plus Guess game scores (collection in test phase).</span></span><span class="go">›</span></a>
   <a class="card feeditem" href="#apropos"><span class="fe">🌍</span><span><b>About the project</b><br><span class="muted">Sustainable Development Goals, open science, what has worked and what has failed, and Geneva partners.</span></span><span class="go">›</span></a>
 </div></section>
 <section class="view" id="v-tirage"><div class="wrap stack">
+  <div class="card" style="border:2px dashed var(--lake)"><p style="margin:0"><b>Proposal, not yet active.</b> This draw is an idea for the UNIGE app integration: no real prizes are awarded yet. It would only launch with an official organiser, partners and published rules.</p></div>
   <div class="card"><h3>🎟️ This month's prize draw</h3>
     <p class="muted" style="margin-top:6px">There are no points or rankings. Complete your footprint to scratch a ticket once a month.</p>
     <div class="flow" style="margin-top:12px">
@@ -350,7 +352,7 @@ h1{font-size:clamp(32px,5vw,52px)}
   <div class="card"><h2>A transparent draw</h2><p class="muted">The rules, odds and anonymous prize list are published monthly alongside the data. The draw follows the same open science principles.</p></div>
 </div></section>
 <section class="view" id="v-devine"><div class="wrap stack">
-  <div class="card"><h3>🎮 Guess which has the bigger impact</h3><p class="muted" style="margin:0">Our intuition about CO₂ is often wrong. Compare seven pairs using estimates from the simulator and test your <b>statistical literacy</b> by comparing your intuition with the data.</p></div>
+  <div class="card"><h3>🎮 Guess which has the bigger impact</h3><p class="muted" style="margin:0">Our intuition about CO₂ is often wrong. Ten pairs drawn at random from 35, so every game is different. It is also a test of your <b>statistical literacy</b>: intuition versus data.</p></div>
   <div class="card" id="game"></div>
 </div></section>
 <section class="view" id="v-donnees"><div class="wrap stack">
@@ -365,6 +367,9 @@ h1{font-size:clamp(32px,5vw,52px)}
     <p class="muted" id="csvInfo" style="margin-bottom:8px">Waiting for data.</p>
     <button class="btn small" id="btnCsv">Copy CSV</button> <span class="small" id="csvMsg"></span>
     <pre class="csv" id="csv"></pre></div>
+  <div class="card"><h2>🎮 Guess game: intuition versus data</h2><div id="gameDash"></div>
+    <button class="btn small" id="btnGameCsv" style="margin-top:12px">Copy the game CSV</button> <span class="small" id="gameCsvMsg"></span>
+    <pre class="csv" id="gameCsv"></pre></div>
   <div class="card"><h2>Why open data?</h2>
     <p class="muted">The data belong to the people who produce them. Students, researchers, journalists and public agencies can reuse them, check our calculations and suggest improvements. The dataset contains role, faculty or department, and category totals. It includes no names or identifiers. CC BY 4.0.</p></div>
 </div></section>
@@ -494,10 +499,11 @@ h1{font-size:clamp(32px,5vw,52px)}
     </ul>
   </div>
 
+  <p class="small" style="padding:0 4px">Earlier versions: <a href="https://claude.ai/artifact/Ke41VJAvj7oHwZT4ySvNuZ">v1</a> · <a href="https://claude.ai/artifact/FSrLknSR9YyAV9SnLxDNG4">v2</a> · <a href="https://claude.ai/artifact/MqMoPGnC7Vkb4WoMSNJ72R">v3</a> · <a href="https://claude.ai/artifact/FduPLeCa1RYDJ71qTsrKFr">v4</a> · <a href="https://claude.ai/artifact/7vSt8kNKhbKPX4vb9dn3P4">v5</a></p>
 </div></section>
 <div class="bottombar" id="bottombar"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<footer class="foot wrap"><p>Student prototype created at hackademIA 2026 (University of Geneva) for Challenge 18, Environmental Decision Simulator. Contact: 2050 Today. Estimates use public sources and indicate assumptions made by the team. Illustrations: Microsoft Fluent Emoji (MIT licence). Version 6 · UNIGE app integration. <b>Student prototype, unaffiliated with the official University of Geneva app.</b> The colours draw on the UNIGE app to illustrate potential integration. Shared data are anonymous and licensed CC BY 4.0. Earlier versions: <a href="https://claude.ai/artifact/Ke41VJAvj7oHwZT4ySvNuZ">v1</a> · <a href="https://claude.ai/artifact/FSrLknSR9YyAV9SnLxDNG4">v2</a> · <a href="https://claude.ai/artifact/MqMoPGnC7Vkb4WoMSNJ72R">v3</a> · <a href="https://claude.ai/artifact/FduPLeCa1RYDJ71qTsrKFr">v4</a> · <a href="https://claude.ai/artifact/7vSt8kNKhbKPX4vb9dn3P4">v5</a></p></footer>
+<footer class="foot wrap"><p>Student prototype created at hackademIA 2026 (University of Geneva) for Challenge 18, Environmental Decision Simulator. Contact: 2050 Today. Estimates use public sources and indicate assumptions made by the team. Illustrations: Microsoft Fluent Emoji (MIT licence). Version 7 · UNIGE app integration. <b>Student prototype, unaffiliated with the official University of Geneva app.</b> The colours draw on the UNIGE app to illustrate potential integration. Shared data are anonymous and licensed CC BY 4.0.</p></footer>
 
 <script>
 (function () {
@@ -625,6 +631,7 @@ function kg(v) {
   if (v > 0) return NF0.format(Math.round(v * 1000)) + " g";
   return "0 kg";
 }
+function approx(v) { if (v < 1000) return v; const p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; }
 function tonnes(vkg) { const t = vkg / 1000; return (t >= 100 ? NF0.format(Math.round(t)) : NF1.format(t)) + " t"; }
 function kwh(v) {
   if (v >= 10000) return NF0.format(Math.round(v / 1000)) + " MWh";
@@ -775,7 +782,7 @@ function buildQuestions() {
         h("span", { class: "t" }, o.l, o.s ? h("small", null, o.s) : null))));
     return h("article", { class: "card qcard", id: "q-" + q.key },
       h("div", { class: "qtop" }, pic(q.img, "qimg"),
-        h("div", null, h("p", { class: "qnum" }, "Question " + (i + 1) + " / " + QUESTIONS.length, h("span", { class: "ok" }, "✓ answered")), h("h3", null, q.q), q.sub ? h("p", { class: "small", style: "margin-top:4px" }, q.sub) : null)),
+        h("div", null, h("p", { class: "qnum" }, h("span", { class: "qn" }, "Question " + (i + 1) + " / " + QUESTIONS.length), h("span", { class: "ok" }, "✓ answered")), h("h3", null, q.q), q.sub ? h("p", { class: "small", style: "margin-top:4px" }, q.sub) : null)),
       opts, h("div", { class: "qimp-slot" }));
   }));
 }
@@ -786,6 +793,7 @@ function syncQuestions() {
     const has = q.key in S.A;
     card.classList.toggle("done", has);
     card.hidden = !!q.staff && S.status === "etu";
+    { const vis = QUESTIONS.filter((x) => !(x.staff && S.status === "etu")), qn = card.querySelector(".qn"); if (qn) qn.textContent = "Question " + (vis.indexOf(q) + 1) + " / " + vis.length; }
     card.classList.toggle("next", i === firstOpen && nAnswered() > 0);
     card.querySelectorAll(".opt").forEach((b) => b.setAttribute("aria-pressed", String(has && JSON.stringify(S.A[q.key]) === b.dataset.v)));
     const slot = card.querySelector(".qimp-slot");
@@ -922,9 +930,10 @@ function renderBilan() {
   const saved = (r.co2 - better.co2) * N;
   const coll = h("div", { class: "card collective" },
     h("h3", null, "If everyone at UNIGE lived like you"),
-    h("p", { class: "big" }, tonnes(r.co2 * N) + " CO₂e per year"),
-    h("p", { style: "margin-top:8px" }, saved > 1000 ? ["With your three changes, UNIGE would save ", h("b", null, tonnes(saved) + " a year"), ", equivalent to about " + big(saved / (F.longKm * F.longKg)) + " Geneva–New York round trips."] : "Your footprint is already low. If everyone lived like you, that would make a substantial difference."),
-    h("p", { style: "margin-top:10px" }, h("label", { for: "students" }, "Number of students: "), inp));
+    h("p", { class: "big" }, "≈ " + tonnes(approx(r.co2 * N)) + " CO₂e per year"),
+    h("p", { style: "margin-top:8px" }, saved > 1000 ? ["With your three changes, UNIGE would save ", h("b", null, "≈ " + tonnes(approx(saved)) + " a year"), ", equivalent to about " + big(approx(saved / (F.longKm * F.longKg))) + " Geneva–New York round trips."] : "Your footprint is already low. If everyone lived like you, that would make a substantial difference."),
+    h("p", { style: "margin-top:10px" }, h("label", { for: "students" }, "Number of students: "), inp),
+    h("p", { class: "small", style: "margin-top:10px;color:#fff;opacity:.8" }, "Illustration only: your profile multiplied by the number of students. This is not an estimate of UNIGE's real footprint."));
 
   const chart = h("div", { class: "card wide" }, h("h3", null, "By 2040"),
     h("div", { class: "chart-wrap" }),
@@ -941,8 +950,9 @@ function renderBilan() {
 }
 function cumText(a, b) {
   const ca = a * 15 / 1000, cb = b * 15 / 1000;
-  let t = "By 2040, you would emit about " + n1(ca) + " t CO₂e with your current habits";
-  if (ca - cb > 0.05) t += ", or " + n1(cb) + " t with your three changes, saving " + n1(ca - cb) + " t, equivalent to about " + area((ca - cb) * F.iceM2PerT) + " of Arctic sea ice preserved.";
+  const r1 = (v) => v >= 10 ? n0(v) : n1(v);
+  let t = "By 2040, you would emit about " + r1(ca) + " t CO₂e with your current habits";
+  if (ca - cb > 0.05) t += ", or about " + r1(cb) + " t with your three changes, saving about " + r1(ca - cb) + " t, equivalent to about " + area((ca - cb) * F.iceM2PerT) + " of Arctic sea ice preserved.";
   else t += ".";
   return t;
 }
@@ -1090,6 +1100,12 @@ function restart() {
 
 /* ---------------- Sources ---------------- */
 const SOURCES = [
+  ["Guess game: foods per kg (beef, lamb, cheese, dark chocolate, coffee, prawns, chicken, pork, rice, tofu, milk, tomatoes, wheat, bananas, oat milk), Poore and Nemecek, Science, 2018, via Our World in Data.", "https://ourworldindata.org/grapher/ghg-per-kg-poore"],
+  ["Guess game: Kenyan roses versus Dutch greenhouse roses (Williams, Cranfield University, 2007).", null, true],
+  ["Guess game: real Christmas tree ≈ 3.5 kg, 2 m artificial tree ≈ 40 kg CO₂e (Carbon Trust).", "https://www.carbontrust.com/news-and-insights/news/what-is-the-carbon-footprint-of-a-real-christmas-tree"],
+  ["Guess game: Levi's 501 jeans ≈ 33.4 kg CO₂e over their life cycle (Levi Strauss & Co., 2015).", null, true],
+  ["Guess game: laptop ≈ 156 kg CO₂e from manufacturing (ADEME, Impact CO₂).", "https://impactco2.fr/outils/numerique"],
+  ["Guess game: tumble dryer ≈ 2.5 kWh per load, games console ≈ 0.2 kWh per hour, fridge ≈ 150 kWh per year (orders of magnitude).", null, true],
   ["Meals: beef 7.26 kg, chicken 1.58 kg, vegetarian 0.51 kg CO₂e (ADEME, Sport and Food infographic).", "https://librairie.ademe.fr/ged/8796/Sport-et-Alimentation.pdf"],
   ["Transport: petrol car ≈ 218 g CO₂e/km, short-haul flight ≈ 258 g/km including contrails (ADEME, Impact CO₂).", "https://impactco2.fr/outils/transport"],
   ["Tram ≈ 30 g CO₂e per passenger-km (ADEME, cited by Wallonia's 2025 mobility calculator).", "https://mobilite.wallonie.be/files/semob2023/CalculateurMobilitePersonnes-Note-relative-aux-donnees-octobre25.pdf"],
@@ -1145,41 +1161,100 @@ function sceneBox(total, n) {
 }
 
 
-/* ---------- Devine ---------- */
-function buildGame() {
-  const shower = 10 * F.flow * 365 * F.waterKWhPerL / F.gasEff * F.gasKg;
-  const heat2 = F.area * F.heatPerM2 * F.perDegree * 2 / F.gasEff * F.gasKg;
-  return [
-    { a: ["✈️", "One Geneva–Barcelona round trip by plane", F.euKm * F.euKg], b: ["🚿", "A year of ten-minute showers", shower] },
-    { a: ["🥩", "Beef three times a week for a year instead of vegetarian meals", 3 * 52 * (F.meal.red - F.meal.veg)], b: ["🚗", "Driving to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.car.co2] },
-    { a: ["🤖", "A year of AI questions (15 per day)", 15 * 365 * F.aiKWh * F.elec], b: ["🌡️", "Heating to 22 °C instead of 20 °C for a year", heat2] },
-    { a: ["📱", "Replacing your phone every year instead of every four years", F.phoneKg - F.phoneKg / 4], b: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2] },
-    { a: ["🧴", "One plastic bottle a day for a year", 365 * F.bottleKg], b: ["🤳", "Three hours of social media a day for a year", 3 * 365 * F.socialKWh * F.elec] },
-    { a: ["🛵", "One food delivery a week for a year", 52 * F.delivKg], b: ["🏍️", "Riding a motorcycle to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.scooter.co2] },
-    { a: ["👖", "Five new items of clothing", 5 * F.clothesNew], b: ["📺", "Two hours of streaming a day for a year", 2 * 365 * F.streamKWh * F.elec] }
+/* ---------- Devine (v7 : 10 duels au hasard parmi le pool) ---------- */
+const D = {
+  choc: 46.65, cheese: 23.88, coffee: 28.53, milk: 3.15, oat: 0.9, prawns: 26.87, chicken: 9.87, tofu: 3.16,
+  beef: 99.48, lamb: 39.72, pork: 12.31, rice: 4.45, wheat: 1.57, banana: 0.86, tomato: 2.09, tapL: 0.0003,
+  roseNL: 35 / 12, roseKE: 6 / 12, treeReal: 3.5, treeFake: 40, jeans: 33.4, laptop: 156,
+  dryerKWh: 2.5, consoleKWh: 0.2, fridgeKWh: 150, coffeeG: 7
+};
+const POOL = [
+    { id: "bcn-douche", a: ["✈️", "One Geneva–Barcelona round trip by plane", F.euKm * F.euKg], b: ["🚿", "A year of ten-minute showers", 10 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg] },
+    { id: "boeuf-voiture", a: ["🥩", "Beef three times a week for a year instead of vegetarian meals", 3 * 52 * (F.meal.red - F.meal.veg)], b: ["🚗", "Driving to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.car.co2] },
+    { id: "ia-chauffage", a: ["🤖", "A year of AI questions (15 per day)", 15 * 365 * F.aiKWh * F.elec], b: ["🌡️", "Heating to 22 °C instead of 20 °C for a year", F.area * F.heatPerM2 * F.perDegree * 2 / F.gasEff * F.gasKg], note: "Swiss electricity is very low-carbon: screens weigh little, gas heating a lot." },
+    { id: "tel-tram", a: ["📱", "Replacing your phone every year instead of every four years", F.phoneKg - F.phoneKg / 4], b: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2] },
+    { id: "bouteille-reseaux", a: ["🧴", "One plastic bottle a day for a year", 365 * F.bottleKg], b: ["🤳", "Three hours of social media a day for a year", 3 * 365 * F.socialKWh * F.elec] },
+    { id: "livraison-moto", a: ["🛵", "One food delivery a week for a year", 52 * F.delivKg], b: ["🏍️", "Riding a motorcycle to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.scooter.co2] },
+    { id: "habits-series", a: ["👕", "Five new items of clothing", 5 * F.clothesNew], b: ["📺", "Two hours of streaming a day for a year", 2 * 365 * F.streamKWh * F.elec] },
+    { id: "chocolat-voiture", a: ["🍫", "One bar of dark chocolate (100 g)", 0.1 * D.choc], b: ["🚗", "Driving 10 km alone", 10 * F.modes.car.co2], note: "Cocoa is often grown on deforested land: that is what weighs, not transport." },
+    { id: "fondue-poulet", a: ["🫕", "A cheese fondue (200 g of cheese per person)", 0.2 * D.cheese], b: ["🍗", "A chicken meal", F.meal.white], note: "It takes about 10 litres of milk to make 1 kg of cheese: cheese weighs more than chicken." },
+    { id: "cafe-smartphone", a: ["☕", "A year of coffee, two cups a day", 2 * 365 * D.coffeeG / 1000 * D.coffee], b: ["📱", "A new smartphone (manufacturing)", F.phoneKg] },
+    { id: "lait-tram", a: ["🥛", "A glass of cow's milk every day for a year", 365 * 0.25 * D.milk], b: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2] },
+    { id: "crevettes-poulet", a: ["🦐", "1 kg of farmed prawns", D.prawns], b: ["🍗", "1 kg of chicken", D.chicken], note: "Prawn farms often replace mangroves, which stored a lot of carbon." },
+    { id: "roses", a: ["🌷", "12 roses grown in heated greenhouses in the Netherlands", 12 * D.roseNL], b: ["✈️", "12 roses from Kenya, flown in", 12 * D.roseKE], note: "Surprise: heating a greenhouse in winter emits more than the flight from Kenya, where roses grow in the sun." },
+    { id: "sapin", a: ["🎄", "A plastic Christmas tree used for one Christmas", D.treeFake], b: ["🌲", "A real tree, composted after Christmas", D.treeReal], note: "A plastic tree only pays off if you keep it for about ten years." },
+    { id: "jean-series", a: ["👖", "A new pair of jeans", D.jeans], b: ["📺", "Two hours of streaming a day for a year", 2 * 365 * F.streamKWh * F.elec] },
+    { id: "laptop-londres", a: ["💻", "A new laptop (manufacturing)", D.laptop], b: ["✈️", "One Geneva–London round trip by plane", 2 * 750 * F.euKg] },
+    { id: "zurich-train-voiture", a: ["🚆", "Geneva–Zurich round trip by train", 2 * 280 * F.trainKg], b: ["🚗", "Geneva–Zurich round trip alone by car", 2 * 280 * F.modes.car.co2] },
+    { id: "paris-douches", a: ["✈️", "One Geneva–Paris round trip by plane", 2 * 410 * F.euKg], b: ["🚿", "A year of fifteen-minute showers", 15 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg], note: "A long daily gas-heated shower means hot water every single day of the year." },
+    { id: "bain-douche", a: ["🛁", "A bath", F.bathL * F.waterKWhPerL / F.gasEff * F.gasKg], b: ["🚿", "A five-minute shower", 5 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg] },
+    { id: "riz-pates", a: ["🍚", "1 kg of rice", D.rice], b: ["🍝", "1 kg of pasta", D.wheat], note: "Flooded paddy fields release methane, a powerful greenhouse gas." },
+    { id: "tofu-fromage", a: ["🧈", "1 kg of tofu", D.tofu], b: ["🧀", "1 kg of cheese", D.cheese] },
+    { id: "tomates-bananes", a: ["🍅", "1 kg of tomatoes (global average)", D.tomato], b: ["🍌", "1 kg of bananas shipped from Latin America", D.banana], note: "Shipping emits very little per kilo. Tomatoes are often grown in heated greenhouses." },
+    { id: "agneau-porc", a: ["🐑", "1 kg of lamb", D.lamb], b: ["🐖", "1 kg of pork", D.pork] },
+    { id: "console-fondue", a: ["🎮", "Two hours of gaming a day for a year", 2 * 365 * D.consoleKWh * F.elec], b: ["🫕", "A cheese fondue (200 g of cheese per person)", 0.2 * D.cheese] },
+    { id: "sechelinge-voiture", a: ["🧺", "A year of tumble drying, three loads a week", 3 * 52 * D.dryerKWh * F.elec], b: ["🚗", "Driving 100 km alone", 100 * F.modes.car.co2] },
+    { id: "newyork-chauffage", a: ["✈️", "One Geneva–New York round trip by plane", F.longKm * F.longKg], b: ["🔥", "Heating a 30 m² studio with gas for a year", F.area * F.heatPerM2 / F.gasEff * F.gasKg] },
+    { id: "burger-lausanne", a: ["🍔", "A beef burger", F.meal.red], b: ["🚗", "Geneva–Lausanne alone by car (one way)", 62 * F.modes.car.co2] },
+    { id: "colis-smartphone", a: ["📦", "One parcel delivered every week for a year", 52 * F.parcelKg], b: ["📱", "A new smartphone (manufacturing)", F.phoneKg] },
+    { id: "velo-chocolat", a: ["🚲", "A year of e-biking to university (8 km a day)", 8 * F.days * F.weeks * F.modes.ebike.co2], b: ["🍫", "One bar of chocolate a week for a year", 52 * 0.1 * D.choc] },
+    { id: "frigo-agneau", a: ["🧊", "Running a fridge for a year", D.fridgeKWh * F.elec], b: ["🐑", "500 g of lamb", 0.5 * D.lamb] },
+    { id: "cafe-chauffage", a: ["☕", "One coffee a day for a year", 365 * D.coffeeG / 1000 * D.coffee], b: ["🌡️", "Heating to 21 °C instead of 20 °C for a year", F.area * F.heatPerM2 * F.perDegree / F.gasEff * F.gasKg] },
+    { id: "lait-avoine", a: ["🥛", "A glass of cow's milk every day for a year", 365 * 0.25 * D.milk], b: ["🌾", "A glass of oat milk every day for a year", 365 * 0.25 * D.oat] },
+    { id: "reseaux-rose", a: ["🤳", "Three hours of social media a day for a year", 3 * 365 * F.socialKWh * F.elec], b: ["🌷", "One rose grown in a Dutch greenhouse", D.roseNL] },
+    { id: "tram-boeuf", a: ["🚋", "Taking the tram to university for a year (5 km, four days a week)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], b: ["🥩", "1 kg of beef", D.beef], note: "One kilo of beef weighs more than a whole year of tram rides." },
+    { id: "bouteille-robinet", a: ["🧴", "A year of bottled water (one bottle a day)", 365 * F.bottleKg], b: ["🚰", "A year of tap water (same amount)", 365 * 0.5 * D.tapL] }
   ];
+const GAME_N = 10;
+let GAME = null, gi = 0, gs = 0, glock = false, gpicks = [], gstats = null, gsaved = false;
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newGame() {
+  let seen = []; try { seen = JSON.parse(localStorage.getItem("mon2040:seen") || "[]"); } catch (e) { }
+  const fresh = shuffle(POOL.filter((d) => !seen.includes(d.id))), old = shuffle(POOL.filter((d) => seen.includes(d.id)));
+  const pick = fresh.concat(old).slice(0, GAME_N);
+  seen = seen.concat(pick.map((d) => d.id)); if (seen.length > POOL.length - GAME_N) seen = seen.slice(-(POOL.length - GAME_N));
+  try { localStorage.setItem("mon2040:seen", JSON.stringify(seen)); } catch (e) { }
+  GAME = pick.map((d) => Math.random() < 0.5 ? d : Object.assign({}, d, { a: d.b, b: d.a }));
+  gi = 0; gs = 0; gpicks = []; gsaved = false;
+  REC.list("devine").then((res) => { gstats = duelStats(res.rows); });
 }
-let GAME = null, gi = 0, gs = 0, glock = false;
+function duelStats(rows) {
+  const by = {}, scores = [];
+  rows.forEach((r) => { if (r && Array.isArray(r.picks)) { scores.push(r.score / (r.n || 1)); r.picks.forEach(([id, ok]) => { const s = by[id] = by[id] || { n: 0, ok: 0 }; s.n++; s.ok += ok ? 1 : 0; }); } });
+  return { by, scores };
+}
 function drawGame() {
   const el = document.getElementById("game"); if (!el) return;
-  if (!GAME) GAME = buildGame();
+  if (!GAME) newGame();
   if (gi >= GAME.length) {
-    el.replaceChildren(h("p", { class: "gq" }, "Score: " + gs + " / " + GAME.length + (gs >= 5 ? " 🏆" : gs >= 3 ? " 👍" : " 🤔")),
+    if (!gsaved) { gsaved = true; REC.add("devine", { lang: "en", score: gs, n: GAME.length, picks: gpicks, status: S.status || "na" }).then(() => refreshGameDash()); }
+    const share = gs / GAME.length;
+    let better = null;
+    if (gstats && gstats.scores.length >= 5) better = Math.round(gstats.scores.filter((x) => x <= share).length / gstats.scores.length * 100);
+    el.replaceChildren(...[h("p", { class: "gq" }, "Score: " + gs + " / " + GAME.length + (gs >= 8 ? " 🏆" : gs >= 5 ? " 👍" : " 🤔")),
+      better != null ? h("p", { style: "font-weight:700" }, "You did as well as or better than " + better + " %" + " of recorded games.") : null,
       h("p", { class: "muted" }, "Our intuition about climate impact can be wrong. Comparing estimates helps us see what matters most."),
-      h("div", { class: "row", style: "margin-top:12px" }, h("button", { type: "button", class: "btn small", onclick: () => { gi = 0; gs = 0; drawGame(); } }, "Play again"), h("a", { href: "#simuler", class: "btn ghost small", style: "text-decoration:none" }, "Calculate my footprint →")));
+      h("p", { class: "small", style: "margin-top:6px" }, "Your game is recorded anonymously (score and answers only)."),
+      h("div", { class: "row", style: "margin-top:12px" }, h("button", { type: "button", class: "btn small", onclick: () => { newGame(); drawGame(); } }, "Play again (new pairs)"), h("a", { href: "#simuler", class: "btn ghost small", style: "text-decoration:none" }, "Calculate my footprint →"))].filter(Boolean));
     return;
   }
   const G = GAME[gi], win = G.a[2] >= G.b[2] ? 0 : 1;
   const why = h("p", { class: "muted", style: "margin-top:12px" });
   const btns = [G.a, G.b].map((o, i) => h("button", { type: "button", class: "gopt", onclick: () => pick(i) }, h("div", { class: "e" }, o[0]), h("div", null, o[1]), h("div", { class: "v" }, kg(o[2]) + " CO₂e")));
+  const next = h("button", { type: "button", class: "btn small", style: "margin-top:12px", hidden: true, onclick: () => { glock = false; gi++; drawGame(); } }, gi + 1 < GAME.length ? "Next pair →" : "See my score →");
   function pick(i) {
-    if (glock) return; glock = true; if (i === win) gs++;
+    if (glock) return; glock = true; const ok = i === win; if (ok) gs++;
+    gpicks.push([G.id, ok ? 1 : 0]);
     btns.forEach((b, j) => b.classList.add("reveal", j === win ? "win" : "lose"));
     const r = Math.max(G.a[2], G.b[2]) / Math.max(0.001, Math.min(G.a[2], G.b[2]));
-    why.textContent = (i === win ? "✅ Correct! " : "❌ Incorrect! ") + (r < 1.5 ? "Almost a tie: the impacts are about the same." : "That is about " + (r >= 10 ? n0(r) : n1(r)) + " times as much.");
-    setTimeout(() => { glock = false; gi++; drawGame(); }, 2600);
+    const st = gstats && gstats.by[G.id];
+    why.replaceChildren(...[(ok ? "✅ Correct! " : "❌ Incorrect! ") + (r < 1.15 ? "Almost a tie: the impacts are about the same." : "That is about " + (r >= 10 ? n0(r) : n1(r)) + " times as much."),
+      G.note ? h("span", { style: "display:block;margin-top:6px" }, G.note) : null,
+      st && st.n >= 5 ? h("span", { style: "display:block;margin-top:6px;font-weight:700" }, Math.round(st.ok / st.n * 100) + " %" + " of players got it right.") : null].filter(Boolean));
+    next.hidden = false;
   }
-  el.replaceChildren(h("p", { class: "small" }, "Round " + (gi + 1) + " / " + GAME.length + " · score " + gs), h("p", { class: "gq" }, "Which produces more CO₂?"), h("div", { class: "gopts" }, btns), why);
+  const bar = h("div", { class: "prog", style: "height:8px;margin:0 0 10px" }, h("div", { class: "fill", style: "width:" + (gi / GAME.length * 100) + "%" }));
+  el.replaceChildren(bar, h("p", { class: "small" }, "Round" + " " + (gi + 1) + " / " + GAME.length + " · score " + gs), h("p", { class: "gq" }, "Which produces more CO₂?"), h("div", { class: "gopts" }, btns), why, next);
 }
 
 
@@ -1193,10 +1268,10 @@ const STATUS = [
 const UNITS = ["GSEM", "Sciences", "Lettres", "SdS", "Droit", "Médecine", "FPSE", "FTI", "Théologie", "GSI", "Centres et instituts", "Services centraux"];
 const unitLabels = { Sciences: "Science", Lettres: "Humanities", Droit: "Law", Médecine: "Medicine", Théologie: "Theology", "Centres et instituts": "Centres and institutes", "Services centraux": "Central services" };
 const ST = (k) => (STATUS.find((s) => s.k === k) || { l: "Unspecified" }).l;
-S.status = S.status || null; S.unit = S.unit || "GSEM";
+S.status = S.status || null; S.unit = S.unit || "";
 
 function statusCard() {
-  const sel = h("select", { "aria-label": "Your faculty or department", class: "usel" }, UNITS.map((u) => h("option", { value: u, selected: u === S.unit }, unitLabels[u] || u)));
+  const sel = h("select", { "aria-label": "Your faculty or department", class: "usel" }, [h("option", { value: "" }, "— choose —")].concat(UNITS.map((u) => h("option", { value: u, selected: u === S.unit }, unitLabels[u] || u))));
   sel.addEventListener("change", () => { S.unit = sel.value; });
   return h("div", { class: "card stcard" },
     h("p", { class: "qnum" }, "Before you start"),
@@ -1241,8 +1316,8 @@ function ticketCard() {
   if (t) res.replaceChildren(...result(t)); else res.replaceChildren(btn);
   box.append(res);
   return h("div", { class: "card" },
-    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, "Your monthly ticket"), pic("trophy", "ico-h")),
-    h("p", { class: "muted" }, "Thanks for taking part! You have a 1 in 10 chance of winning an instant prize and you also enter the monthly grand draw. Your answers do not affect your odds."),
+    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, "Your monthly ticket (demo)"), pic("trophy", "ico-h")),
+    h("p", { class: "muted" }, "Demo: no real prizes are awarded yet. Thanks for taking part! You have a 1 in 10 chance of winning an instant prize and you also enter the monthly grand draw. Your answers do not affect your odds."),
     box,
     h("p", { class: "small", style: "margin-top:10px" }, h("a", { href: "#tirage" }, "Prizes and rules"), " · ", h("button", { type: "button", class: "linkbtn", style: "font-size:13px", onclick: () => { try { localStorage.removeItem(monthKey()); } catch (e) { } S._ticket = null; refreshAll(); } }, "Reset (demo)")));
 }
@@ -1256,6 +1331,44 @@ function result(t) {
 
 /* ---------- Données partagées (db) ---------- */
 let dbNS = null, uid = null, csvText = "";
+/* ---------- v7 : enregistrement des données (local + Google Sheets ou Claude) ---------- */
+// Coller ici l'URL de l'application Web Google Apps Script (voir apps-script.gs). Vide = enregistrement sur l'appareil seulement.
+const DATA_URL = "";
+const REC = {
+  key: (k) => "mon2040:rec:" + k,
+  local(k) { try { return JSON.parse(localStorage.getItem(this.key(k)) || "[]"); } catch (e) { return []; } },
+  remote() { return !!DATA_URL || !!dbNS; },
+  async add(k, row) {
+    row = Object.assign({ ts: Date.now(), v: 7 }, row);
+    const a = this.local(k); a.push(row); try { localStorage.setItem(this.key(k), JSON.stringify(a.slice(-1000))); } catch (e) { }
+    if (DATA_URL) { try { await fetch(DATA_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: k, row }) }); return "remote"; } catch (e) { } }
+    if (dbNS) { try { await dbNS.collection(k).doc(Date.now().toString(36) + Math.random().toString(36).slice(2, 8)).set(row); return "remote"; } catch (e) { } }
+    return "local";
+  },
+  async list(k) {
+    if (DATA_URL) { try { const r = await fetch(DATA_URL + "?kind=" + encodeURIComponent(k)); const j = await r.json(); if (j && Array.isArray(j.rows)) return { rows: j.rows, src: "remote" }; } catch (e) { } }
+    if (dbNS) { try { const snap = await dbNS.collection(k).get(); return { rows: snap.docs.filter((d) => d.exists).map((d) => d.data()), src: "remote" }; } catch (e) { } }
+    return { rows: this.local(k), src: "local" };
+  }
+};
+
+let gameCsv = "";
+async function refreshGameDash() {
+  const box = document.getElementById("gameDash"); if (!box) return;
+  const res = await REC.list("devine"), rows = res.rows.filter((r) => r && Array.isArray(r.picks));
+  const st = duelStats(rows), names = Object.fromEntries(POOL.map((d) => [d.id, d.a[1] + " / " + d.b[1]]));
+  const avg = rows.length ? rows.reduce((a, r) => a + r.score / (r.n || 1), 0) / rows.length * 10 : 0;
+  const list = Object.entries(st.by).filter(([, s]) => s.n >= 1).map(([id, s]) => ({ id, n: s.n, p: s.ok / s.n })).sort((a, b) => a.p - b.p);
+  const src = res.src === "remote" ? "shared data" : "stored on this device (no collection address configured)";
+  box.replaceChildren(
+    h("p", { class: "muted" }, rows.length + " games · " + src),
+    h("div", { class: "kpis", style: "margin-top:10px" }, [["Games played", n0(rows.length)], ["Average score", rows.length ? n1(avg) + " / 10" : "–"], ["Most missed pair", list.length ? n0(list[0].p * 100) + " %" : "–"]].map(([l, v]) => h("div", { class: "card" }, h("p", { class: "small" }, l), h("p", { style: "font:700 24px/1.15 var(--f-display)" }, v)))),
+    list.length ? h("div", { class: "tw", style: "margin-top:12px" }, h("table", null, h("tr", null, h("th", null, "Pair"), h("th", null, "Played"), h("th", null, "Correct")),
+      list.slice(0, 10).map((r) => h("tr", null, h("td", null, names[r.id] || r.id), h("td", null, r.n), h("td", null, h("b", null, n0(r.p * 100) + " %")))))) : h("p", { class: "muted", style: "margin-top:8px" }, "Waiting for games."));
+  gameCsv = ["date,langue,statut,score,n,duel,correct"].concat(rows.flatMap((r) => r.picks.map(([id, ok]) => [new Date(r.ts || 0).toISOString(), r.lang || "", r.status || "", r.score, r.n, id, ok].join(",")))).join("\n");
+  const pre = document.getElementById("gameCsv"); if (pre) pre.textContent = gameCsv;
+}
+
 function shareCard() {
   const msg = h("p", { class: "small", style: "margin-top:8px" });
   const btn = h("button", { type: "button", class: "btn small", onclick: () => shareData(btn, msg) }, pic("earth"), "Add my footprint to the open dataset");
@@ -1266,11 +1379,12 @@ function shareCard() {
     h("p", { class: "small", style: "margin-top:8px" }, h("a", { href: "#donnees" }, "View live data")));
 }
 async function shareData(btn, msg) {
-  if (!dbNS || !uid) { msg.textContent = "You need to sign in with contributor access to submit from here."; return; }
+
   const r = compute(S.A), b = compute(S.baseA || S.A);
   const body = { status: S.status || "na", unit: S.unit, total: Math.round(r.co2), kwh: Math.round(r.kwh), baseTotal: Math.round(b.co2),
     co2: Object.fromEntries(CATS.map((c) => [c.k, Math.round(r.c[c.k].co2)])), ts: Date.now() };
   btn.disabled = true; msg.textContent = "Submitting…";
+  if (!dbNS || !uid) { const where = await REC.add("profils", body); msg.textContent = where === "remote" ? "✅ Added anonymously." : "✅ Saved on this device (test version, no shared collection yet)."; REC.list("profils").then((res) => renderDash(res.rows)); btn.disabled = false; return; }
   try { await dbNS.doc("profils/" + uid).set(body); msg.textContent = "✅ Added anonymously. Submitting again updates your existing entry."; }
   catch (e) { msg.textContent = e && e.code === "invalid_argument" ? "You have read-only access." : "Submission failed. Try again."; }
   finally { btn.disabled = false; }
@@ -1319,15 +1433,18 @@ function initV5() {
   if (lotsEl) lotsEl.replaceChildren(...LOTS.map((l) => h("div", { class: "lot" }, h("span", { class: "e" }, l[0]), h("span", null, l[1]))));
   const bigEl = document.getElementById("bigLots");
   if (bigEl) bigEl.replaceChildren(...BIG.map((l) => h("div", { class: "lot" }, h("span", { class: "e" }, l[0]), h("span", null, l[1]))));
-  drawGame(); renderDash([]);
+  drawGame(); renderDash([]); refreshGameDash();
+  const bg = document.getElementById("btnGameCsv");
+  if (bg) bg.addEventListener("click", async () => { const m = document.getElementById("gameCsvMsg"); try { await navigator.clipboard.writeText(gameCsv); m.textContent = " ✓"; } catch (e) { m.textContent = " —"; } });
+  if (DATA_URL) REC.list("profils").then((res) => renderDash(res.rows));
   const bc = document.getElementById("btnCsv");
   if (bc) bc.addEventListener("click", async () => { const m = document.getElementById("csvMsg"); try { await navigator.clipboard.writeText(csvText); m.textContent = " Copied ✓"; } catch (e) { m.textContent = " Could not copy. Select the text below."; } });
   (async () => {
     for (let i = 0; i < 30 && !(window.claude && window.claude.use); i++) await new Promise((r) => setTimeout(r, 100));
     const st = document.getElementById("dbStatus");
-    if (!(window.claude && window.claude.use)) { if (st) st.textContent = "Public demo. Anonymous data collection will be enabled if the simulator is integrated into the UNIGE app."; return; }
+    if (!(window.claude && window.claude.use)) { const res = await REC.list("profils"); renderDash(res.rows); if (st && res.src === "local") st.textContent = "Test version: with no collection address set, answers are stored on this device only (" + res.rows.length + ")."; return; }
     try {
-      dbNS = await window.claude.use("db"); const user = await window.claude.use("user");
+      dbNS = await window.claude.use("db"); refreshGameDash(); const user = await window.claude.use("user");
       if (user) { try { uid = await user.id(); } catch (e) { uid = null; } }
       if (!dbNS) { if (st) st.textContent = "Shared data are unavailable. Sign-in required."; return; }
       const timer = setTimeout(() => { if (st) st.textContent = "The data are temporarily unreachable…"; }, 10000);

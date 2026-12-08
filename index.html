@@ -202,7 +202,8 @@ details.sources ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6
 .foot p { max-width: 80ch; }
 /* ===== v5 : onglets & modules ===== */
 .tabs{position:sticky;top:0;z-index:28;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.tabs .in{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+.tabs .in{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+@media(max-width:760px){.tabs::after{content:"›";position:absolute;right:0;top:0;bottom:1px;width:34px;display:grid;place-items:center;font-weight:800;color:var(--muted);background:linear-gradient(to right,transparent,var(--card) 55%);pointer-events:none}.tabs .in{padding-right:40px}}
 .tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;padding:8px 12px;border-radius:12px}
 .tabs a.on{background:var(--lake);color:var(--lake-ink)}
 .view{display:none}.view.on{display:block}
@@ -278,19 +279,19 @@ h1{font-size:clamp(32px,5vw,52px)}
 
 <header class="appbar"><div class="in"><span class="logo">◆</span><span class="ttl">Ma journée → Mon 2040</span><span class="proto">Prototype étudiant · hackademIA 2026</span><a class="language" id="languageSwitch" href="./en/" lang="en" hreflang="en" aria-label="Switch to English">FR / EN</a></div></header>
 <nav class="tabs" aria-label="Sections"><div class="in">
-  <a class="navlink" href="#accueil" data-v="accueil">🏠 Accueil</a>
-  <a class="navlink" href="#simuler" data-v="simuler">🧮 Mon bilan</a>
-  <a class="navlink" href="#tirage" data-v="tirage">🎟️ Tirage</a>
-  <a class="navlink" href="#devine" data-v="devine">🎮 Devine</a>
-  <a class="navlink" href="#donnees" data-v="donnees">📊 Données ouvertes</a>
-  <a class="navlink" href="#apropos" data-v="apropos">🌍 À propos</a>
+  <a class="navlink" href="#accueil" data-v="accueil">Accueil</a>
+  <a class="navlink" href="#simuler" data-v="simuler">Mon bilan</a>
+  <a class="navlink" href="#tirage" data-v="tirage">Tirage</a>
+  <a class="navlink" href="#devine" data-v="devine">Devine</a>
+  <a class="navlink" href="#donnees" data-v="donnees">Données ouvertes</a>
+  <a class="navlink" href="#apropos" data-v="apropos">À propos</a>
 </div></nav>
 <section class="view" id="v-simuler">
 <main class="wrap" id="main">
   <header class="head">
     <p class="eyebrow">hackademIA 2026 · Défi 18 · Simulateur de décisions environnementales</p>
     <h1>Ma journée <span class="arrow">→</span> Mon 2040</h1>
-    <p class="sub">Réponds à 17 questions simples sur ta vie de tous les jours (2 minutes). Personnel de l'UNIGE : une question en plus sur les voyages professionnels. Vois en direct ce que ça coûte en énergie et en CO₂ sur une année, ce que ça donne si toute l'UNIGE fait pareil, et ce que tu auras accumulé d'ici 2040.</p>
+    <p class="sub">17 questions, 2 minutes : ton année en énergie et en CO₂, à l'échelle de l'UNIGE et d'ici 2040. Personnel : une question en plus.</p>
     <div class="chips" id="presets"></div>
   </header>
   <div class="layout">
@@ -312,11 +313,11 @@ h1{font-size:clamp(32px,5vw,52px)}
     <div class="flow" style="margin-top:12px">
       <div class="step"><b>👀 Prendre conscience</b>On sous-estime ce qui pèse vraiment : une douche longue, le bœuf, un vol. Le simulateur le montre en chiffres et en images.</div>
       <div class="step"><b>🔧 Agir</b>Tes 3 plus grands leviers, calculés pour toi, et les aides genevoises qui rendent le changement facile.</div>
-      <div class="step"><b>📊 Mesurer ensemble</b>Des données anonymes sur les habitudes réelles de la communauté UNIGE, utiles pour l'université et le Plan climat cantonal.</div>
+      <div class="step"><b>📊 Mesurer ensemble</b>Objectif : des données anonymes sur les habitudes réelles de la communauté UNIGE, utiles pour l'université et le Plan climat cantonal.</div>
       <div class="step"><b>🔓 Ouvrir</b>Données ouvertes à tout le monde (CC BY 4.0), méthode et sources publiques : de la science ouverte appliquée au climat.</div>
     </div>
   </div>
-  <a class="card feeditem" href="#tirage"><span class="fe">🎟️</span><span><b>Tirage du mois</b><br><span class="muted">1 chance sur 10 de gagner un lot utile et écolo, et un grand tirage chaque mois. Indépendant de tes réponses.</span></span><span class="go">›</span></a>
+  <a class="card feeditem" href="#tirage"><span class="fe">🎟️</span><span><b>Tirage du mois (proposition)</b><br><span class="muted">Idée : 1 chance sur 10 de gagner un lot utile et écolo, et un grand tirage chaque mois. Indépendant de tes réponses.</span></span><span class="go">›</span></a>
   <a class="card feeditem" href="#devine"><span class="fe">🎮</span><span><b>Devine</b><br><span class="muted">Un an de douches de 10 minutes ou un aller-retour en avion pour Barcelone : qu'est-ce qui pèse le plus ?</span></span><span class="go">›</span></a>
   <div class="card"><h3>Le savais-tu ?</h3>
     <div class="flow" style="margin-top:12px">
@@ -324,10 +325,11 @@ h1{font-size:clamp(32px,5vw,52px)}
       <div class="step"><b>🌡️ −7 %</b>Chaque degré de chauffage en moins, c'est environ 7 % d'énergie en moins.</div>
       <div class="step"><b>🤖 vs 📺</b>Une question à une IA consomme bien moins qu'une heure de vidéo en streaming.</div>
     </div></div>
-  <a class="card feeditem" href="#donnees"><span class="fe">📊</span><span><b>Données ouvertes</b><br><span class="muted">Les résultats anonymes de la communauté UNIGE, par statut et par faculté, téléchargeables par tout le monde.</span></span><span class="go">›</span></a>
+  <a class="card feeditem" href="#donnees"><span class="fe">📊</span><span><b>Données ouvertes</b><br><span class="muted">Les résultats anonymes de la communauté UNIGE, par statut et par faculté, et les scores du jeu Devine (collecte en phase de test).</span></span><span class="go">›</span></a>
   <a class="card feeditem" href="#apropos"><span class="fe">🌍</span><span><b>À propos du projet</b><br><span class="muted">SDG, science ouverte, recherche sur ce qui marche et ce qui échoue, partenaires genevois.</span></span><span class="go">›</span></a>
 </div></section>
 <section class="view" id="v-tirage"><div class="wrap stack">
+  <div class="card" style="border:2px dashed var(--lake)"><p style="margin:0"><b>Proposition, pas encore active.</b> Ce tirage est une idée pour l'intégration dans l'app UNIGE : aucun lot réel n'est attribué pour l'instant. Il ne serait lancé qu'avec un organisateur officiel, des partenaires et un règlement publié.</p></div>
   <div class="card"><h3>🎟️ Le tirage du mois</h3>
     <p class="muted" style="margin-top:6px">Pas de points, pas de classement. Une fois par mois, quand tu termines ton bilan, tu grattes un ticket.</p>
     <div class="flow" style="margin-top:12px">
@@ -350,7 +352,7 @@ h1{font-size:clamp(32px,5vw,52px)}
   <div class="card"><h2>Un tirage transparent</h2><p class="muted">Les règles, les probabilités et la liste anonymisée des lots gagnés sont publiées chaque mois, comme les données. Science ouverte, jusque dans le tirage.</p></div>
 </div></section>
 <section class="view" id="v-devine"><div class="wrap stack">
-  <div class="card"><h3>🎮 Devine : qu'est-ce qui pèse le plus ?</h3><p class="muted" style="margin:0">Notre intuition sur le CO₂ est souvent fausse. 7 duels, chiffres du simulateur. C'est aussi un test de <b>culture statistique</b> : intuition contre données.</p></div>
+  <div class="card"><h3>🎮 Devine : qu'est-ce qui pèse le plus ?</h3><p class="muted" style="margin:0">Notre intuition sur le CO₂ est souvent fausse. 10 duels tirés au hasard parmi 35 : chaque partie est différente. C'est aussi un test de <b>culture statistique</b> : intuition contre données.</p></div>
   <div class="card" id="game"></div>
 </div></section>
 <section class="view" id="v-donnees"><div class="wrap stack">
@@ -365,6 +367,9 @@ h1{font-size:clamp(32px,5vw,52px)}
     <p class="muted" id="csvInfo" style="margin-bottom:8px">En attente de données.</p>
     <button class="btn small" id="btnCsv">Copier le CSV</button> <span class="small" id="csvMsg"></span>
     <pre class="csv" id="csv"></pre></div>
+  <div class="card"><h2>🎮 Jeu « Devine » : intuition contre données</h2><div id="gameDash"></div>
+    <button class="btn small" id="btnGameCsv" style="margin-top:12px">Copier le CSV du jeu</button> <span class="small" id="gameCsvMsg"></span>
+    <pre class="csv" id="gameCsv"></pre></div>
   <div class="card"><h2>Pourquoi des données ouvertes ?</h2>
     <p class="muted">Parce qu'elles appartiennent à celles et ceux qui les produisent. Chaque étudiant·e, chercheur·e, journaliste ou service de l'État peut les réutiliser, vérifier nos calculs et proposer mieux. Aucune donnée personnelle : ni nom, ni identifiant, seulement le statut, la faculté ou le service, et des totaux par catégorie. Licence CC BY 4.0.</p></div>
 </div></section>
@@ -494,10 +499,11 @@ h1{font-size:clamp(32px,5vw,52px)}
     </ul>
   </div>
 
+  <p class="small" style="padding:0 4px">Versions précédentes : <a href="https://claude.ai/artifact/Ke41VJAvj7oHwZT4ySvNuZ">v1</a> · <a href="https://claude.ai/artifact/FSrLknSR9YyAV9SnLxDNG4">v2</a> · <a href="https://claude.ai/artifact/MqMoPGnC7Vkb4WoMSNJ72R">v3</a> · <a href="https://claude.ai/artifact/FduPLeCa1RYDJ71qTsrKFr">v4</a> · <a href="https://claude.ai/artifact/7vSt8kNKhbKPX4vb9dn3P4">v5</a></p>
 </div></section>
 <div class="bottombar" id="bottombar"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<footer class="foot wrap"><p>Prototype réalisé pendant hackademIA 2026 (Université de Genève), défi n°18 « Environmental Decision Simulator », contact : 2050 Today. Les valeurs sont des ordres de grandeur tirés de sources publiques ; les hypothèses de l'équipe sont signalées. Illustrations : Microsoft Fluent Emoji (licence MIT). Version 6 · intégration app UNIGE. <b>Prototype étudiant : ce n'est pas une application officielle de l'Université de Genève</b> ; les couleurs s'inspirent de l'app UNIGE pour montrer à quoi ressemblerait l'intégration. Données partagées anonymes, licence CC BY 4.0 · versions précédentes : <a href="https://claude.ai/artifact/Ke41VJAvj7oHwZT4ySvNuZ">v1</a> · <a href="https://claude.ai/artifact/FSrLknSR9YyAV9SnLxDNG4">v2</a> · <a href="https://claude.ai/artifact/MqMoPGnC7Vkb4WoMSNJ72R">v3</a> · <a href="https://claude.ai/artifact/FduPLeCa1RYDJ71qTsrKFr">v4</a> · <a href="https://claude.ai/artifact/7vSt8kNKhbKPX4vb9dn3P4">v5</a></p></footer>
+<footer class="foot wrap"><p>Prototype réalisé pendant hackademIA 2026 (Université de Genève), défi n°18 « Environmental Decision Simulator », contact : 2050 Today. Les valeurs sont des ordres de grandeur tirés de sources publiques ; les hypothèses de l'équipe sont signalées. Illustrations : Microsoft Fluent Emoji (licence MIT). Version 7 · intégration app UNIGE. <b>Prototype étudiant : ce n'est pas une application officielle de l'Université de Genève</b> ; les couleurs s'inspirent de l'app UNIGE pour montrer à quoi ressemblerait l'intégration. Données partagées anonymes, licence CC BY 4.0</p></footer>
 
 <script>
 (function () {
@@ -625,6 +631,7 @@ function kg(v) {
   if (v > 0) return NF0.format(Math.round(v * 1000)) + " g";
   return "0 kg";
 }
+function approx(v) { if (v < 1000) return v; const p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; }
 function tonnes(vkg) { const t = vkg / 1000; return (t >= 100 ? NF0.format(Math.round(t)) : NF1.format(t)) + " t"; }
 function kwh(v) {
   if (v >= 10000) return NF0.format(Math.round(v / 1000)) + " MWh";
@@ -775,7 +782,7 @@ function buildQuestions() {
         h("span", { class: "t" }, o.l, o.s ? h("small", null, o.s) : null))));
     return h("article", { class: "card qcard", id: "q-" + q.key },
       h("div", { class: "qtop" }, pic(q.img, "qimg"),
-        h("div", null, h("p", { class: "qnum" }, "Question " + (i + 1) + " / " + QUESTIONS.length, h("span", { class: "ok" }, "✓ répondu")), h("h3", null, q.q), q.sub ? h("p", { class: "small", style: "margin-top:4px" }, q.sub) : null)),
+        h("div", null, h("p", { class: "qnum" }, h("span", { class: "qn" }, "Question " + (i + 1) + " / " + QUESTIONS.length), h("span", { class: "ok" }, "✓ répondu")), h("h3", null, q.q), q.sub ? h("p", { class: "small", style: "margin-top:4px" }, q.sub) : null)),
       opts, h("div", { class: "qimp-slot" }));
   }));
 }
@@ -786,6 +793,7 @@ function syncQuestions() {
     const has = q.key in S.A;
     card.classList.toggle("done", has);
     card.hidden = !!q.staff && S.status === "etu";
+    { const vis = QUESTIONS.filter((x) => !(x.staff && S.status === "etu")), qn = card.querySelector(".qn"); if (qn) qn.textContent = "Question " + (vis.indexOf(q) + 1) + " / " + vis.length; }
     card.classList.toggle("next", i === firstOpen && nAnswered() > 0);
     card.querySelectorAll(".opt").forEach((b) => b.setAttribute("aria-pressed", String(has && JSON.stringify(S.A[q.key]) === b.dataset.v)));
     const slot = card.querySelector(".qimp-slot");
@@ -922,9 +930,10 @@ function renderBilan() {
   const saved = (r.co2 - better.co2) * N;
   const coll = h("div", { class: "card collective" },
     h("h3", null, "Si toute l'UNIGE vivait comme toi"),
-    h("p", { class: "big" }, tonnes(r.co2 * N) + " de CO₂e / an"),
-    h("p", { style: "margin-top:8px" }, saved > 1000 ? ["Avec tes 3 leviers, l'UNIGE économiserait ", h("b", null, tonnes(saved) + " par an"), ", soit ≈ " + big(saved / (F.longKm * F.longKg)) + " allers-retours Genève–New York évités."] : "Ton profil est déjà sobre : si tout le monde faisait pareil, ce serait déjà un gros gain."),
-    h("p", { style: "margin-top:10px" }, h("label", { for: "students" }, "Nombre d'étudiant·e·s : "), inp));
+    h("p", { class: "big" }, "≈ " + tonnes(approx(r.co2 * N)) + " de CO₂e / an"),
+    h("p", { style: "margin-top:8px" }, saved > 1000 ? ["Avec tes 3 leviers, l'UNIGE économiserait ", h("b", null, "≈ " + tonnes(approx(saved)) + " par an"), ", soit ≈ " + big(approx(saved / (F.longKm * F.longKg))) + " allers-retours Genève–New York évités."] : "Ton profil est déjà sobre : si tout le monde faisait pareil, ce serait déjà un gros gain."),
+    h("p", { style: "margin-top:10px" }, h("label", { for: "students" }, "Nombre d'étudiant·e·s : "), inp),
+    h("p", { class: "small", style: "margin-top:10px;color:#fff;opacity:.8" }, "Illustration : ton profil multiplié par le nombre d'étudiant·e·s. Ce n'est pas une estimation du bilan réel de l'UNIGE."));
 
   const chart = h("div", { class: "card wide" }, h("h3", null, "D'ici 2040"),
     h("div", { class: "chart-wrap" }),
@@ -941,8 +950,9 @@ function renderBilan() {
 }
 function cumText(a, b) {
   const ca = a * 15 / 1000, cb = b * 15 / 1000;
-  let t = "En 2040, tu auras émis ≈ " + n1(ca) + " t de CO₂e avec tes habitudes actuelles";
-  if (ca - cb > 0.05) t += ", contre " + n1(cb) + " t avec tes 3 leviers : " + n1(ca - cb) + " t évitées, soit ≈ " + area((ca - cb) * F.iceM2PerT) + " de banquise préservée.";
+  const r1 = (v) => v >= 10 ? n0(v) : n1(v);
+  let t = "En 2040, tu auras émis ≈ " + r1(ca) + " t de CO₂e avec tes habitudes actuelles";
+  if (ca - cb > 0.05) t += ", contre ≈ " + r1(cb) + " t avec tes 3 leviers : ≈ " + r1(ca - cb) + " t évitées, soit ≈ " + area((ca - cb) * F.iceM2PerT) + " de banquise préservée.";
   else t += ".";
   return t;
 }
@@ -1090,6 +1100,12 @@ function restart() {
 
 /* ---------------- Sources ---------------- */
 const SOURCES = [
+  ["Jeu Devine : aliments par kg (bœuf, agneau, fromage, chocolat noir, café, crevettes, poulet, porc, riz, tofu, lait, tomates, blé, bananes, lait d'avoine), Poore et Nemecek, Science, 2018, via Our World in Data.", "https://ourworldindata.org/grapher/ghg-per-kg-poore"],
+  ["Jeu Devine : roses du Kenya contre roses néerlandaises sous serre (Williams, Cranfield University, 2007).", null, true],
+  ["Jeu Devine : sapin naturel ≈ 3,5 kg, sapin artificiel de 2 m ≈ 40 kg CO₂e (Carbon Trust).", "https://www.carbontrust.com/news-and-insights/news/what-is-the-carbon-footprint-of-a-real-christmas-tree"],
+  ["Jeu Devine : jean Levi's 501 ≈ 33,4 kg CO₂e sur son cycle de vie (Levi Strauss & Co., 2015).", null, true],
+  ["Jeu Devine : ordinateur portable ≈ 156 kg CO₂e de fabrication (ADEME, Impact CO₂).", "https://impactco2.fr/outils/numerique"],
+  ["Jeu Devine : sèche-linge ≈ 2,5 kWh par machine, console ≈ 0,2 kWh par heure, frigo ≈ 150 kWh par an (ordres de grandeur).", null, true],
   ["Repas : bœuf 7,26 kg, poulet 1,58 kg, végétarien 0,51 kg CO₂e (ADEME, infographie « Sport et alimentation »).", "https://librairie.ademe.fr/ged/8796/Sport-et-Alimentation.pdf"],
   ["Transports : voiture essence ≈ 218 g CO₂e/km, avion court-courrier ≈ 258 g/km avec traînées (ADEME, Impact CO₂).", "https://impactco2.fr/outils/transport"],
   ["Tram ≈ 30 g CO₂e par voyageur-km (ADEME, repris par le calculateur mobilité de Wallonie, 2025).", "https://mobilite.wallonie.be/files/semob2023/CalculateurMobilitePersonnes-Note-relative-aux-donnees-octobre25.pdf"],
@@ -1145,41 +1161,100 @@ function sceneBox(total, n) {
 }
 
 
-/* ---------- Devine ---------- */
-function buildGame() {
-  const shower = 10 * F.flow * 365 * F.waterKWhPerL / F.gasEff * F.gasKg;
-  const heat2 = F.area * F.heatPerM2 * F.perDegree * 2 / F.gasEff * F.gasKg;
-  return [
-    { a: ["✈️", "1 aller-retour Genève–Barcelone en avion", F.euKm * F.euKg], b: ["🚿", "1 an de douches de 10 minutes", shower] },
-    { a: ["🥩", "1 an de bœuf 3 fois par semaine (au lieu de végé)", 3 * 52 * (F.meal.red - F.meal.veg)], b: ["🚗", "1 an de voiture pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.car.co2] },
-    { a: ["🤖", "1 an de questions à une IA (15 par jour)", 15 * 365 * F.aiKWh * F.elec], b: ["🌡️", "Chauffer à 22 °C au lieu de 20 °C pendant 1 an", heat2] },
-    { a: ["📱", "Changer de téléphone chaque année au lieu de tous les 4 ans", F.phoneKg - F.phoneKg / 4], b: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2] },
-    { a: ["🧴", "1 an d'une bouteille en plastique par jour", 365 * F.bottleKg], b: ["🤳", "1 an de réseaux sociaux 3 heures par jour", 3 * 365 * F.socialKWh * F.elec] },
-    { a: ["🛵", "1 livraison de repas par semaine pendant 1 an", 52 * F.delivKg], b: ["🏍️", "1 an de moto pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.scooter.co2] },
-    { a: ["👖", "5 vêtements neufs", 5 * F.clothesNew], b: ["📺", "1 an de séries 2 heures par jour", 2 * 365 * F.streamKWh * F.elec] }
+/* ---------- Devine (v7 : 10 duels au hasard parmi le pool) ---------- */
+const D = {
+  choc: 46.65, cheese: 23.88, coffee: 28.53, milk: 3.15, oat: 0.9, prawns: 26.87, chicken: 9.87, tofu: 3.16,
+  beef: 99.48, lamb: 39.72, pork: 12.31, rice: 4.45, wheat: 1.57, banana: 0.86, tomato: 2.09, tapL: 0.0003,
+  roseNL: 35 / 12, roseKE: 6 / 12, treeReal: 3.5, treeFake: 40, jeans: 33.4, laptop: 156,
+  dryerKWh: 2.5, consoleKWh: 0.2, fridgeKWh: 150, coffeeG: 7
+};
+const POOL = [
+    { id: "bcn-douche", a: ["✈️", "1 aller-retour Genève–Barcelone en avion", F.euKm * F.euKg], b: ["🚿", "1 an de douches de 10 minutes", 10 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg] },
+    { id: "boeuf-voiture", a: ["🥩", "1 an de bœuf 3 fois par semaine (au lieu de végé)", 3 * 52 * (F.meal.red - F.meal.veg)], b: ["🚗", "1 an de voiture pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.car.co2] },
+    { id: "ia-chauffage", a: ["🤖", "1 an de questions à une IA (15 par jour)", 15 * 365 * F.aiKWh * F.elec], b: ["🌡️", "Chauffer à 22 °C au lieu de 20 °C pendant 1 an", F.area * F.heatPerM2 * F.perDegree * 2 / F.gasEff * F.gasKg], note: "L'électricité suisse est très peu carbonée : les écrans pèsent peu, le chauffage au gaz beaucoup." },
+    { id: "tel-tram", a: ["📱", "Changer de téléphone chaque année au lieu de tous les 4 ans", F.phoneKg - F.phoneKg / 4], b: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2] },
+    { id: "bouteille-reseaux", a: ["🧴", "1 an d'une bouteille en plastique par jour", 365 * F.bottleKg], b: ["🤳", "1 an de réseaux sociaux, 3 heures par jour", 3 * 365 * F.socialKWh * F.elec] },
+    { id: "livraison-moto", a: ["🛵", "1 livraison de repas par semaine pendant 1 an", 52 * F.delivKg], b: ["🏍️", "1 an de moto pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.scooter.co2] },
+    { id: "habits-series", a: ["👕", "5 vêtements neufs", 5 * F.clothesNew], b: ["📺", "1 an de séries, 2 heures par jour", 2 * 365 * F.streamKWh * F.elec] },
+    { id: "chocolat-voiture", a: ["🍫", "Une tablette de chocolat noir (100 g)", 0.1 * D.choc], b: ["🚗", "10 km seul·e en voiture", 10 * F.modes.car.co2], note: "Le cacao pousse souvent sur des terres déboisées : c'est ce qui pèse, pas le transport." },
+    { id: "fondue-poulet", a: ["🫕", "Une fondue (200 g de fromage par personne)", 0.2 * D.cheese], b: ["🍗", "Un repas au poulet", F.meal.white], note: "Il faut environ 10 litres de lait pour 1 kg de fromage : le fromage pèse plus que le poulet." },
+    { id: "cafe-smartphone", a: ["☕", "1 an de café, 2 tasses par jour", 2 * 365 * D.coffeeG / 1000 * D.coffee], b: ["📱", "Un smartphone neuf (fabrication)", F.phoneKg] },
+    { id: "lait-tram", a: ["🥛", "1 an d'un verre de lait de vache par jour", 365 * 0.25 * D.milk], b: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2] },
+    { id: "crevettes-poulet", a: ["🦐", "1 kg de crevettes d'élevage", D.prawns], b: ["🍗", "1 kg de poulet", D.chicken], note: "Les fermes à crevettes remplacent souvent des mangroves, qui stockaient beaucoup de carbone." },
+    { id: "roses", a: ["🌷", "12 roses cultivées sous serre chauffée aux Pays-Bas", 12 * D.roseNL], b: ["✈️", "12 roses du Kenya, venues en avion", 12 * D.roseKE], note: "Surprise : chauffer une serre en hiver émet plus que l'avion depuis le Kenya, où les roses poussent au soleil." },
+    { id: "sapin", a: ["🎄", "Un sapin en plastique utilisé un seul Noël", D.treeFake], b: ["🌲", "Un vrai sapin, composté après Noël", D.treeReal], note: "Un sapin en plastique devient intéressant seulement s'il sert une dizaine d'années." },
+    { id: "jean-series", a: ["👖", "Un jean neuf", D.jeans], b: ["📺", "1 an de séries, 2 heures par jour", 2 * 365 * F.streamKWh * F.elec] },
+    { id: "laptop-londres", a: ["💻", "Un ordinateur portable neuf (fabrication)", D.laptop], b: ["✈️", "1 aller-retour Genève–Londres en avion", 2 * 750 * F.euKg] },
+    { id: "zurich-train-voiture", a: ["🚆", "Genève–Zurich aller-retour en train", 2 * 280 * F.trainKg], b: ["🚗", "Genève–Zurich aller-retour seul·e en voiture", 2 * 280 * F.modes.car.co2] },
+    { id: "paris-douches", a: ["✈️", "1 aller-retour Genève–Paris en avion", 2 * 410 * F.euKg], b: ["🚿", "1 an de douches de 15 minutes", 15 * 365 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg], note: "Une longue douche quotidienne au gaz, c'est de l'eau chaude tous les jours de l'année." },
+    { id: "bain-douche", a: ["🛁", "Un bain", F.bathL * F.waterKWhPerL / F.gasEff * F.gasKg], b: ["🚿", "Une douche de 5 minutes", 5 * F.flow * F.waterKWhPerL / F.gasEff * F.gasKg] },
+    { id: "riz-pates", a: ["🍚", "1 kg de riz", D.rice], b: ["🍝", "1 kg de pâtes", D.wheat], note: "Les rizières inondées dégagent du méthane, un gaz à effet de serre puissant." },
+    { id: "tofu-fromage", a: ["🧈", "1 kg de tofu", D.tofu], b: ["🧀", "1 kg de fromage", D.cheese] },
+    { id: "tomates-bananes", a: ["🍅", "1 kg de tomates (moyenne mondiale)", D.tomato], b: ["🍌", "1 kg de bananes venues d'Amérique latine en bateau", D.banana], note: "Le bateau émet très peu par kilo. Les tomates sont souvent cultivées sous serre chauffée." },
+    { id: "agneau-porc", a: ["🐑", "1 kg d'agneau", D.lamb], b: ["🐖", "1 kg de porc", D.pork] },
+    { id: "console-fondue", a: ["🎮", "1 an de console, 2 heures par jour", 2 * 365 * D.consoleKWh * F.elec], b: ["🫕", "Une fondue (200 g de fromage par personne)", 0.2 * D.cheese] },
+    { id: "sechelinge-voiture", a: ["🧺", "1 an de sèche-linge, 3 machines par semaine", 3 * 52 * D.dryerKWh * F.elec], b: ["🚗", "100 km seul·e en voiture", 100 * F.modes.car.co2] },
+    { id: "newyork-chauffage", a: ["✈️", "1 aller-retour Genève–New York en avion", F.longKm * F.longKg], b: ["🔥", "Chauffer un studio de 30 m² au gaz pendant 1 an", F.area * F.heatPerM2 / F.gasEff * F.gasKg] },
+    { id: "burger-lausanne", a: ["🍔", "Un burger au bœuf", F.meal.red], b: ["🚗", "Genève–Lausanne seul·e en voiture (aller simple)", 62 * F.modes.car.co2] },
+    { id: "colis-smartphone", a: ["📦", "1 colis livré par semaine pendant 1 an", 52 * F.parcelKg], b: ["📱", "Un smartphone neuf (fabrication)", F.phoneKg] },
+    { id: "velo-chocolat", a: ["🚲", "1 an de vélo électrique pour l'uni (8 km par jour)", 8 * F.days * F.weeks * F.modes.ebike.co2], b: ["🍫", "1 tablette de chocolat par semaine pendant 1 an", 52 * 0.1 * D.choc] },
+    { id: "frigo-agneau", a: ["🧊", "Un frigo allumé pendant 1 an", D.fridgeKWh * F.elec], b: ["🐑", "500 g d'agneau", 0.5 * D.lamb] },
+    { id: "cafe-chauffage", a: ["☕", "1 an d'un café par jour", 365 * D.coffeeG / 1000 * D.coffee], b: ["🌡️", "Chauffer à 21 °C au lieu de 20 °C pendant 1 an", F.area * F.heatPerM2 * F.perDegree / F.gasEff * F.gasKg] },
+    { id: "lait-avoine", a: ["🥛", "1 an d'un verre de lait de vache par jour", 365 * 0.25 * D.milk], b: ["🌾", "1 an d'un verre de lait d'avoine par jour", 365 * 0.25 * D.oat] },
+    { id: "reseaux-rose", a: ["🤳", "1 an de réseaux sociaux, 3 heures par jour", 3 * 365 * F.socialKWh * F.elec], b: ["🌷", "Une seule rose cultivée sous serre aux Pays-Bas", D.roseNL] },
+    { id: "tram-boeuf", a: ["🚋", "1 an de tram pour l'uni (5 km, 4 jours par semaine)", 5 * 2 * F.days * F.weeks * F.modes.tpg.co2], b: ["🥩", "1 kg de bœuf", D.beef], note: "Un kilo de bœuf pèse plus qu'une année entière de tram." },
+    { id: "bouteille-robinet", a: ["🧴", "1 an d'eau en bouteille (une bouteille par jour)", 365 * F.bottleKg], b: ["🚰", "1 an d'eau du robinet (même quantité)", 365 * 0.5 * D.tapL] }
   ];
+const GAME_N = 10;
+let GAME = null, gi = 0, gs = 0, glock = false, gpicks = [], gstats = null, gsaved = false;
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newGame() {
+  let seen = []; try { seen = JSON.parse(localStorage.getItem("mon2040:seen") || "[]"); } catch (e) { }
+  const fresh = shuffle(POOL.filter((d) => !seen.includes(d.id))), old = shuffle(POOL.filter((d) => seen.includes(d.id)));
+  const pick = fresh.concat(old).slice(0, GAME_N);
+  seen = seen.concat(pick.map((d) => d.id)); if (seen.length > POOL.length - GAME_N) seen = seen.slice(-(POOL.length - GAME_N));
+  try { localStorage.setItem("mon2040:seen", JSON.stringify(seen)); } catch (e) { }
+  GAME = pick.map((d) => Math.random() < 0.5 ? d : Object.assign({}, d, { a: d.b, b: d.a }));
+  gi = 0; gs = 0; gpicks = []; gsaved = false;
+  REC.list("devine").then((res) => { gstats = duelStats(res.rows); });
 }
-let GAME = null, gi = 0, gs = 0, glock = false;
+function duelStats(rows) {
+  const by = {}, scores = [];
+  rows.forEach((r) => { if (r && Array.isArray(r.picks)) { scores.push(r.score / (r.n || 1)); r.picks.forEach(([id, ok]) => { const s = by[id] = by[id] || { n: 0, ok: 0 }; s.n++; s.ok += ok ? 1 : 0; }); } });
+  return { by, scores };
+}
 function drawGame() {
   const el = document.getElementById("game"); if (!el) return;
-  if (!GAME) GAME = buildGame();
+  if (!GAME) newGame();
   if (gi >= GAME.length) {
-    el.replaceChildren(h("p", { class: "gq" }, "Score : " + gs + " / " + GAME.length + (gs >= 5 ? " 🏆" : gs >= 3 ? " 👍" : " 🤔")),
+    if (!gsaved) { gsaved = true; REC.add("devine", { lang: "fr", score: gs, n: GAME.length, picks: gpicks, status: S.status || "na" }).then(() => refreshGameDash()); }
+    const share = gs / GAME.length;
+    let better = null;
+    if (gstats && gstats.scores.length >= 5) better = Math.round(gstats.scores.filter((x) => x <= share).length / gstats.scores.length * 100);
+    el.replaceChildren(...[h("p", { class: "gq" }, "Score : " + gs + " / " + GAME.length + (gs >= 8 ? " 🏆" : gs >= 5 ? " 👍" : " 🤔")),
+      better != null ? h("p", { style: "font-weight:700" }, "Tu fais aussi bien ou mieux que " + better + " %" + " des parties enregistrées.") : null,
       h("p", { class: "muted" }, "Notre intuition sur le climat est souvent fausse : c'est pour ça qu'il faut des données, pas des impressions."),
-      h("div", { class: "row", style: "margin-top:12px" }, h("button", { type: "button", class: "btn small", onclick: () => { gi = 0; gs = 0; drawGame(); } }, "Rejouer"), h("a", { href: "#simuler", class: "btn ghost small", style: "text-decoration:none" }, "Simuler mes choix →")));
+      h("p", { class: "small", style: "margin-top:6px" }, "Ta partie est enregistrée de façon anonyme (score et réponses, rien d'autre)."),
+      h("div", { class: "row", style: "margin-top:12px" }, h("button", { type: "button", class: "btn small", onclick: () => { newGame(); drawGame(); } }, "Rejouer (nouveaux duels)"), h("a", { href: "#simuler", class: "btn ghost small", style: "text-decoration:none" }, "Simuler mes choix →"))].filter(Boolean));
     return;
   }
   const G = GAME[gi], win = G.a[2] >= G.b[2] ? 0 : 1;
   const why = h("p", { class: "muted", style: "margin-top:12px" });
   const btns = [G.a, G.b].map((o, i) => h("button", { type: "button", class: "gopt", onclick: () => pick(i) }, h("div", { class: "e" }, o[0]), h("div", null, o[1]), h("div", { class: "v" }, kg(o[2]) + " de CO₂e")));
+  const next = h("button", { type: "button", class: "btn small", style: "margin-top:12px", hidden: true, onclick: () => { glock = false; gi++; drawGame(); } }, gi + 1 < GAME.length ? "Duel suivant →" : "Voir mon score →");
   function pick(i) {
-    if (glock) return; glock = true; if (i === win) gs++;
+    if (glock) return; glock = true; const ok = i === win; if (ok) gs++;
+    gpicks.push([G.id, ok ? 1 : 0]);
     btns.forEach((b, j) => b.classList.add("reveal", j === win ? "win" : "lose"));
     const r = Math.max(G.a[2], G.b[2]) / Math.max(0.001, Math.min(G.a[2], G.b[2]));
-    why.textContent = (i === win ? "✅ Bien vu ! " : "❌ Raté ! ") + (r < 1.5 ? "Presque égalité : les deux pèsent à peu près pareil." : "C'est environ " + (r >= 10 ? n0(r) : n1(r)) + " fois plus.");
-    setTimeout(() => { glock = false; gi++; drawGame(); }, 2600);
+    const st = gstats && gstats.by[G.id];
+    why.replaceChildren(...[(ok ? "✅ Bien vu ! " : "❌ Raté ! ") + (r < 1.15 ? "Presque égalité : les deux pèsent à peu près pareil." : "C'est environ " + (r >= 10 ? n0(r) : n1(r)) + " fois plus."),
+      G.note ? h("span", { style: "display:block;margin-top:6px" }, G.note) : null,
+      st && st.n >= 5 ? h("span", { style: "display:block;margin-top:6px;font-weight:700" }, Math.round(st.ok / st.n * 100) + " %" + " des joueur·euse·s ont trouvé.") : null].filter(Boolean));
+    next.hidden = false;
   }
-  el.replaceChildren(h("p", { class: "small" }, "Duel " + (gi + 1) + " / " + GAME.length + " · score " + gs), h("p", { class: "gq" }, "Qu'est-ce qui émet le plus de CO₂ ?"), h("div", { class: "gopts" }, btns), why);
+  const bar = h("div", { class: "prog", style: "height:8px;margin:0 0 10px" }, h("div", { class: "fill", style: "width:" + (gi / GAME.length * 100) + "%" }));
+  el.replaceChildren(bar, h("p", { class: "small" }, "Duel" + " " + (gi + 1) + " / " + GAME.length + " · score " + gs), h("p", { class: "gq" }, "Qu'est-ce qui émet le plus de CO₂ ?"), h("div", { class: "gopts" }, btns), why, next);
 }
 
 
@@ -1192,10 +1267,10 @@ const STATUS = [
 ];
 const UNITS = ["GSEM", "Sciences", "Lettres", "SdS", "Droit", "Médecine", "FPSE", "FTI", "Théologie", "GSI", "Centres et instituts", "Services centraux"];
 const ST = (k) => (STATUS.find((s) => s.k === k) || { l: "Non précisé" }).l;
-S.status = S.status || null; S.unit = S.unit || "GSEM";
+S.status = S.status || null; S.unit = S.unit || "";
 
 function statusCard() {
-  const sel = h("select", { "aria-label": "Ta faculté ou ton service", class: "usel" }, UNITS.map((u) => h("option", u === S.unit ? { selected: true } : null, u)));
+  const sel = h("select", { "aria-label": "Ta faculté ou ton service", class: "usel" }, [h("option", { value: "" }, "— choisir —")].concat(UNITS.map((u) => h("option", u === S.unit ? { selected: true } : null, u))));
   sel.addEventListener("change", () => { S.unit = sel.value; });
   return h("div", { class: "card stcard" },
     h("p", { class: "qnum" }, "Avant de commencer"),
@@ -1240,8 +1315,8 @@ function ticketCard() {
   if (t) res.replaceChildren(...result(t)); else res.replaceChildren(btn);
   box.append(res);
   return h("div", { class: "card" },
-    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, "Ton ticket du mois"), pic("trophy", "ico-h")),
-    h("p", { class: "muted" }, "Merci d'avoir participé ! 1 chance sur 10 de gagner tout de suite, et tu participes au grand tirage de fin de mois. Le tirage ne dépend pas de tes réponses : impossible de gagner en trichant."),
+    h("div", { class: "row", style: "justify-content:space-between" }, h("h3", null, "Ton ticket du mois (démo)"), pic("trophy", "ico-h")),
+    h("p", { class: "muted" }, "Démo : aucun lot réel n'est attribué pour l'instant. Merci d'avoir participé ! 1 chance sur 10 de gagner tout de suite, et tu participes au grand tirage de fin de mois. Le tirage ne dépend pas de tes réponses : impossible de gagner en trichant."),
     box,
     h("p", { class: "small", style: "margin-top:10px" }, h("a", { href: "#tirage" }, "Les lots et les règles"), " · ", h("button", { type: "button", class: "linkbtn", style: "font-size:13px", onclick: () => { try { localStorage.removeItem(monthKey()); } catch (e) { } S._ticket = null; refreshAll(); } }, "(démo) réinitialiser")));
 }
@@ -1255,6 +1330,44 @@ function result(t) {
 
 /* ---------- Données partagées (db) ---------- */
 let dbNS = null, uid = null, csvText = "";
+/* ---------- v7 : enregistrement des données (local + Google Sheets ou Claude) ---------- */
+// Coller ici l'URL de l'application Web Google Apps Script (voir apps-script.gs). Vide = enregistrement sur l'appareil seulement.
+const DATA_URL = "";
+const REC = {
+  key: (k) => "mon2040:rec:" + k,
+  local(k) { try { return JSON.parse(localStorage.getItem(this.key(k)) || "[]"); } catch (e) { return []; } },
+  remote() { return !!DATA_URL || !!dbNS; },
+  async add(k, row) {
+    row = Object.assign({ ts: Date.now(), v: 7 }, row);
+    const a = this.local(k); a.push(row); try { localStorage.setItem(this.key(k), JSON.stringify(a.slice(-1000))); } catch (e) { }
+    if (DATA_URL) { try { await fetch(DATA_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kind: k, row }) }); return "remote"; } catch (e) { } }
+    if (dbNS) { try { await dbNS.collection(k).doc(Date.now().toString(36) + Math.random().toString(36).slice(2, 8)).set(row); return "remote"; } catch (e) { } }
+    return "local";
+  },
+  async list(k) {
+    if (DATA_URL) { try { const r = await fetch(DATA_URL + "?kind=" + encodeURIComponent(k)); const j = await r.json(); if (j && Array.isArray(j.rows)) return { rows: j.rows, src: "remote" }; } catch (e) { } }
+    if (dbNS) { try { const snap = await dbNS.collection(k).get(); return { rows: snap.docs.filter((d) => d.exists).map((d) => d.data()), src: "remote" }; } catch (e) { } }
+    return { rows: this.local(k), src: "local" };
+  }
+};
+
+let gameCsv = "";
+async function refreshGameDash() {
+  const box = document.getElementById("gameDash"); if (!box) return;
+  const res = await REC.list("devine"), rows = res.rows.filter((r) => r && Array.isArray(r.picks));
+  const st = duelStats(rows), names = Object.fromEntries(POOL.map((d) => [d.id, d.a[1] + " / " + d.b[1]]));
+  const avg = rows.length ? rows.reduce((a, r) => a + r.score / (r.n || 1), 0) / rows.length * 10 : 0;
+  const list = Object.entries(st.by).filter(([, s]) => s.n >= 1).map(([id, s]) => ({ id, n: s.n, p: s.ok / s.n })).sort((a, b) => a.p - b.p);
+  const src = res.src === "remote" ? "données partagées" : "enregistrées sur cet appareil (aucune adresse de collecte configurée)";
+  box.replaceChildren(
+    h("p", { class: "muted" }, rows.length + " parties · " + src),
+    h("div", { class: "kpis", style: "margin-top:10px" }, [["Parties jouées", n0(rows.length)], ["Score moyen", rows.length ? n1(avg) + " / 10" : "–"], ["Duel le plus raté", list.length ? n0(list[0].p * 100) + " %" : "–"]].map(([l, v]) => h("div", { class: "card" }, h("p", { class: "small" }, l), h("p", { style: "font:700 24px/1.15 var(--f-display)" }, v)))),
+    list.length ? h("div", { class: "tw", style: "margin-top:12px" }, h("table", null, h("tr", null, h("th", null, "Duel"), h("th", null, "Joué"), h("th", null, "Bonnes réponses")),
+      list.slice(0, 10).map((r) => h("tr", null, h("td", null, names[r.id] || r.id), h("td", null, r.n), h("td", null, h("b", null, n0(r.p * 100) + " %")))))) : h("p", { class: "muted", style: "margin-top:8px" }, "En attente de parties."));
+  gameCsv = ["date,langue,statut,score,n,duel,correct"].concat(rows.flatMap((r) => r.picks.map(([id, ok]) => [new Date(r.ts || 0).toISOString(), r.lang || "", r.status || "", r.score, r.n, id, ok].join(",")))).join("\n");
+  const pre = document.getElementById("gameCsv"); if (pre) pre.textContent = gameCsv;
+}
+
 function shareCard() {
   const msg = h("p", { class: "small", style: "margin-top:8px" });
   const btn = h("button", { type: "button", class: "btn small", onclick: () => shareData(btn, msg) }, pic("earth"), "Ajouter mes réponses aux données ouvertes");
@@ -1265,11 +1378,12 @@ function shareCard() {
     h("p", { class: "small", style: "margin-top:8px" }, h("a", { href: "#donnees" }, "Voir les données en direct")));
 }
 async function shareData(btn, msg) {
-  if (!dbNS || !uid) { msg.textContent = "L'envoi n'est pas disponible dans cette vue (il faut être connecté·e avec un accès Contributeur)."; return; }
+
   const r = compute(S.A), b = compute(S.baseA || S.A);
   const body = { status: S.status || "na", unit: S.unit, total: Math.round(r.co2), kwh: Math.round(r.kwh), baseTotal: Math.round(b.co2),
     co2: Object.fromEntries(CATS.map((c) => [c.k, Math.round(r.c[c.k].co2)])), ts: Date.now() };
   btn.disabled = true; msg.textContent = "Envoi…";
+  if (!dbNS || !uid) { const where = await REC.add("profils", body); msg.textContent = where === "remote" ? "✅ Ajouté, de façon anonyme." : "✅ Enregistré sur cet appareil (version de test, pas encore de collecte partagée)."; REC.list("profils").then((res) => renderDash(res.rows)); btn.disabled = false; return; }
   try { await dbNS.doc("profils/" + uid).set(body); msg.textContent = "✅ Ajouté, de façon anonyme. Renvoyer met à jour ta ligne, sans doublon."; }
   catch (e) { msg.textContent = e && e.code === "invalid_argument" ? "Tu n'as pas le droit d'écrire ici (accès en lecture seule)." : "Échec de l'envoi, réessaie."; }
   finally { btn.disabled = false; }
@@ -1318,15 +1432,18 @@ function initV5() {
   if (lotsEl) lotsEl.replaceChildren(...LOTS.map((l) => h("div", { class: "lot" }, h("span", { class: "e" }, l[0]), h("span", null, l[1]))));
   const bigEl = document.getElementById("bigLots");
   if (bigEl) bigEl.replaceChildren(...BIG.map((l) => h("div", { class: "lot" }, h("span", { class: "e" }, l[0]), h("span", null, l[1]))));
-  drawGame(); renderDash([]);
+  drawGame(); renderDash([]); refreshGameDash();
+  const bg = document.getElementById("btnGameCsv");
+  if (bg) bg.addEventListener("click", async () => { const m = document.getElementById("gameCsvMsg"); try { await navigator.clipboard.writeText(gameCsv); m.textContent = " ✓"; } catch (e) { m.textContent = " —"; } });
+  if (DATA_URL) REC.list("profils").then((res) => renderDash(res.rows));
   const bc = document.getElementById("btnCsv");
   if (bc) bc.addEventListener("click", async () => { const m = document.getElementById("csvMsg"); try { await navigator.clipboard.writeText(csvText); m.textContent = " Copié ✓"; } catch (e) { m.textContent = " Copie impossible ici : sélectionne le texte ci-dessous."; } });
   (async () => {
     for (let i = 0; i < 30 && !(window.claude && window.claude.use); i++) await new Promise((r) => setTimeout(r, 100));
     const st = document.getElementById("dbStatus");
-    if (!(window.claude && window.claude.use)) { if (st) st.textContent = "Version publique de démonstration : la collecte des données anonymes sera activée lors de l'intégration dans l'app UNIGE."; return; }
+    if (!(window.claude && window.claude.use)) { const res = await REC.list("profils"); renderDash(res.rows); if (st && res.src === "local") st.textContent = "Version de test : sans adresse de collecte, les réponses sont enregistrées sur cet appareil seulement (" + res.rows.length + ")."; return; }
     try {
-      dbNS = await window.claude.use("db"); const user = await window.claude.use("user");
+      dbNS = await window.claude.use("db"); refreshGameDash(); const user = await window.claude.use("user");
       if (user) { try { uid = await user.id(); } catch (e) { uid = null; } }
       if (!dbNS) { if (st) st.textContent = "Données partagées indisponibles (connexion requise)."; return; }
       const timer = setTimeout(() => { if (st) st.textContent = "Les données ne sont pas encore joignables…"; }, 10000);
