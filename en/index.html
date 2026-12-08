@@ -553,7 +553,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 </div></section>
 <div class="bottombar" id="bottombar"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<footer class="foot wrap"><p>Student prototype created at hackademIA 2026 (University of Geneva) for Challenge 18, Environmental Decision Simulator. Contact: 2050 Today. Estimates use public sources and indicate assumptions made by the team. Illustrations: the Pousse universe, drawn for the project. Version 7.3 · UNIGE app integration. <b>Student prototype, unaffiliated with the official University of Geneva app.</b> The colours draw on the UNIGE app to illustrate potential integration. Shared data are anonymous and licensed CC BY 4.0.</p></footer>
+<footer class="foot wrap"><p>Student prototype created at hackademIA 2026 (University of Geneva) for Challenge 18, Environmental Decision Simulator. Contact: 2050 Today. Estimates use public sources and indicate assumptions made by the team. Illustrations: the Pousse universe, drawn for the project. Version 7.5 · UNIGE app integration. <b>Student prototype, unaffiliated with the official University of Geneva app.</b> The colours draw on the UNIGE app to illustrate potential integration. Shared data are anonymous and licensed CC BY 4.0.</p></footer>
 
 <script>
 (function () {
@@ -1049,7 +1049,7 @@ function syncQuestions() {
 function answer(q, v) {
   const first = !(q.key in S.A);
   const before = partial(S.A).co2;
-  S.A[q.key] = v;
+  S.A[q.key] = v; S._demo = false;
   if (q.key === "meat" && v === 0) S.A.beef = 0;
   if (S.baseA) { S.baseA = Object.assign({}, S.A); S.on = []; S.baseline = compute(S.A).co2; }
   refreshAll();
@@ -1174,7 +1174,7 @@ function saveCard() {
   const b2 = h("button", { type: "button", class: "btn ghost small", onclick: () => shareData(b2, msg2) }, TX.shareBtn);
   const slot = h("div", { id: "histSlot", style: "margin-top:12px" });
   const c = historyCard(false); if (c) slot.append(c);
-  return h("div", { class: "card wide" }, h("h3", null, TX.saveH), h("p", { class: "muted" }, TX.saveP), h("div", { class: "savebtns" }, b1, b2), msg, msg2, shareCardBox(), slot);
+  return h("div", { class: "card wide" }, h("h3", null, TX.saveH), h("p", { class: "muted" }, TX.saveP), h("div", { class: "savebtns" }, b1), h("p", { class: "small", style: "margin-top:8px" }, S._demo ? "" : "Your footprint was added to the open data automatically and anonymously (no name or email)."), msg, msg2, shareCardBox(), slot);
 }
 
 const FACTS = [["Lunchtime at the cafeteria", "wow", "burger", "A beef burger emits as much CO₂ as 14 vegetarian meals!"], ["Evening at home", "think", "thermo", "What if I turned it down a degree? That's −7% energy."], ["Late-night revision", "happy", "robot", "An AI question emits far less than an hour of streaming."], ["Valentine's Day", "wow", "rose", "Dutch roses from heated greenhouses emit about 6 times more than Kenyan roses flown in!"], ["Weekend in Zurich", "cheer", "train", "By train instead of by car: about 20 times less CO₂."], ["In the shower", "oops", "shower", "A year of ten-minute showers weighs more than a return flight to Barcelona."], ["Shopping", "think", "jeans", "A new pair of jeans emits as much CO₂ as 6 years of streaming, two hours a day."], ["New phone?", "think", "phone", "Keeping your phone 4 years instead of 1 saves about 60 kg of CO₂ a year."], ["At the library", "happy", "bottle", "Bottled water emits more than 500 times as much as tap water."], ["Fondue night", "wow", "fondue", "A fondue (200 g of cheese) weighs as much as 3 chicken meals."], ["Rice or pasta?", "think", "rice", "Rice emits about 3 times more than pasta: flooded paddy fields release methane."], ["At the shops", "wow", "meat", "1 kg of beef weighs more than a whole year of taking the tram to university."]];
@@ -1256,6 +1256,17 @@ function shareCardBox() {
   return h("div", null, btn, out);
 }
 
+
+/* v7.5 : chaque bilan terminé est ajouté automatiquement (anonyme, une fois par jeu de réponses) */
+function autoShare() {
+  if (S._demo) return;
+  const key = JSON.stringify(S.A); let last = null; try { last = localStorage.getItem("mon2040:lastShared"); } catch (e) { }
+  if (last === key) return;
+  try { localStorage.setItem("mon2040:lastShared", key); } catch (e) { }
+  const r = compute(S.A);
+  REC.add("profils", { status: S.status || "na", unit: S.unit || "", total: Math.round(r.co2), kwh: Math.round(r.kwh), baseTotal: Math.round(r.co2),
+    co2: Object.fromEntries(CATS.map((c) => [c.k, Math.round(r.c[c.k].co2)])), auto: 1, lang: document.documentElement.lang || "" }).then(() => REC.list("profils").then((res) => renderDash(res.rows))).catch(() => { });
+}
 /* ---------------- Bilan ---------------- */
 function renderBilan() {
   const box = $("#bilan");
@@ -1271,7 +1282,7 @@ function renderBilan() {
     window.scrollTo(0, keep);
     return;
   }
-  if (S.baseline == null || !S.baseA) { S.baseline = compute(S.A).co2; S.baseA = Object.assign({}, S.A); S.on = []; }
+  if (S.baseline == null || !S.baseA) { S.baseline = compute(S.A).co2; S.baseA = Object.assign({}, S.A); S.on = []; autoShare(); }
   const r = compute(S.A), ref = compute(PRESETS.moyen.a), N = S.students;
   const lv = topLevers(S.baseA, 5), better = compute(S.A), base0 = compute(S.baseA), hasOn = (S.on || []).length > 0;
   const dc = (r.co2 / ref.co2 - 1) * 100, dk = (r.kwh / ref.kwh - 1) * 100;
@@ -1462,6 +1473,7 @@ async function ask(kind, question) {
 /* ---------------- Profils types, recommencer ---------------- */
 function presetChips() { return Object.entries(PRESETS).map(([k, p]) => h("button", { type: "button", class: "chip", onclick: () => loadPreset(k) }, pic(p.img), p.name)); }
 function loadPreset(k) {
+  S._demo = true;
   S.A = Object.assign({}, PRESETS[k].a);
   S.baseline = null; S.baseA = null; S.on = []; S.ver = {}; S.ai = { kind: null, text: "", busy: false, chat: [] };
   refreshAll();
@@ -1651,7 +1663,7 @@ function statusCard() {
     say("happy", TX.status),
     h("div", { class: "opts", style: "margin-top:12px" }, STATUS.map((s) => h("button", { type: "button", class: "opt", "aria-pressed": String(S.status === s.k), onclick: () => setStatus(s.k) }, pic(s.i), h("span", { class: "t" }, s.l)))),
     h("div", { class: "row", style: "margin-top:12px" }, h("span", { class: "small", style: "font-weight:800" }, "Faculty or department:"), sel),
-    h("p", { class: "small", style: "margin-top:8px" }, "This lets us compare groups in the anonymous open dataset. Only staff see the question about work travel."));
+    h("p", { class: "small", style: "margin-top:8px" }, "This lets us compare groups in the anonymous open dataset. Only staff see the question about work travel. When you finish, your footprint is saved anonymously (no name or email)."));
 }
 function setStatus(k) {
   S.status = k;

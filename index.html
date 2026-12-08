@@ -553,7 +553,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 </div></section>
 <div class="bottombar" id="bottombar"></div>
 <div id="live" class="sr" aria-live="polite"></div>
-<footer class="foot wrap"><p>Prototype réalisé pendant hackademIA 2026 (Université de Genève), défi n°18 « Environmental Decision Simulator », contact : 2050 Today. Les valeurs sont des ordres de grandeur tirés de sources publiques ; les hypothèses de l'équipe sont signalées. Illustrations : univers de Pousse, dessiné pour le projet. Version 7.3 · intégration app UNIGE. <b>Prototype étudiant : ce n'est pas une application officielle de l'Université de Genève</b> ; les couleurs s'inspirent de l'app UNIGE pour montrer à quoi ressemblerait l'intégration. Données partagées anonymes, licence CC BY 4.0</p></footer>
+<footer class="foot wrap"><p>Prototype réalisé pendant hackademIA 2026 (Université de Genève), défi n°18 « Environmental Decision Simulator », contact : 2050 Today. Les valeurs sont des ordres de grandeur tirés de sources publiques ; les hypothèses de l'équipe sont signalées. Illustrations : univers de Pousse, dessiné pour le projet. Version 7.5 · intégration app UNIGE. <b>Prototype étudiant : ce n'est pas une application officielle de l'Université de Genève</b> ; les couleurs s'inspirent de l'app UNIGE pour montrer à quoi ressemblerait l'intégration. Données partagées anonymes, licence CC BY 4.0</p></footer>
 
 <script>
 (function () {
@@ -1049,7 +1049,7 @@ function syncQuestions() {
 function answer(q, v) {
   const first = !(q.key in S.A);
   const before = partial(S.A).co2;
-  S.A[q.key] = v;
+  S.A[q.key] = v; S._demo = false;
   if (q.key === "meat" && v === 0) S.A.beef = 0;
   if (S.baseA) { S.baseA = Object.assign({}, S.A); S.on = []; S.baseline = compute(S.A).co2; }
   refreshAll();
@@ -1174,7 +1174,7 @@ function saveCard() {
   const b2 = h("button", { type: "button", class: "btn ghost small", onclick: () => shareData(b2, msg2) }, TX.shareBtn);
   const slot = h("div", { id: "histSlot", style: "margin-top:12px" });
   const c = historyCard(false); if (c) slot.append(c);
-  return h("div", { class: "card wide" }, h("h3", null, TX.saveH), h("p", { class: "muted" }, TX.saveP), h("div", { class: "savebtns" }, b1, b2), msg, msg2, shareCardBox(), slot);
+  return h("div", { class: "card wide" }, h("h3", null, TX.saveH), h("p", { class: "muted" }, TX.saveP), h("div", { class: "savebtns" }, b1), h("p", { class: "small", style: "margin-top:8px" }, S._demo ? "" : "Ton bilan a été ajouté automatiquement aux données ouvertes, de façon anonyme (sans nom ni e-mail)."), msg, msg2, shareCardBox(), slot);
 }
 
 const FACTS = [["Midi, à la cafète", "wow", "burger", "Un burger au bœuf, c'est autant de CO₂ que 14 repas végés !"], ["Le soir, chez toi", "think", "thermo", "Et si je baissais d'un degré ? C'est −7 % d'énergie."], ["Révisions de nuit", "happy", "robot", "Une question à une IA émet bien moins qu'une heure de streaming."], ["Saint-Valentin", "wow", "rose", "Des roses néerlandaises sous serre chauffée émettent environ 6 fois plus que des roses du Kenya venues en avion !"], ["Week-end à Zurich", "cheer", "train", "En train plutôt qu'en voiture : environ 20 fois moins de CO₂."], ["Sous la douche", "oops", "shower", "Un an de douches de 10 minutes pèse plus qu'un aller-retour en avion pour Barcelone."], ["Shopping", "think", "jeans", "Un jean neuf, c'est autant de CO₂ que 6 ans de séries, 2 heures par jour."], ["Nouveau téléphone ?", "think", "phone", "Garder ton téléphone 4 ans au lieu d'1, c'est environ 60 kg de CO₂ en moins par an."], ["À la bibli", "happy", "bottle", "L'eau en bouteille émet plus de 500 fois plus que l'eau du robinet."], ["Soirée fondue", "wow", "fondue", "Une fondue (200 g de fromage) pèse autant que 3 repas au poulet."], ["Riz ou pâtes ?", "think", "rice", "Le riz émet environ 3 fois plus que les pâtes : les rizières inondées dégagent du méthane."], ["Aux courses", "wow", "meat", "1 kg de bœuf pèse plus qu'une année entière de tram pour aller à l'uni."]];
@@ -1256,6 +1256,17 @@ function shareCardBox() {
   return h("div", null, btn, out);
 }
 
+
+/* v7.5 : chaque bilan terminé est ajouté automatiquement (anonyme, une fois par jeu de réponses) */
+function autoShare() {
+  if (S._demo) return;
+  const key = JSON.stringify(S.A); let last = null; try { last = localStorage.getItem("mon2040:lastShared"); } catch (e) { }
+  if (last === key) return;
+  try { localStorage.setItem("mon2040:lastShared", key); } catch (e) { }
+  const r = compute(S.A);
+  REC.add("profils", { status: S.status || "na", unit: S.unit || "", total: Math.round(r.co2), kwh: Math.round(r.kwh), baseTotal: Math.round(r.co2),
+    co2: Object.fromEntries(CATS.map((c) => [c.k, Math.round(r.c[c.k].co2)])), auto: 1, lang: document.documentElement.lang || "" }).then(() => REC.list("profils").then((res) => renderDash(res.rows))).catch(() => { });
+}
 /* ---------------- Bilan ---------------- */
 function renderBilan() {
   const box = $("#bilan");
@@ -1271,7 +1282,7 @@ function renderBilan() {
     window.scrollTo(0, keep);
     return;
   }
-  if (S.baseline == null || !S.baseA) { S.baseline = compute(S.A).co2; S.baseA = Object.assign({}, S.A); S.on = []; }
+  if (S.baseline == null || !S.baseA) { S.baseline = compute(S.A).co2; S.baseA = Object.assign({}, S.A); S.on = []; autoShare(); }
   const r = compute(S.A), ref = compute(PRESETS.moyen.a), N = S.students;
   const lv = topLevers(S.baseA, 5), better = compute(S.A), base0 = compute(S.baseA), hasOn = (S.on || []).length > 0;
   const dc = (r.co2 / ref.co2 - 1) * 100, dk = (r.kwh / ref.kwh - 1) * 100;
@@ -1462,6 +1473,7 @@ async function ask(kind, question) {
 /* ---------------- Profils types, recommencer ---------------- */
 function presetChips() { return Object.entries(PRESETS).map(([k, p]) => h("button", { type: "button", class: "chip", onclick: () => loadPreset(k) }, pic(p.img), p.name)); }
 function loadPreset(k) {
+  S._demo = true;
   S.A = Object.assign({}, PRESETS[k].a);
   S.baseline = null; S.baseA = null; S.on = []; S.ver = {}; S.ai = { kind: null, text: "", busy: false, chat: [] };
   refreshAll();
@@ -1650,7 +1662,7 @@ function statusCard() {
     say("happy", TX.status),
     h("div", { class: "opts", style: "margin-top:12px" }, STATUS.map((s) => h("button", { type: "button", class: "opt", "aria-pressed": String(S.status === s.k), onclick: () => setStatus(s.k) }, pic(s.i), h("span", { class: "t" }, s.l)))),
     h("div", { class: "row", style: "margin-top:12px" }, h("span", { class: "small", style: "font-weight:800" }, "Faculté ou service :"), sel),
-    h("p", { class: "small", style: "margin-top:8px" }, "Ça sert à comparer les groupes dans les données ouvertes (anonymes)."));
+    h("p", { class: "small", style: "margin-top:8px" }, "Ça sert à comparer les groupes dans les données ouvertes (anonymes). Quand tu termines, ton bilan est enregistré de façon anonyme (sans nom ni e-mail)."));
 }
 function setStatus(k) {
   S.status = k;
