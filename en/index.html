@@ -1706,7 +1706,7 @@ function result(t) {
 let dbNS = null, uid = null, csvText = "";
 /* ---------- v7 : enregistrement des données (local + Google Sheets ou Claude) ---------- */
 // Coller ici l'URL de l'application Web Google Apps Script (voir apps-script.gs). Vide = enregistrement sur l'appareil seulement.
-const DATA_URL = "";
+const DATA_URL = "https://script.google.com/macros/s/AKfycbwtl-ZtCSjpsZO5-xh8kUQBTZJMopAzbZSxUa54kiNJwrFvqPiXY9wS1__CzKyDpP4tgA/exec";
 const REC = {
   key: (k) => "mon2040:rec:" + k,
   local(k) { try { return JSON.parse(localStorage.getItem(this.key(k)) || "[]"); } catch (e) { return []; } },
