@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Ma journée → Mon 2040</title>
+<title>Ma journée → Mon 2040</title><meta name="claude:search" content="Simulateur climat pour la communauté UNIGE : un questionnaire de 17 questions sur les habitudes quotidiennes calcule l'énergie et le CO₂ d'une année et projette le total jusqu'en 2040. Comprend un jeu de duels « Devine », un tableau de données ouvertes anonymes et un tirage proposé. Interface mobile aux couleurs bordeaux.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Simulateur hackademIA 2026, défi 18 : 17 questions simples sur ta vie d'étudiant·e, leur énergie et leur CO2 sur une année, à l'échelle de l'UNIGE et d'ici 2040.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -277,7 +277,7 @@ h1{font-size:clamp(32px,5vw,52px)}
 }
 </style>
 
-<header class="appbar"><div class="in"><span class="logo">◆</span><span class="ttl">Ma journée → Mon 2040</span><span class="proto">Prototype étudiant · hackademIA 2026</span><a class="language" id="languageSwitch" href="./en/" lang="en" hreflang="en" aria-label="Switch to English">FR / EN</a></div></header>
+<header class="appbar"><div class="in"><span class="logo">◆</span><span class="ttl">Ma journée → Mon 2040</span><span class="proto">Prototype étudiant · hackademIA 2026</span><a class="language" id="languageSwitch" href="./en/index.html" lang="en" hreflang="en" aria-label="Switch to English">FR / EN</a></div></header>
 <nav class="tabs" aria-label="Sections"><div class="in">
   <a class="navlink" href="#accueil" data-v="accueil">Accueil</a>
   <a class="navlink" href="#simuler" data-v="simuler">Mon bilan</a>
@@ -1445,7 +1445,7 @@ function initV5() {
     try {
       dbNS = await window.claude.use("db"); refreshGameDash(); const user = await window.claude.use("user");
       if (user) { try { uid = await user.id(); } catch (e) { uid = null; } }
-      if (!dbNS) { if (st) st.textContent = "Données partagées indisponibles (connexion requise)."; return; }
+      if (!dbNS) { const res = await REC.list("profils"); renderDash(res.rows); refreshGameDash(); return; }
       const timer = setTimeout(() => { if (st) st.textContent = "Les données ne sont pas encore joignables…"; }, 10000);
       dbNS.collection("profils").onSnapshot((snap) => { clearTimeout(timer); renderDash(snap.docs.filter((d) => d.exists).map((d) => d.data())); },
         () => { clearTimeout(timer); if (st) st.textContent = "Données partagées indisponibles."; });
